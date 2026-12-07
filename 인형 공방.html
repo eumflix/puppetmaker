@@ -3,15 +3,15 @@
 <title>인형 공방</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: one working screen. Stage (puppet table / video frame) left, tool drawer right; stacks on phones. */
 :root{
   --bg:#eef0f3; --panel:#ffffff; --line:#d9dde4; --fg:#22252b; --mut:#6a7180;
   --stage:#e4e7ec; --stage-dot:#d3d8e0; --accent:#c2552d; --accent-soft:#f6e2d9;
   --joint:#c2552d; --bone:rgba(194,85,45,.55); --sel:#2c6fd6; --mask:rgba(44,111,214,.35);
-  --f-display:"Do Hyeon","IBM Plex Sans KR",system-ui,sans-serif;
-  --f-ui:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-display:"Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-ui:"IBM Plex Sans KR","Noto Sans CJK KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --f-mono:ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -25,17 +25,25 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 h1{font:400 26px/1 var(--f-display);margin:0 6px 0 0;letter-spacing:.5px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
 .seg button{border:0;border-radius:0;background:transparent;padding:7px 16px}
 .seg button.on{background:var(--accent);color:#fff}
 .spacer{flex:1}
-button,.btn{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap}
-button:hover,.btn:hover{border-color:var(--accent)}
+button,.btn,a.btn{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+button:hover,.btn:hover,a.btn:hover{border-color:var(--accent)}
 button:focus-visible,.btn:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
 button.on{border-color:var(--accent);background:var(--accent-soft)}
 button:disabled{opacity:.45;cursor:default}
+.sdot{width:8px;height:8px;border-radius:50%;background:#9aa1ae;display:inline-block}
+.sdot.ok{background:#1fa968}.sdot.busy{background:#e59400}.sdot.err{background:#d64545}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;max-width:500px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 16px 48px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px}
+.modal h2{margin:0;font:600 16px/1.3 var(--f-ui)}
+.steplist{display:flex;flex-direction:column;gap:4px;max-height:130px;overflow:auto;font-size:12.5px}
+.stepitem{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+.stepitem span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px}
 @media (max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;background:var(--stage);background-image:radial-gradient(var(--stage-dot) 1px,transparent 1.5px);background-size:22px 22px;border:1px solid var(--line);border-radius:12px;height:min(78vh,800px);min-height:380px;overflow:hidden}
@@ -58,7 +66,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;dis
 .parts img{max-width:100%;max-height:100%}
 .parts .n{position:absolute;right:3px;top:1px;font-size:11px;color:var(--mut)}
 label.f{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;color:var(--mut)}
-input[type=text],select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 8px;min-width:0;width:100%}
+input[type=text],input[type=password],input[type=number],select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 8px;min-width:0;width:100%}
 textarea{font:12.5px/1.6 var(--f-mono);resize:vertical}
 input[type=range]{accent-color:var(--accent);width:100%;min-width:0}
 .chk{display:flex;gap:6px;align-items:center;font-size:13px}
@@ -101,12 +109,54 @@ input[type=file]{display:none}
     <button id="mPlay" role="tab" class="on">캐릭터포즈</button>
     <button id="mVideo" role="tab">영상제작</button>
   </div>
+  <select id="cloudCharSel" aria-label="클라우드 등록 캐릭터 전환" style="width:auto;max-width:170px" title="온라인에 등록된 배역 인형 바로 불러오기">
+    <option value="">배역 선택 (기본)</option>
+  </select>
   <div class="spacer"></div>
+  <a class="btn" href="무대%20감독.html" title="여러 퍼펫메이커를 동시에 출연시켜 오페라 영상을 연출하는 멀티 무대 감독">🎭 무대 감독</a>
+  <button id="syncBtn" title="다른 PC와 관절·자세·행동·표정·배역 데이터를 실시간 동기화"><span class="sdot" id="syncDot"></span>☁️ 동기화</button>
   <button id="undo" title="Ctrl+Z">↶ 되돌리기</button>
   <label class="btn" for="fileIn">그림·인형 불러오기</label><input type="file" id="fileIn" accept="image/png,image/*,.json,application/json">
   <button id="saveRig">인형 저장</button>
   <button id="savePng">그림 저장</button>
 </header>
+
+<div id="syncModal" class="modal-bg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+    <div class="row" style="justify-content:space-between">
+      <h2 id="syncTitle">☁️ 온라인 클라우드 동기화 · 내 스타일 누적</h2>
+      <button id="syncClose">닫기</button>
+    </div>
+    <div class="help" id="syncStats">동기화 상태를 확인하는 중…</div>
+    <div class="card" style="padding:10px;background:var(--bg)">
+      <h2>배역 인형 · 관절 학습 등록</h2>
+      <div class="row">
+        <input type="text" id="cloudCharName" placeholder="배역 이름 (예: 둘카마라, 네모리노, 아디나)" style="flex:1">
+        <button id="saveCloudCharBtn">현재 인형·관절 온라인 등록</button>
+      </div>
+      <div class="row">
+        <button id="learnJointBtn">📐 현재 관절 위치·순서를 내 자동조립 기준으로 학습</button>
+      </div>
+      <div class="help" style="margin-top:4px">관절이나 행동을 등록할수록 자동 조립(관절 위치 추론)과 AI 연출 프롬프트의 학습 데이터가 누적되어 내 스타일에 점점 가까워지고, 어느 PC에서 열어도 똑같이 유지됩니다.</div>
+    </div>
+    <div class="card" style="padding:10px;background:var(--bg)">
+      <h2>GitHub 온라인 동기화 설정 <span class="muted">(다른 PC와 자동 공유)</span></h2>
+      <label class="f" style="margin-bottom:6px">저장소 <input type="text" id="ghRepo" value="eumflix/puppetmaker" placeholder="owner/repo"></label>
+      <label class="f">토큰 <input type="password" id="ghToken" placeholder="GitHub Personal Access Token (이 브라우저에만 보관)"></label>
+      <div class="help" style="margin-top:4px">읽기는 토큰 없이도 모든 PC에서 자동 동기화됩니다. 쓰기(저장 시 자동 업로드)는 GitHub 토큰을 한 번 입력해 두거나 로컬 스튜디오 서버(<code>studio_server.py</code>) 실행 시 즉시 반영됩니다.</div>
+      <div class="row" style="margin-top:8px">
+        <button id="syncSaveCfg">설정 저장</button>
+        <button id="syncPullNow">⬇ 최신 불러오기</button>
+        <button id="syncPushNow">⬆ 지금 온라인 업로드</button>
+      </div>
+    </div>
+    <div class="row">
+      <button id="libExportBtn">📦 통합 라이브러리 JSON 백업</button>
+      <label class="btn" for="libImportIn">📥 라이브러리 JSON 복원</label><input type="file" id="libImportIn" accept=".json,application/json">
+      <span class="muted" id="syncModalMsg"></span>
+    </div>
+  </div>
+</div>
 
 <div class="main">
   <div>
@@ -200,6 +250,26 @@ input[type=file]{display:none}
         <div class="chips" id="poseChips"></div>
         <div class="row"><input type="text" id="poseName" placeholder="지금 자세 이름 (띄어쓰기 없이)"><button id="poseSave">저장</button><button id="poseReset">처음 자세</button></div>
       </div>
+      <div class="card" id="actCard">
+        <h2>행동 (연속 동작) <span class="muted">· 대본: <code>action 이름 [초]</code></span></h2>
+        <div class="chips" id="actionChips"></div>
+        <details id="actEd" style="margin-top:8px">
+          <summary class="muted" style="cursor:pointer">새 연속 행동 만들기 (자세·표정 단계 조합)</summary>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+            <div class="row">
+              <button id="actAddStep">+ 지금 자세·표정 단계 추가</button>
+              <button id="actClearSteps">단계 비우기</button>
+            </div>
+            <div class="steplist" id="actStepList"></div>
+            <div class="row">
+              <input type="text" id="actName" placeholder="행동 이름 (예: 약장수호객)" style="flex:1">
+              <input type="number" id="actDur" value="2.2" min="0.4" max="15" step="0.2" style="width:74px" title="총 길이(초)">
+              <button id="actSave">행동 저장</button>
+            </div>
+            <div class="help">자세와 표정을 바꿔가며 단계를 2~4개 추가하고 저장하면 예비동작·탄성이 살아있는 연속 행동으로 등록·온라인 동기화돼요.</div>
+          </div>
+        </details>
+      </div>
       <div class="card">
         <h2>겹침 <span class="muted">· 팔 전체, 또는 조각 하나씩</span></h2>
         <div id="layerRow"></div>
@@ -221,7 +291,10 @@ input[type=file]{display:none}
         <div class="row">
           <button id="autoLayer">층·가림만</button><button id="autoJoint">관절만</button><button id="snapAll">조각 제자리 맞추기</button><button id="capAll">관절 덮개 전부</button>
         </div>
-        <div class="help" style="margin-top:6px">왼쪽 완성 그림이 기준이에요. 조각을 조립한 모습이 완성 그림과 똑같아지도록 위치·겹침 순서를 맞추고, 남는 부분만 가림으로 처리한 뒤 관절을 찾아요. '처음부터 자동 조립'은 조각을 전부 다시 놓고 뼈대와 역할(머리·팔·다리…)까지 추측해요.</div>
+        <div class="row">
+          <button id="learnBuildBtn" title="직접 다듬은 관절 위치와 그리는 순서를 온라인 학습 데이터에 누적해 다음 자동 조립이 내 방식대로 동작하게 합니다">📐 수정한 관절·순서 내 스타일로 학습+동기화</button>
+        </div>
+        <div class="help" style="margin-top:6px">왼쪽 완성 그림이 기준이에요. 관절이나 순서를 직접 고친 뒤 <b>[내 스타일로 학습+동기화]</b>를 누르면 역할별 관절 비율이 온라인에 누적되어 다음 캐릭터부터 점점 내 손길과 비슷하게 자동 조립돼요.</div>
         <div class="row" style="margin-top:6px"><span class="muted" style="flex:none">기준 그림 비침</span><input type="range" id="ghost" min="0" max="100" value="35"></div>
         <div class="row"><label class="chk"><input type="checkbox" id="showMask" checked> 가림 영역 보기 (선택한 조각)</label></div>
       </div>
@@ -267,9 +340,10 @@ input[type=file]{display:none}
       <div class="card">
         <h2>대본 <span class="muted">· 고치고 [적용]</span></h2>
         <textarea id="script" rows="13" spellcheck="false"></textarea>
-        <div class="row" style="margin-top:6px"><button id="apply">적용</button><span class="msg" id="scriptMsg"></span></div>
+        <div class="row" style="margin-top:6px"><button id="apply">적용</button><button id="copyPromptBtn" title="클로드·네온·카본에게 이 캐릭터의 관절·자세·행동을 알려주고 대본을 짜달라고 할 프롬프트를 복사합니다">📋 AI 연출 프롬프트 복사</button><span class="msg" id="scriptMsg"></span></div>
         <label class="sl" style="margin-top:6px"><span>잔움직임</span><input type="range" id="idleAmt" min="0" max="100" value="50"><span id="idleAmtV">50%</span></label>
-        <div class="help">숨쉬기·말할 때 흔들림의 크기예요. 여럿이 나오는 장면이나 정신없을 땐 낮추세요.</div>
+        <label class="sl" style="margin-top:4px"><span>연기 탄성</span><input type="range" id="springAmt" min="0" max="150" value="100"><span id="springAmtV">100%</span></label>
+        <div class="help">연기 탄성은 동작 전 예비동작과 끝부분 잔탄성·팔목 지연 추종을 더해 수동 키프레임보다 자연스러운 움직임을 만들어요.</div>
       </div>
       <div class="card" id="aicard">
         <h2>AI에게 자세·대본 부탁하기</h2>
@@ -282,16 +356,17 @@ input[type=file]{display:none}
         <div class="row" id="bgRow"></div>
       </div>
       <div class="card">
-        <h2>대본 쓰는 법</h2>
+        <h2>대본 쓰는 법 <span class="muted">· 10분오페라 연출 지원</span></h2>
         <div class="help">
           한 줄에 <code>시간(초) 명령</code>. <code>#</code>은 메모.<br>
-          <code>pose 이름 [초]</code> 저장한 자세로 바뀜 (<code>처음</code> = 원래 그림)<br>
-          <code>speak on</code> / <code>speak off</code> 말하기 (음성을 불러오면 소리 크기로 입이 움직여요)<br>
-          <code>wave R 2</code> 오른손 2초 흔들기 · <code>scratch L 3</code> 왼손으로 머리 긁기<br>
-          <code>face 웃음 [초]</code> 표정 바꾸기 · <code>mouth 오</code> 말 안 할 때 입모양 (<code>mouth 자동</code> = 표정에 맡김)<br>
-          <code>nod</code> 고개 끄덕 · <code>layer R front|torso|back</code> 팔 겹침 (<code>L</code>, <code>ALL</code>)<br>
-          <code>scene 2</code> 배경 전환 · <code>caption 자막</code> (비우면 지움)<br>
-          R·L은 화면 기준 오른쪽·왼쪽이에요.
+          <code>pose 이름 [초]</code> 자세 전환 · <code>action 이름 [초]</code> 연속 행동 연기<br>
+          <code>move X [Y] [초]</code> 무대 이동 (<code>-0.6</code>=왼쪽, <code>0</code>=중앙, <code>0.6</code>=오른쪽) · <code>turn L|R</code> 방향<br>
+          <code>speak on</code> / <code>speak off</code> 말하기 · <code>face 웃음 [초]</code> 표정 · <code>mouth 오|자동</code><br>
+          <code>wave R 2</code> 손 흔들기 · <code>scratch L 3</code> 머리 긁기 · <code>nod</code> 끄덕 · <code>layer R front|torso|back</code><br>
+          <code>speaker 이름 대사</code> 초상화+이름표 오페라 대사창 · <code>caption 자막</code> 일반 해설 자막<br>
+          <code>bubble 말|속마음 대사</code> 머리 위 말풍선·구름풍선 (비우면 지움)<br>
+          <code>bgm 곡명</code> 우상단 아리아 표기 · <code>place 장소명</code> 우하단 팻말 · <code>titlecard 문구</code> 전환 카드<br>
+          <code>scene 1~6</code> 배경 전환 · <code>cam 배율 [X] [Y] [초]</code> 카메라 줌/패닝
         </div>
       </div>
     </div>
@@ -448,31 +523,49 @@ function maskCv(m,bp){
   for(let i=0;i<w*h;i++){const d=Math.abs(bd[i*4]-R0)+Math.abs(bd[i*4+1]-G0)+Math.abs(bd[i*4+2]-B0);if(d>70||bd[i*4+3]<128)md.data[i*4+3]=0}
   g.putImageData(md,0,0);m._ref={src:m.cv,bp,cv:c};return c}
 
-/* ---------- renderer (shared by stage, video, export) ---------- */
+/* ---------- high-speed ROI renderer (shared by stage, video, multi-puppet director, export) ---------- */
 const tmpA=document.createElement('canvas'),tmpB=document.createElement('canvas');
-function ensureTmp(w,h){for(const c of[tmpA,tmpB])if(c.width!==w||c.height!==h){c.width=w;c.height=h}}
+const tmpS=document.createElement('canvas'),tmpC=document.createElement('canvas'),tmpU=document.createElement('canvas');
+function growCv(c,w,h){
+  const nw=w>c.width?((w+63)&~63):c.width,nh=h>c.height?((h+63)&~63):c.height;
+  if(nw!==c.width)c.width=nw;if(nh!==c.height)c.height=nh;
+}
 function setT(g,m){g.setTransform(m[0],m[1],m[2],m[3],m[4],m[5])}
-const tmpS=document.createElement('canvas');
+const jointStamp=(()=>{
+  const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+  const gr=g.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'#000');gr.addColorStop(.55,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=gr;g.fillRect(0,0,128,128);return c;
+})();
+function quadBox(Mm,w,h,pad,W_,H_){
+  const p0=ap(Mm,0,0),p1=ap(Mm,w,0),p2=ap(Mm,w,h),p3=ap(Mm,0,h);
+  const x0=Math.max(0,Math.floor(Math.min(p0[0],p1[0],p2[0],p3[0])-pad));
+  const y0=Math.max(0,Math.floor(Math.min(p0[1],p1[1],p2[1],p3[1])-pad));
+  const x1=Math.min(W_,Math.ceil(Math.max(p0[0],p1[0],p2[0],p3[0])+pad));
+  const y1=Math.min(H_,Math.ceil(Math.max(p0[1],p1[1],p2[1],p3[1])+pad));
+  return(x1>x0&&y1>y0)?[x0,y0,x1-x0,y1-y0]:null;
+}
 /* a piece casts a paper shadow onto whatever is already drawn behind it (other layers),
-   faded out around its own joints so the seams stay hidden */
-function castShadow(g,M,ev,n,src,sh){
-  const W_=g.canvas.width,H_=g.canvas.height;if(tmpS.width!==W_||tmpS.height!==H_){tmpS.width=W_;tmpS.height=H_}
-  const s=Math.sqrt(Math.abs(M[0]*M[3]-M[1]*M[2])),OFF=W_+4000,c=tmpS.getContext('2d');
-  c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,W_,H_);
-  c.shadowColor=`rgba(25,20,35,${sh.alpha})`;c.shadowBlur=sh.blur*s;c.shadowOffsetX=OFF+sh.dist*s*.6;c.shadowOffsetY=sh.dist*s;
-  c.setTransform(1,0,0,1,-OFF,0);c.drawImage(src,0,0);
+   faded out around its own joints so the seams stay hidden — computed strictly inside piece ROI */
+function castShadowROI(g,M,Mn,ev,n,p,maskedCv,bx0,by0,bw,bh,sh,s){
+  if(sh.alpha<=0||(sh.blur<=0&&sh.dist<=0))return;
+  const SS=.45,sw=Math.max(2,Math.ceil(bw*SS)),sh_=Math.max(2,Math.ceil(bh*SS)),OFF=sw+32;
+  growCv(tmpS,sw+4,sh_+4);
+  const c=tmpS.getContext('2d');
+  c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,sw+2,sh_+2);
+  c.shadowColor=`rgba(25,20,35,${sh.alpha})`;c.shadowBlur=sh.blur*s*SS;c.shadowOffsetX=OFF+sh.dist*s*.6*SS;c.shadowOffsetY=sh.dist*s*SS;
+  if(maskedCv){c.setTransform(1,0,0,1,-OFF,0);c.drawImage(maskedCv,0,0,bw,bh,0,0,sw,sh_)}
+  else{setT(c,mul([SS,0,0,SS,-OFF-bx0*SS,-by0*SS],Mn));c.drawImage(p.cv,0,0)}
   c.shadowColor='transparent';c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-out';
   const joints=[];if(n.parent&&byId[n.parent]&&!byId[n.parent].fixed)joints.push(n);
   kids(n.id).forEach(k=>{if(!k.fixed)joints.push(k)});
   for(const j of joints){const jp=partBy[j.part];if(!jp)continue;
-    const r=Math.max(8,.75*Math.min(jp.w,jp.h))*s,q=ap(M,...ev.pivot(j)),gr=c.createRadialGradient(q[0],q[1],0,q[0],q[1],r);
-    gr.addColorStop(0,'#000');gr.addColorStop(.55,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(q[0]-r,q[1]-r,2*r,2*r)}
-  c.globalCompositeOperation='destination-in';c.drawImage(g.canvas,0,0);c.globalCompositeOperation='source-over';
-  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(tmpS,0,0);g.restore();
+    const r=Math.max(8,.75*Math.min(jp.w,jp.h))*s*SS,q=ap(M,...ev.pivot(j)),qx=(q[0]-bx0)*SS,qy=(q[1]-by0)*SS;
+    c.drawImage(jointStamp,qx-r,qy-r,2*r,2*r)}
+  c.globalCompositeOperation='destination-in';c.drawImage(g.canvas,bx0,by0,bw,bh,0,0,sw,sh_);c.globalCompositeOperation='source-over';
+  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(tmpS,0,0,sw,sh_,bx0,by0,bw,bh);g.restore();
 }
-/* where the neck is bare skin of the face's colour, the chin casts a soft shadow on it, so chin and neck never read as one shape */
-const tmpC=document.createElement('canvas');
-// the skin of a head piece (its most common skin-like colour): hair drawn in the same piece must not cast the chin shadow
+/* where the neck is bare skin of the face's colour, the chin casts a soft shadow on it — pure GPU compositing (zero getImageData!) */
 function faceOnly(p){
   if(p._face&&p._face.src===p.cv)return p._face.cv;
   const w=p.cv.width,h=p.cv.height,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(p.cv,0,0);
@@ -482,91 +575,132 @@ function faceOnly(p){
   if(key>=0){const R0=((key>>8)&15)*16+8,G0=((key>>4)&15)*16+8,B0=(key&15)*16+8;
     for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-R0)+Math.abs(d[i+1]-G0)+Math.abs(d[i+2]-B0)>70)d[i+3]=0;g.putImageData(id,0,0)}
   p._face={src:p.cv,cv:key>=0?c:p.cv,rgb:key>=0?[((key>>8)&15)*16+8,((key>>4)&15)*16+8,(key&15)*16+8]:null};return p._face.cv}
-// the pixels of a piece that have (about) a given colour: where a body piece shows bare neck the same colour as the face
 function sameColour(p,rgb){
   const k=rgb.join();if(p._same&&p._same.src===p.cv&&p._same.k===k)return p._same.cv;
   const w=p.cv.width,h=p.cv.height,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(p.cv,0,0);
   const id=g.getImageData(0,0,w,h),d=id.data;let any=0;
-  for(let i=0;i<d.length;i+=4){if(Math.abs(d[i]-rgb[0])+Math.abs(d[i+1]-rgb[1])+Math.abs(d[i+2]-rgb[2])>60)d[i+3]=0;else if(d[i+3]>128)any++}
-  g.putImageData(id,0,0);p._same={src:p.cv,k,cv:any>20?c:null};return p._same.cv}
-function chinShadow(g,M,ev,head){
+  for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;const df=Math.abs(d[i]-rgb[0])+Math.abs(d[i+1]-rgb[1])+Math.abs(d[i+2]-rgb[2]);
+    const wgt=clamp((95-df)/45,0,1);d[i+3]=Math.round(d[i+3]*wgt);if(d[i+3]>20)any++}
+  g.putImageData(id,0,0);p._same={src:p.cv,k,cv:any>12?c:null};return p._same.cv}
+function chinShadow(g,M,ev,head,order,W_lim,H_lim){
   const a=shadow.chin??.38;if(a<=0)return;
   const hp=ev.partOf(head);if(!hp)return;const face=faceOnly(hp),rgb=hp._face&&hp._face.rgb;if(!rgb)return;
-  const W_=g.canvas.width,H_=g.canvas.height;if(tmpC.width!==W_||tmpC.height!==H_){tmpC.width=W_;tmpC.height=H_}
-  const Mh=mul(M,ev.PM(head)),s=Math.sqrt(Math.abs(Mh[0]*Mh[3]-Mh[1]*Mh[2])),hh=hp.h,OFF=W_+4000;
-  // work only in a box around the jaw (lower half of the face, a little below it)
+  const Mh=mul(M,ev.PM(head)),s=Math.sqrt(Math.abs(Mh[0]*Mh[3]-Mh[1]*Mh[2])),hh=hp.h;
   const cs=[[0,hh*.45],[hp.w,hh*.45],[0,hh*1.15],[hp.w,hh*1.15]].map(q=>ap(Mh,...q));
-  const x0=Math.max(0,Math.floor(Math.min(...cs.map(q=>q[0])))),y0=Math.max(0,Math.floor(Math.min(...cs.map(q=>q[1])))),
-        x1=Math.min(W_,Math.ceil(Math.max(...cs.map(q=>q[0])))),y1=Math.min(H_,Math.ceil(Math.max(...cs.map(q=>q[1]))));
-  if(x1-x0<2||y1-y0<2)return;
-  const c=tmpC.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,W_,H_);
-  // blurred copy of the face (not the hair) nudged down along the head's own "down"
-  // a short nudge and a wide blur: a band right under the jaw that fades out down the neck
+  const x0=Math.max(0,Math.floor(Math.min(...cs.map(q=>q[0])))-4),y0=Math.max(0,Math.floor(Math.min(...cs.map(q=>q[1])))-4),
+        x1=Math.min(W_lim,Math.ceil(Math.max(...cs.map(q=>q[0])))+4),y1=Math.min(H_lim,Math.ceil(Math.max(...cs.map(q=>q[1])))+4);
+  const bw=x1-x0,bh=y1-y0;if(bw<2||bh<2)return;
+  const hi=order.indexOf(head),skins=[];
+  for(let i=0;i<hi;i++){const bn=order[i];if(bn.fixed)continue;let bp=ev.partOf(bn);if(!bp)continue;
+    if(bn.recolor&&bn.recolor.length)bp=recolored(bp,bn.recolor);const sc=sameColour(bp,rgb);if(sc)skins.push([bn,sc])}
+  if(!skins.length)return;
+  growCv(tmpC,bw+4,bh+4);growCv(tmpU,bw+4,bh+4);
+  const u=tmpU.getContext('2d');u.setTransform(1,0,0,1,0,0);u.clearRect(0,0,bw+2,bh+2);
+  for(const[bn,sc]of skins){setT(u,mul([1,0,0,1,-x0,-y0],mul(M,ev.PM(bn))));u.drawImage(sc,0,0)}
+  const OFF=bw+32,c=tmpC.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,bw+2,bh+2);
   const d=ap(Mh,0,hh*.018),o=ap(Mh,0,0);
   c.shadowColor=`rgba(40,22,25,${a*.8})`;c.shadowBlur=Math.max(1.5,hh*.05*s);c.shadowOffsetX=OFF+(d[0]-o[0]);c.shadowOffsetY=d[1]-o[1];
-  setT(c,mul([1,0,0,1,-OFF,0],Mh));c.drawImage(face,0,0);c.shadowColor='transparent';
-  c.globalCompositeOperation='destination-out';setT(c,Mh);c.drawImage(face,0,0);c.globalCompositeOperation='source-over';  // never on the face itself
-  // keep it only where what is already drawn there is bare skin of the face's colour (the neck, whichever piece shows it)
-  c.setTransform(1,0,0,1,0,0);
-  const shd=c.getImageData(x0,y0,x1-x0,y1-y0),pix=g.getImageData(x0,y0,x1-x0,y1-y0).data,sd=shd.data;
-  for(let i=0;i<sd.length;i+=4){const df=Math.abs(pix[i]-rgb[0])+Math.abs(pix[i+1]-rgb[1])+Math.abs(pix[i+2]-rgb[2]);sd[i+3]=Math.round(sd[i+3]*clamp((95-df)/45,0,1)*pix[i+3]/255)}   // soft edge, no rim
-  c.clearRect(0,0,W_,H_);c.putImageData(shd,x0,y0);
-  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(tmpC,0,0);g.restore();
+  setT(c,mul([1,0,0,1,-OFF-x0,-y0],Mh));c.drawImage(face,0,0);c.shadowColor='transparent';
+  c.globalCompositeOperation='destination-out';setT(c,mul([1,0,0,1,-x0,-y0],Mh));c.drawImage(face,0,0);
+  c.globalCompositeOperation='destination-in';c.setTransform(1,0,0,1,0,0);c.drawImage(tmpU,0,0,bw,bh,0,0,bw,bh);
+  c.globalCompositeOperation='source-over';
+  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(tmpC,0,0,bw,bh,x0,y0,bw,bh);g.restore();
 }
-/* crossed arms: a piece of one arm always casts a soft shadow on the other arm already drawn under it, like the chin on the neck */
-const tmpU=document.createElement('canvas');
+/* crossed arms: a piece of one arm casts a soft shadow onto the other arm drawn under it — bounded to arm ROI */
 const ARM=/^(uparm|forearm|hand)_[LR]$/;
-function armShadow(g,M,ev,n,under){
+function armShadow(g,M,ev,n,under,W_lim,H_lim){
   const a=shadow.chin??.38;if(a<=0)return;const p=ev.partOf(n);if(!p)return;
-  const W_=g.canvas.width,H_=g.canvas.height;for(const t of[tmpC,tmpU])if(t.width!==W_||t.height!==H_){t.width=W_;t.height=H_}
-  const u=tmpU.getContext('2d');u.setTransform(1,0,0,1,0,0);u.clearRect(0,0,W_,H_);
-  for(const m of under){const q=ev.partOf(m);if(q){setT(u,mul(M,ev.PM(m)));u.drawImage(q.cv,0,0)}}
-  const Mn=mul(M,ev.PM(n)),s=Math.sqrt(Math.abs(Mn[0]*Mn[3]-Mn[1]*Mn[2])),k=Math.min(p.w,p.h)*s,OFF=W_+4000;
-  const c=tmpC.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,W_,H_);
-  c.shadowColor=`rgba(40,22,25,${a})`;c.shadowBlur=Math.max(1.5,k*.12);c.shadowOffsetX=OFF+k*.03;c.shadowOffsetY=k*.09;
-  setT(c,mul([1,0,0,1,-OFF,0],Mn));c.drawImage(p.cv,0,0);c.shadowColor='transparent';
-  c.globalCompositeOperation='destination-in';c.setTransform(1,0,0,1,0,0);c.drawImage(tmpU,0,0);   // only on the other arm
-  c.globalCompositeOperation='source-over';g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(tmpC,0,0);g.restore();
+  const Mn=mul(M,ev.PM(n)),s=Math.sqrt(Math.abs(Mn[0]*Mn[3]-Mn[1]*Mn[2])),k=Math.min(p.w,p.h)*s;
+  const pad=Math.ceil(k*.35+8),box=quadBox(Mn,p.w,p.h,pad,W_lim,H_lim);if(!box)return;
+  const[bx0,by0,bw,bh]=box;
+  let hitAny=false;
+  for(const m of under){const q=ev.partOf(m);if(!q)continue;const ub=quadBox(mul(M,ev.PM(m)),q.w,q.h,2,W_lim,H_lim);
+    if(ub&&ub[0]<bx0+bw&&ub[0]+ub[2]>bx0&&ub[1]<by0+bh&&ub[1]+ub[3]>by0){hitAny=true;break}}
+  if(!hitAny)return;
+  const SS=.5,sw=Math.max(2,Math.ceil(bw*SS)),sh_=Math.max(2,Math.ceil(bh*SS)),OFF=sw+32;
+  growCv(tmpC,sw+4,sh_+4);growCv(tmpU,sw+4,sh_+4);
+  const u=tmpU.getContext('2d');u.setTransform(1,0,0,1,0,0);u.clearRect(0,0,sw+2,sh_+2);
+  for(const m of under){const q=ev.partOf(m);if(q){setT(u,mul([SS,0,0,SS,-bx0*SS,-by0*SS],mul(M,ev.PM(m))));u.drawImage(q.cv,0,0)}}
+  const c=tmpC.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,sw+2,sh_+2);
+  c.shadowColor=`rgba(40,22,25,${a})`;c.shadowBlur=Math.max(1,k*.12*SS);c.shadowOffsetX=OFF+k*.03*SS;c.shadowOffsetY=k*.09*SS;
+  setT(c,mul([SS,0,0,SS,-OFF-bx0*SS,-by0*SS],Mn));c.drawImage(p.cv,0,0);c.shadowColor='transparent';
+  c.globalCompositeOperation='destination-in';c.setTransform(1,0,0,1,0,0);c.drawImage(tmpU,0,0,sw,sh_,0,0,sw,sh_);
+  c.globalCompositeOperation='source-over';g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(tmpC,0,0,sw,sh_,bx0,by0,bw,bh);g.restore();
 }
-function renderPuppet(g,M,st,sh){
+function renderPuppet(g,M,st,sh,W_lim,H_lim){
   const ev=makeEval(st),order=drawOrder(st);
+  const W_=W_lim||g.canvas.width,H_=H_lim||g.canvas.height;
+  const s=Math.sqrt(Math.abs(M[0]*M[3]-M[1]*M[2]));
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';let drawn=false;
-  const headN=st.rest?null:byRole('head'),bodyN=headN&&headN.parent&&byId[headN.parent];
-  for(const n of order){
-    if(!st.rest&&ARM.test(n.role||'')){const o='_'+(n.role.endsWith('_L')?'R':'L'),under=order.slice(0,order.indexOf(n)).filter(m=>ARM.test(m.role||'')&&m.role.endsWith(o));if(under.length)armShadow(g,M,ev,n,under)}
+  const headN=st.rest?null:byRole('head');
+  for(let oi=0;oi<order.length;oi++){
+    const n=order[oi];
+    if(!st.rest&&ARM.test(n.role||'')){const o='_'+(n.role.endsWith('_L')?'R':'L'),under=order.slice(0,oi).filter(m=>ARM.test(m.role||'')&&m.role.endsWith(o));if(under.length)armShadow(g,M,ev,n,under,W_,H_)}
     let p=ev.partOf(n);if(!p)continue;if(n.recolor&&n.recolor.length)p=recolored(p,n.recolor);
     const mk=masks.filter(m=>m.on!==false&&m.front===n.id&&byId[m.back]&&m.cv);
     const cast=sh&&drawn&&!n.fixed;drawn=true;
-    if(!mk.length&&!cast){setT(g,mul(M,ev.PM(n)));g.drawImage(p.cv,0,0);continue}
-    ensureTmp(g.canvas.width,g.canvas.height);
-    const a=tmpA.getContext('2d'),b=tmpB.getContext('2d');
-    a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,tmpA.width,tmpA.height);a.imageSmoothingQuality='high';
-    setT(a,mul(M,ev.PM(n)));a.drawImage(p.cv,0,0);
-    for(const m of mk){
-      const bn=byId[m.back],bp=ev.partOf(bn);
-      b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation='source-over';b.clearRect(0,0,tmpB.width,tmpB.height);
-      setT(b,mul(M,ev.PM(bn)));b.drawImage(bp.cv,0,0);
-      b.globalCompositeOperation='destination-in';setT(b,mul(M,ev.PM(m.space==='back'?bn:n)));b.drawImage(maskCv(m,bp),0,0);
-      b.globalCompositeOperation='source-over';
-      a.globalCompositeOperation='destination-out';a.setTransform(1,0,0,1,0,0);a.drawImage(tmpB,0,0);a.globalCompositeOperation='source-over';
+    const Mn=mul(M,ev.PM(n));
+    if(!mk.length&&!cast){setT(g,Mn);g.drawImage(p.cv,0,0);continue}
+    const pad=Math.ceil((cast?(sh.dist+sh.blur*2.5):4)*s+10);
+    const box=quadBox(Mn,p.w,p.h,pad,W_,H_);
+    if(!box)continue;
+    const[bx0,by0,bw,bh]=box;
+    if(!mk.length){
+      if(cast)castShadowROI(g,M,Mn,ev,n,p,null,bx0,by0,bw,bh,sh,s);
+      setT(g,Mn);g.drawImage(p.cv,0,0);
+      continue;
     }
-    if(cast)castShadow(g,M,ev,n,tmpA,sh);
-    g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(tmpA,0,0);g.restore();
+    growCv(tmpA,bw+4,bh+4);growCv(tmpB,bw+4,bh+4);
+    const a=tmpA.getContext('2d'),b=tmpB.getContext('2d'),S_=[1,0,0,1,-bx0,-by0];
+    a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,bw+2,bh+2);a.imageSmoothingQuality='high';
+    setT(a,mul(S_,Mn));a.drawImage(p.cv,0,0);
+    for(const m of mk){
+      const bn=byId[m.back],bp=ev.partOf(bn);if(!bp)continue;
+      b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation='source-over';b.clearRect(0,0,bw+2,bh+2);
+      setT(b,mul(S_,mul(M,ev.PM(bn))));b.drawImage(bp.cv,0,0);
+      b.globalCompositeOperation='destination-in';setT(b,mul(S_,mul(M,ev.PM(m.space==='back'?bn:n))));b.drawImage(maskCv(m,bp),0,0);
+      b.globalCompositeOperation='source-over';
+      a.globalCompositeOperation='destination-out';a.setTransform(1,0,0,1,0,0);a.drawImage(tmpB,0,0,bw,bh,0,0,bw,bh);a.globalCompositeOperation='source-over';
+    }
+    if(cast)castShadowROI(g,M,Mn,ev,n,p,tmpA,bx0,by0,bw,bh,sh,s);
+    g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(tmpA,0,0,bw,bh,bx0,by0,bw,bh);g.restore();
   }
-  if(headN)chinShadow(g,M,ev,headN);   // after everything: it lands on whatever bare neck shows under the jaw
+  if(headN)chinShadow(g,M,ev,headN,order,W_,H_);
   return ev;
 }
 
-/* paper-cutout shadow: the outline casts onto the stage; with `inner`, each piece also casts onto the pieces behind it */
+/* paper-cutout shadow: downsampled soft drop-shadow + crisp 1:1 full-res character layer */
 let shadow={on:true,inner:true,dist:5,blur:5,alpha:.32,chin:.38};
 const layerCv=document.createElement('canvas');
 function renderFigure(g,M,st){
-  if(!shadow.on||st.rest)return renderPuppet(g,M,st);
-  const c=g.canvas;if(layerCv.width!==c.width||layerCv.height!==c.height){layerCv.width=c.width;layerCv.height=c.height}
-  const l=layerCv.getContext('2d');l.setTransform(1,0,0,1,0,0);l.clearRect(0,0,c.width,c.height);
-  const ev=renderPuppet(l,M,st,shadow.inner?shadow:null),s=Math.sqrt(Math.abs(M[0]*M[3]-M[1]*M[2]));
-  g.save();g.setTransform(1,0,0,1,0,0);g.shadowColor=`rgba(25,20,35,${shadow.alpha})`;g.shadowBlur=shadow.blur*s;g.shadowOffsetX=shadow.dist*s*.6;g.shadowOffsetY=shadow.dist*s;
-  g.drawImage(layerCv,0,0);g.restore();return ev;
+  let Mf=M;
+  if(st.flipX){
+    const[rx0,,rx1]=charBounds(REST),cx=(rx0+rx1)/2;
+    Mf=mul(M,mul(T(cx,0),mul(Sc(-1,1),T(-cx,0))));
+  }
+  if(!shadow.on||st.rest)return renderPuppet(g,Mf,st);
+  const c=g.canvas,W_=c.width,H_=c.height,s=Math.sqrt(Math.abs(Mf[0]*Mf[3]-Mf[1]*Mf[2]));
+  const ev0=makeEval(st);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const n of nodes){const p=ev0.partOf(n);if(!p)continue;const Mn=mul(Mf,ev0.PM(n));
+    for(const q of[[0,0],[p.w,0],[p.w,p.h],[0,p.h]]){const pt=ap(Mn,q[0],q[1]);if(pt[0]<x0)x0=pt[0];if(pt[1]<y0)y0=pt[1];if(pt[0]>x1)x1=pt[0];if(pt[1]>y1)y1=pt[1]}}
+  if(x1<=x0||y1<=y0)return ev0;
+  const pad=Math.ceil((shadow.dist+shadow.blur*2.5)*s+14);
+  const fx0=Math.max(0,Math.floor(x0-pad)),fy0=Math.max(0,Math.floor(y0-pad));
+  const fx1=Math.min(W_,Math.ceil(x1+pad)),fy1=Math.min(H_,Math.ceil(y1+pad));
+  const fw=fx1-fx0,fh=fy1-fy0;if(fw<2||fh<2)return ev0;
+  growCv(layerCv,fw+4,fh+4);
+  const l=layerCv.getContext('2d');l.setTransform(1,0,0,1,0,0);l.clearRect(0,0,fw+2,fh+2);
+  const ev=renderPuppet(l,mul([1,0,0,1,-fx0,-fy0],Mf),st,shadow.inner?shadow:null,fw,fh);
+  g.save();g.setTransform(1,0,0,1,0,0);
+  if(shadow.alpha>0&&(shadow.blur>0||shadow.dist>0)){
+    const SS=.35,sw=Math.max(2,Math.ceil(fw*SS)),sh_=Math.max(2,Math.ceil(fh*SS)),OFF=sw+32;
+    growCv(tmpS,sw+4,sh_+4);
+    const sc=tmpS.getContext('2d');sc.setTransform(1,0,0,1,0,0);sc.globalCompositeOperation='source-over';sc.clearRect(0,0,sw+2,sh_+2);
+    sc.shadowColor=`rgba(25,20,35,${shadow.alpha})`;sc.shadowBlur=shadow.blur*s*SS;sc.shadowOffsetX=OFF+shadow.dist*s*.6*SS;sc.shadowOffsetY=shadow.dist*s*SS;
+    sc.setTransform(1,0,0,1,-OFF,0);sc.drawImage(layerCv,0,0,fw,fh,0,0,sw,sh_);sc.shadowColor='transparent';
+    g.drawImage(tmpS,0,0,sw,sh_,fx0,fy0,fw,fh);
+  }
+  g.drawImage(layerCv,0,0,fw,fh,fx0,fy0,fw,fh);g.restore();return ev;
 }
 
 /* ---------- faces & mouth shapes (a library that grows) ---------- */
@@ -1393,11 +1527,14 @@ function autoJointFor(n){
   const behind={R:nodes.indexOf(n)<nodes.indexOf(par)?A:B};
   const sa=shape(A),sb=shape(behind.R);
   let p;
-  // a long piece (arm, leg) turns about the centre of its own rounded end, whether it lies over or under its parent:
-  // using the parent's end put a shoulder in the middle of the coat when the arm lay in front of it.
-  // Short pieces (head, hand) keep the old rule: the hidden end of the piece underneath must stay hidden while it turns.
   if(sa.elong>=1.6)p=capCenter(A,sa,O[0],O[1]);
   else p=sb.elong>=1.6?capCenter(behind.R,sb,O[0],O[1]):[O[0],O[1]];
+  // Blend with accumulated user jointPriors when available (more user edits -> stronger prior weight)
+  if(n.role&&typeof learnedJointPoint==='function'){
+    const lp=learnedJointPoint(n,A);
+    if(lp){const dist=Math.hypot(lp[0]-p[0],lp[1]-p[1]),lim=Math.max(A.w,A.h)*.45;
+      if(dist<lim){const w=lp[2];p=[p[0]*(1-w)+lp[0]*w,p[1]*(1-w)+lp[1]*w]}}
+  }
   n.px=Math.round(p[0]*10)/10;n.py=Math.round(p[1]*10)/10;return true;
 }
 function autoJoints(){nodes.forEach(autoJointFor);nodes.forEach(n=>delete n._jf);fixWrists(true)}
@@ -1646,7 +1783,7 @@ function savePose(name,ang,layer){
 $('#poseSave').onclick=()=>{const n=savePose($('#poseName').value,pose,layerUI);$('#poseName').value='';msg(`'${n}' 자세를 저장했어요. 대본에서 pose ${n} 으로 쓸 수 있어요.`)};
 $('#poseReset').onclick=()=>tweenTo({pose:{},layer:{L:'back',R:'back'}});
 
-function refreshAll(){refreshPartLib();refreshRecolor();fbRefresh();refreshParts();refreshSel();refreshSliders();refreshPoses();buildLayers();refreshFaces();shadowUI();if($('#faceEd').open)refreshFeSliders();draw()}
+function refreshAll(){refreshPartLib();refreshRecolor();fbRefresh();refreshParts();refreshSel();refreshSliders();refreshPoses();if(typeof refreshActions==='function')refreshActions();if(typeof refreshCloudChars==='function')refreshCloudChars();buildLayers();refreshFaces();shadowUI();if($('#faceEd').open)refreshFeSliders();draw()}
 
 
 /* ---------- face / mouth / shadow panels ---------- */
@@ -1866,92 +2003,538 @@ $('#fbReset').onclick=()=>{const before=snap(),t=fbTargets().find(x=>x.v===$('#f
 $('#fbResetAll').onclick=()=>{const before=snap();faceBase={};commit(before);fbRefresh();draw()};
 
 
-/* ---------- the shared library also lives in this artifact's store, so it follows you across devices and Claude can read and add to it ---------- */
+/* ---------- Universal Multi-PC Cloud Sync (GitHub + Studio Server + Claude DB + LocalStorage) ---------- */
 let dbh=null;
+const LIB_KEY='puppet-library-v1',SYNC_CFG_KEY='puppet-cloud-cfg-v1';
 const docId=(kind,name)=>kind+'_'+Array.from(new TextEncoder().encode(String(name))).map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,180);
 async function dbLib(){try{if(!dbh)dbh=await window.claude?.use?.('db');return dbh}catch(e){return null}}
 async function dbPut(kind,item){const db=await dbLib();if(!db)return;try{const nm=kind==='parts'?item.id:(item.name||item.id);await db.doc('library/'+docId(kind,nm)).set({kind,name:nm,item:JSON.stringify(item),t:Date.now()})}catch(e){}}
 async function dbDel(kind,name){const db=await dbLib();if(!db)return;try{await db.doc('library/'+docId(kind,name)).delete()}catch(e){}}
-async function dbPull(){const db=await dbLib();if(!db)return false;
-  try{const snap=await Promise.race([db.collection('library').get(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),10000))]);const L=libLoad();let got=0;
-    snap.forEach(d=>{const v=d.data();let it;try{it=JSON.parse(v.item)}catch(e){return}
-      if(v.kind==='parts'){if(it&&it.id&&it.png){const i=partLib.findIndex(x=>x.id===it.id);if(i<0||(it.t||0)>(partLib[i].t||0)){if(i<0)partLib.push(it);else partLib[i]=it;delete libImgs[it.id];PDB.put(it);got++}}return}
-      if(!['faces','mouths','poses'].includes(v.kind))return;L[v.kind]=(L[v.kind]||[]).filter(x=>x.name!==it.name);L[v.kind].push(it);got++});
-    libWrite(L);return got}catch(e){return false}}
 
-/* ---------- shared library: what you make stays for every character ---------- */
-const LIB_KEY='puppet-library-v1';
+function syncCfgLoad(){try{return{repo:'eumflix/puppetmaker',token:'',...(JSON.parse(localStorage.getItem(SYNC_CFG_KEY)||'{}')||{})}}catch(e){return{repo:'eumflix/puppetmaker',token:''}}}
+function syncCfgSave(c){try{localStorage.setItem(SYNC_CFG_KEY,JSON.stringify(c))}catch(e){}}
+function setSyncDot(st,txt){const d=$('#syncDot');if(d){d.className='sdot'+(st?' '+st:'')}if(txt&&$('#syncModalMsg'))$('#syncModalMsg').textContent=txt}
+
 function libLoad(){try{return JSON.parse(localStorage.getItem(LIB_KEY)||'{}')||{}}catch(e){return{}}}
 function libWrite(L){try{localStorage.setItem(LIB_KEY,JSON.stringify(L))}catch(e){}}
 function usesOwnArt(x){return /"part":"(?!ppt_|lib_)/.test(JSON.stringify(x))}
-function libAdd(kind,item){if(kind!=='poses'&&usesOwnArt(item))return;const L=libLoad();L[kind]=(L[kind]||[]).filter(x=>x.name!==item.name);L[kind].push(item);libWrite(L);dbPut(kind,item)}
-function libRemove(kind,name){dbDel(kind,name);const L=libLoad();if(L[kind]){L[kind]=L[kind].filter(x=>x.name!==name);libWrite(L)}}
-function poseToRoles(p){const o={};for(const[id,v]of Object.entries(p.pose||{})){const n=byId[id];if(!n||!n.role)return null;o[n.role]=v}return{name:p.name,roles:o,layer:p.layer,t:p.t||Date.now()}}
-function mergeLibrary(){const L=libLoad();
+
+function mergeByKey(a,b,k='name'){
+  const m=new Map();
+  for(const x of a||[])if(x&&x[k])m.set(x[k],x);
+  for(const x of b||[]){if(!x||!x[k])continue;if(x._deleted){m.delete(x[k]);continue}
+    const old=m.get(x[k]);if(!old||(x.t||0)>=(old.t||0))m.set(x[k],x)}
+  return[...m.values()];
+}
+function mergeLibData(base,inc){
+  if(!inc||typeof inc!=='object')return base;
+  const out={...base,format:'puppetmaker-cloud-library',version:2};
+  for(const k of['poses','actions','faces','mouths'])if(Array.isArray(inc[k]))out[k]=mergeByKey(base[k],inc[k],'name');
+  if(Array.isArray(inc.parts))out.parts=mergeByKey(base.parts,inc.parts,'id');
+  if(Array.isArray(inc.characters))out.characters=mergeByKey(base.characters,inc.characters,'id');
+  if(inc.jointPriors&&typeof inc.jointPriors==='object'){
+    const o=base.jointPriors||{sampleCount:0,roles:{},drawOrder:[]},n=inc.jointPriors;
+    if((n.sampleCount||0)>=(o.sampleCount||0))out.jointPriors=clone(n);
+  }
+  if(inc.styleMemory&&typeof inc.styleMemory==='object')out.styleMemory={...(base.styleMemory||{}),...clone(inc.styleMemory)};
+  return out;
+}
+
+function b64Utf8Enc(str){const bytes=new TextEncoder().encode(str);let bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin)}
+function b64Utf8Dec(b64){const bin=atob(b64.replace(/\s+/g,'')),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
+
+let ghLibSha=null,localStudioAvailable=false;
+async function cloudPullAll(){
+  setSyncDot('busy');
+  let L=libLoad(),changed=false,srcLabel='로컬';
+  // 1) Local studio_server.py API (if running)
+  try{
+    const r=await fetch('/api/library',{cache:'no-store'});
+    if(r.ok){const j=await r.json();if(j&&j.library){localStudioAvailable=true;L=mergeLibData(L,j.library);changed=true;srcLabel='로컬 스튜디오 서버'}}
+  }catch(e){}
+  // 2) GitHub Contents API (live zero-cache read on public repo even without token!)
+  const cfg=syncCfgLoad();
+  if(cfg.repo&&/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)){
+    try{
+      const headers={'Accept':'application/vnd.github+json'};
+      if(cfg.token)headers['Authorization']='Bearer '+cfg.token;
+      const r=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/library/shared-library.json?t=${Date.now()}`,{headers,cache:'no-store'});
+      if(r.ok){const j=await r.json();if(j&&j.content){ghLibSha=j.sha;const remote=JSON.parse(b64Utf8Dec(j.content));L=mergeLibData(L,remote);changed=true;srcLabel='GitHub ('+cfg.repo+')'}}
+    }catch(e){}
+  }
+  // 3) Relative static file fallback (GitHub Pages / local static)
+  if(!changed){
+    try{
+      const r=await fetch('./library/shared-library.json?t='+Date.now(),{cache:'no-store'});
+      if(r.ok){const remote=await r.json();L=mergeLibData(L,remote);changed=true;srcLabel='온라인 정적 라이브러리'}
+    }catch(e){}
+  }
+  // 4) Claude artifact DB fallback
+  const db=await dbLib();
+  if(db){
+    try{const snap=await Promise.race([db.collection('library').get(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),6000))]);
+      snap.forEach(d=>{const v=d.data();let it;try{it=JSON.parse(v.item)}catch(e){return}
+        if(v.kind==='parts'){if(it&&it.id&&it.png)L.parts=mergeByKey(L.parts,[it],'id');return}
+        if(['faces','mouths','poses','actions'].includes(v.kind))L[v.kind]=mergeByKey(L[v.kind],[it],'name')});
+      changed=true;
+    }catch(e){}
+  }
+  // Sync imported parts into IndexedDB
+  for(const it of L.parts||[]){if(it&&it.id&&it.png){const i=partLib.findIndex(x=>x.id===it.id);if(i<0||(it.t||0)>(partLib[i].t||0)){if(i<0)partLib.push(it);else partLib[i]=it;delete libImgs[it.id];await PDB.put(it)}}}
+  libWrite(L);
+  setSyncDot(changed?'ok':'',changed?`${srcLabel}에서 동기화 완료`:'로컬 저장소 사용 중');
+  updateSyncStatsUI();
+  return changed;
+}
+
+async function cloudPushAll(explicit=false){
+  const L=libLoad();L.format='puppetmaker-cloud-library';L.version=2;L.updatedAt=new Date().toISOString();
+  L.parts=partLib.slice();
+  libWrite(L);
+  let pushed=false;
+  // 1) Local studio_server.py
+  try{
+    const r=await fetch('/api/library',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({library:L})});
+    if(r.ok){const j=await r.json();if(j&&j.library)libWrite(mergeLibData(L,j.library));localStudioAvailable=true;pushed=true}
+  }catch(e){}
+  // 2) GitHub REST API (if token configured)
+  const cfg=syncCfgLoad();
+  if(cfg.repo&&cfg.token){
+    setSyncDot('busy','GitHub에 동기화 업로드 중…');
+    try{
+      const headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+cfg.token,'Content-Type':'application/json'};
+      const getR=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/library/shared-library.json`,{headers,cache:'no-store'});
+      let merged=L,sha=ghLibSha;
+      if(getR.ok){const gj=await getR.json();sha=gj.sha;if(gj.content){try{merged=mergeLibData(JSON.parse(b64Utf8Dec(gj.content)),L)}catch(e){}}}
+      merged.updatedAt=new Date().toISOString();
+      const body={message:'sync(puppetmaker): update shared joints/poses/actions library',content:b64Utf8Enc(JSON.stringify(merged,null,2)+'\n')};
+      if(sha)body.sha=sha;
+      const putR=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/library/shared-library.json`,{method:'PUT',headers,body:JSON.stringify(body)});
+      if(putR.ok){const pj=await putR.json();ghLibSha=pj.content&&pj.content.sha;libWrite(merged);pushed=true;setSyncDot('ok','GitHub 온라인 동기화 완료!')}
+      else{setSyncDot('err','GitHub 업로드 실패 ('+putR.status+')')}
+    }catch(e){setSyncDot('err','네트워크 오류: '+(e&&e.message||e))}
+  }else if(pushed){
+    setSyncDot('ok','스튜디오 서버 동기화 완료!');
+  }else if(explicit){
+    setSyncDot('','토큰을 입력하거나 스튜디오 서버 실행 시 원격 저장소에 업로드됩니다.');
+  }
+  updateSyncStatsUI();
+  return pushed;
+}
+function scheduleCloudPush(){if(location.search.includes('actor=1'))return;clearTimeout(scheduleCloudPush.t);scheduleCloudPush.t=setTimeout(()=>cloudPushAll(false),1200)}
+
+function libAdd(kind,item){
+  if(kind!=='poses'&&kind!=='actions'&&usesOwnArt(item))return;
+  item.t=item.t||Date.now();
+  const L=libLoad();L[kind]=(L[kind]||[]).filter(x=>x.name!==item.name);L[kind].push(clone(item));
+  libWrite(L);dbPut(kind,item);scheduleCloudPush();
+}
+function libRemove(kind,name){
+  dbDel(kind,name);const L=libLoad();
+  if(L[kind]){L[kind]=L[kind].filter(x=>x.name!==name);libWrite(L);scheduleCloudPush()}
+}
+/* FIXED: skip non-role accessory joints instead of aborting with null, and also record bone world directions */
+function poseToRoles(p){
+  const o={};for(const[id,v]of Object.entries(p.pose||{})){const n=byId[id];if(!n||!n.role)continue;o[n.role]=v}
+  if(!Object.keys(o).length)return null;
+  return{name:p.name,roles:o,layer:p.layer,t:p.t||Date.now()};
+}
+
+/* ---------- Anatomical Joint-Prior & Style Learning (grows with every rig the user edits!) ---------- */
+function learnedJointPoint(n,A){
+  const L=libLoad(),jp=L.jointPriors;if(!jp||!jp.roles||!n.role)return null;
+  const pr=jp.roles[n.role];if(!pr||pr.ux==null||pr.uy==null||A.w<4||A.h<4)return null;
+  const w=clamp(.16+(pr.n||1)*.07,.16,.62);
+  return[A.x0+pr.ux*A.w,A.y0+pr.uy*A.h,w];
+}
+function learnCurrentRigPriors(){
+  const L=libLoad();
+  const jp=L.jointPriors||{sampleCount:0,roles:{},drawOrder:[]};
+  jp.roles=jp.roles||{};
+  let learned=0;
+  for(const n of nodes){
+    if(n.fixed||!n.role||!n.parent||!byId[n.parent])continue;
+    const A=raster(n);if(A.w<4||A.h<4)continue;
+    const ux=clamp((n.px-A.x0)/A.w,0,1),uy=clamp((n.py-A.y0)/A.h,0,1);
+    const old=jp.roles[n.role];
+    if(old&&old.n){
+      // Exponential moving average favoring user's latest refinement while retaining corpus stability
+      const alpha=Math.max(.25,1/((old.n||1)+1));
+      jp.roles[n.role]={ux:+((1-alpha)*old.ux+alpha*ux).toFixed(4),uy:+((1-alpha)*old.uy+alpha*uy).toFixed(4),n:(old.n||1)+1};
+    }else{
+      jp.roles[n.role]={ux:+ux.toFixed(4),uy:+uy.toFixed(4),n:1};
+    }
+    learned++;
+  }
+  jp.drawOrder=nodes.map(n=>n.role||n.id).filter(Boolean);
+  jp.sampleCount=(jp.sampleCount||0)+1;
+  jp.updatedAt=Date.now();
+  L.jointPriors=jp;
+  libWrite(L);scheduleCloudPush();updateSyncStatsUI();
+  return{learned,total:jp.sampleCount};
+}
+
+/* ---------- Cloud Character Registry (load/save full rigged characters across PCs) ---------- */
+async function saveCloudCharacter(rawName){
+  const name=String(rawName||'').trim();if(!name){msg('배역 이름을 입력해 주세요 (예: 둘카마라, 네모리노).');return}
+  const cid=name.replace(/[^\w가-힣-]/g,'_').replace(/^_+|_+$/g,'')||('char_'+Date.now().toString(36));
+  learnCurrentRigPriors();
+  const rig=rigData();rig.characterName=name;
+  const now=Date.now(),meta={id:cid,name,path:`characters/${cid}.json`,t:now};
+  try{localStorage.setItem('puppet-char-'+cid,JSON.stringify({id:cid,name,updatedAt:now,rig}))}catch(e){}
+  const L=libLoad();L.characters=mergeByKey(L.characters,[meta],'id');libWrite(L);
+  let remoteOk=false;
+  try{
+    const r=await fetch('/api/character',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,name,rig})});
+    if(r.ok)remoteOk=true;
+  }catch(e){}
+  const cfg=syncCfgLoad();
+  if(cfg.repo&&cfg.token){
+    try{
+      const headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+cfg.token,'Content-Type':'application/json'};
+      let sha=null;
+      const gr=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/characters/${encodeURIComponent(cid)}.json`,{headers,cache:'no-store'});
+      if(gr.ok){const gj=await gr.json();sha=gj.sha}
+      const body={message:`sync(character): register ${name}`,content:b64Utf8Enc(JSON.stringify({id:cid,name,updatedAt:now,rig}))};
+      if(sha)body.sha=sha;
+      const pr=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/characters/${encodeURIComponent(cid)}.json`,{method:'PUT',headers,body:JSON.stringify(body)});
+      if(pr.ok)remoteOk=true;
+    }catch(e){}
+  }
+  await cloudPushAll(false);
+  refreshCloudChars();
+  msg(`'${name}' 배역과 관절 데이터를 등록했어요${remoteOk?' (온라인 동기화 완료!)':' (로컬 저장됨 — 토큰 설정 시 원격 업로드)'}.`);
+}
+async function loadCloudCharacter(cid){
+  if(!cid)return false;
+  let rec=null;
+  try{
+    const r=await fetch(`/api/character/${encodeURIComponent(cid)}`,{cache:'no-store'});
+    if(r.ok){const j=await r.json();rec=j&&j.character}
+  }catch(e){}
+  if(!rec){
+    const cfg=syncCfgLoad();
+    if(cfg.repo){
+      try{
+        const headers={'Accept':'application/vnd.github+json'};if(cfg.token)headers['Authorization']='Bearer '+cfg.token;
+        const r=await fetch(`https://api.github.com/repos/${cfg.repo}/contents/characters/${encodeURIComponent(cid)}.json?t=${Date.now()}`,{headers,cache:'no-store'});
+        if(r.ok){const j=await r.json();if(j&&j.content)rec=JSON.parse(b64Utf8Dec(j.content))}
+      }catch(e){}
+    }
+  }
+  if(!rec){
+    try{const r=await fetch(`./characters/${encodeURIComponent(cid)}.json?t=${Date.now()}`,{cache:'no-store'});if(r.ok)rec=await r.json()}catch(e){}
+  }
+  if(!rec){try{rec=JSON.parse(localStorage.getItem('puppet-char-'+cid)||'null')}catch(e){}}
+  if(rec&&rec.rig){await loadRig(rec.rig);msg(`'${rec.name||cid}' 배역을 불러왔어요.`);return true}
+  msg(`'${cid}' 배역 파일을 찾지 못했어요.`);return false;
+}
+function refreshCloudChars(){
+  const sel_=$('#cloudCharSel');if(!sel_)return;
+  const L=libLoad(),list=L.characters||[],cur=sel_.value;
+  sel_.replaceChildren(new Option('배역 선택 ('+(list.length?list.length+'명':'기본')+')',''));
+  list.forEach(c=>sel_.append(new Option('🎭 '+(c.name||c.id),c.id)));
+  if(list.some(c=>c.id===cur))sel_.value=cur;
+}
+$('#cloudCharSel').onchange=e=>{if(e.target.value)loadCloudCharacter(e.target.value)};
+
+function updateSyncStatsUI(){
+  const el=$('#syncStats');if(!el)return;
+  const L=libLoad(),jp=L.jointPriors||{};
+  el.innerHTML=`현재 누적 데이터: <b>자세 ${(L.poses||[]).length}개</b> · <b>연속행동 ${(L.actions||[]).length}개</b> · <b>표정 ${(L.faces||[]).length}개</b> · <b>부품 ${partLib.length}개</b> · <b>배역 ${(L.characters||[]).length}명</b> · <b>관절 스타일 학습 ${jp.sampleCount||0}회</b> (${Object.keys(jp.roles||{}).length}개 부위 비율 누적)`;
+}
+
+/* ---------- Multi-step Actions (연속 동작 매크로) ---------- */
+const BUILTIN_ACTIONS=[
+  {name:'약장수호객',b:1,dur:2.4,desc:'양팔을 크게 벌리고 리듬감 있게 들썩이며 관객을 불러모으는 호객 연기',
+    steps:[{at:0,pose:'두팔벌림',face:'씨익',d:.35,dy:-10,layer:{L:'torso',R:'front'}},{at:.65,pose:'발표',face:'웃음',d:.4,dy:0},{at:1.35,pose:'설명',face:'웃음',d:.4,dy:-8},{at:1.95,pose:'두팔벌림',face:'씨익',d:.35,dy:0}],
+    wave:{torso:{amp:3.5,hz:1.8},head:{amp:5.5,hz:1.8,phase:.7},forearm_R:{amp:12,hz:2.5}}},
+  {name:'아리아열창',b:1,dur:3.0,desc:'가슴에 손을 모았다가 두 팔을 서서히 펼치며 클라이맥스 고음을 부르는 가창 연기',
+    steps:[{at:0,pose:'손모음',face:'한숨',d:.55,dy:4},{at:1.0,pose:'설명',face:'놀람',d:.65,dy:-4},{at:2.0,pose:'두팔벌림',face:'웃음',d:.75,dy:-10}],
+    wave:{torso:{amp:2.2,hz:.9},head:{amp:3.8,hz:1.4,phase:.5}}},
+  {name:'거만한등장',b:1,dur:2.2,desc:'허리에 손을 얹고 팔짱을 끼며 위세를 과시하는 연기',
+    steps:[{at:0,pose:'허리손',face:'근엄',d:.4,dy:-6},{at:.9,pose:'팔짱',face:'씨익',d:.45,dy:0}],
+    wave:{torso:{amp:2,hz:1.1}}},
+  {name:'도도한외면',b:1,dur:1.8,desc:'팔짱을 끼고 고개를 휙 돌려 외면하는 새침한 리액션',
+    steps:[{at:0,pose:'팔짱',face:'찡그림',d:.3,dy:-4},{at:.55,pose:'갸웃',face:'삐짐',d:.35,dy:0}],
+    wave:{head:{amp:3,hz:1.5}}},
+  {name:'수줍은고백',b:1,dur:2.5,desc:'머리를 긁적이다 조심스럽게 마음을 전하는 연기',
+    steps:[{at:0,pose:'긁적',face:'미소',d:.45,dy:2},{at:1.0,pose:'손모음',face:'미소',d:.5,dy:0},{at:1.8,pose:'설명',face:'웃음',d:.5,dy:-4}],
+    wave:{head:{amp:4,hz:1.2}}},
+  {name:'기겁뒷걸음',b:1,dur:1.5,desc:'깜짝 놀라 두 손을 들고 뒤로 움찔 물러나는 리액션',
+    steps:[{at:0,pose:'깜짝',face:'깜짝',d:.18,dx:-18,dy:-14},{at:.45,pose:'입틀막',face:'놀람',d:.35,dx:-12,dy:0}],
+    wave:{torso:{amp:5,hz:5}}},
+  {name:'절망한탄',b:1,dur:2.4,desc:'얼굴을 감싸 쥐고 서럽게 한탄하는 연기',
+    steps:[{at:0,pose:'얼굴감싸기',face:'눈물',d:.4,dy:6},{at:.95,pose:'고민',face:'엉엉',d:.55,dy:12},{at:1.75,pose:'얼굴감싸기',face:'서러움',d:.5,dy:6}],
+    wave:{torso:{amp:3.5,hz:3.2},head:{amp:4.5,hz:3.2}}},
+  {name:'분노항의',b:1,dur:2.0,desc:'삿대질하며 거세게 따지는 갈등 장면 연기',
+    steps:[{at:0,pose:'빡침',face:'화남',d:.25,dy:-6},{at:.55,pose:'삿대질',face:'대노',d:.28,dx:10,dy:-4},{at:1.25,pose:'빡침',face:'화남',d:.35,dx:0,dy:0}],
+    wave:{forearm_R:{amp:10,hz:4},head:{amp:4,hz:3.5}}},
+  {name:'은밀속삭임',b:1,dur:2.2,desc:'입에 손을 대고 비밀스럽게 속삭이는 연기',
+    steps:[{at:0,pose:'쉿',face:'씨익',d:.35,dx:8,dy:4},{at:.95,pose:'고민',face:'미소',d:.45,dx:-6,dy:2},{at:1.6,pose:'쉿',face:'씨익',d:.35,dx:0,dy:0}]},
+  {name:'환호박수',b:1,dur:2.0,desc:'만세를 부르며 깡충깡충 기뻐하는 환호 동작',
+    steps:[{at:0,pose:'만세',face:'웃음',d:.3,dy:-14},{at:.5,pose:'두팔벌림',face:'웃음',d:.3,dy:0},{at:1.0,pose:'만세',face:'웃음',d:.3,dy:-16},{at:1.5,pose:'손모음',face:'미소',d:.35,dy:0}],
+    wave:{forearm_L:{amp:10,hz:3.2},forearm_R:{amp:-10,hz:3.2}}}
+];
+let actions=clone(BUILTIN_ACTIONS),draftSteps=[],actPreviewRaf=0;
+
+function mergeLibrary(){
+  const L=libLoad();
   for(const it of L.poses||[]){
-    // a library pose may replace a built-in recipe of the same name (data beats hand-tuning), never a pose of this character
-    // the later save wins: a pose overwritten on another device replaces this device's older copy of the same name
     const i=poses.findIndex(p=>p.name===it.name);if(i>=0&&!poses[i].b&&(poses[i].t||0)>=(it.t||0))continue;
     let p=null;
     if(it.dir)p=resolveDirPose(it);
     else{const ang={};for(const[r,v]of Object.entries(it.roles||{})){const n=byRole(r);if(n)ang[n.id]=v}if(Object.keys(ang).length)p={name:it.name,pose:ang,layer:it.layer}}
-    if(!p)continue;p.lib=1;p.t=it.t||0;delete p.b;if(i>=0)poses[i]=p;else poses.push(p)}
-  for(const f of L.faces||[])if(!faces.some(x=>x.name===f.name))faces.push(f);
-  for(const m of L.mouths||[])if(!mouths.some(x=>x.name===m.name))mouths.push(m);
+    if(!p)continue;p.lib=1;p.t=it.t||0;delete p.b;if(i>=0)poses[i]=p;else poses.push(p);
+  }
+  actions=clone(BUILTIN_ACTIONS);
+  for(const act of L.actions||[]){
+    const i=actions.findIndex(a=>a.name===act.name);
+    const copy=clone(act);delete copy.b;
+    if(i>=0)actions[i]=copy;else actions.push(copy);
+  }
+  // Deep-clone faces before pxFaces() so normalized hw:1 in storage is NEVER mutated!
+  for(const f of L.faces||[]){
+    const cf=clone(f),i=faces.findIndex(x=>x.name===cf.name);
+    if(i<0)faces.push(cf);else if(!faces[i].b&&(cf.t||0)>(faces[i].t||0))faces[i]=cf;
+  }
+  for(const m of L.mouths||[]){
+    const cm=clone(m),i=mouths.findIndex(x=>x.name===cm.name);
+    if(i<0)mouths.push(cm);else if(!mouths[i].b&&(cm.t||0)>(mouths[i].t||0))mouths[i]=cm;
+  }
   pxFaces();
+  refreshCloudChars();
+  updateSyncStatsUI();
 }
-// face moves stored in head widths (hw:1: built-ins, Claude's data) become this character's pixels
-function pxFaces(){const k=headW();for(const f of faces)for(const v of Object.values(f.feat||{}))if(v&&v.hw){for(const q of['dx','dy'])if(v[q]!=null)v[q]=+(v[q]*k).toFixed(2);delete v.hw}}
+function pxFaces(){
+  const k=headW();
+  for(const f of faces)for(const v of Object.values(f.feat||{}))if(v&&v.hw){
+    if(v._dx0==null)v._dx0=v.dx||0;if(v._dy0==null)v._dy0=v.dy||0;
+    if(v.dx!=null)v.dx=+(v._dx0*k).toFixed(2);
+    if(v.dy!=null)v.dy=+(v._dy0*k).toFixed(2);
+  }
+}
 
-/* =================== VIDEO: script → state(t) =================== */
-const SCENES=[['#8496b0','#aebdd3'],['#f2c3dc','#a58ad4'],['#232846','#4d4175']];
-const bgImgs=[null,null,null];
-let cues={pose:[],speak:[],gest:[],layer:[],scene:[],cap:[],face:[],mouth:[]},scriptEnd=10,dur=10,tNow=0,playing=false,frameMode='w';
+function resolveStepAngles(step){
+  if(step.roles){const o={};for(const[r,v]of Object.entries(step.roles)){const n=byRole(r);if(n)o[n.id]=v}return o}
+  if(step.pose){const p=findPose(step.pose);return p?{...(p.pose||{})}:{}}
+  return{};
+}
+function previewAction(act){
+  if(!act)return;cancelAnimationFrame(actPreviewRaf);
+  const durA=Math.max(.4,act.dur||2),tStart=performance.now();
+  const basePose={...pose},baseFace=curFaceName,baseFeat=clone(curFeat),baseLayer={...layerUI},baseRoot={...root};
+  const steps=(act.steps||[]).map(s=>({...s,ang:resolveStepAngles(s)}));
+  const anim=now=>{
+    const el=(now-tStart)/1000;
+    if(el>=durA){
+      const last=steps[steps.length-1];
+      if(last){pose={...last.ang};if(last.layer)layerUI={...layerUI,...last.layer};if(last.face){const f=faces.find(x=>x.name===last.face);if(f){curFaceName=f.name;curFeat=clone(f.feat)}}}
+      root={...baseRoot};Object.keys(pose).forEach(updSlider);buildLayers();refreshFaces();draw();return;
+    }
+    let curAng={...basePose},si=0;
+    for(let i=0;i<steps.length;i++)if(el>=(steps[i].at||0))si=i;
+    const sCur=steps[si],prevAng=si>0?steps[si-1].ang:basePose;
+    if(sCur){
+      const k=clamp((el-(sCur.at||0))/Math.max(.08,sCur.d||.35),0,1),e=naturalEase(k,springAmt);
+      const ids=new Set([...Object.keys(prevAng),...Object.keys(sCur.ang)]);
+      curAng={};ids.forEach(id=>{const a=prevAng[id]||0,b=sCur.ang[id]||0,d=((b-a+540)%360)-180;curAng[id]=norm(a+d*e)});
+      root.x=baseRoot.x+(sCur.dx||0)*e;root.y=baseRoot.y+(sCur.dy||0)*e;
+      if(sCur.layer)layerUI={...baseLayer,...sCur.layer};
+      if(sCur.face){const f=faces.find(x=>x.name===sCur.face);if(f){curFaceName=f.name;curFeat=clone(f.feat)}}
+    }
+    if(act.wave){const wEnv=Math.sin(Math.PI*clamp(el/durA,0,1));
+      for(const[r,w]of Object.entries(act.wave)){const n=byRole(r);if(n)curAng[n.id]=norm((curAng[n.id]||0)+(w.amp||0)*wEnv*Math.sin(el*2*Math.PI*(w.hz||1.5)+(w.phase||0)))}}
+    pose=curAng;draw();
+    actPreviewRaf=requestAnimationFrame(anim);
+  };
+  actPreviewRaf=requestAnimationFrame(anim);
+}
+
+function refreshActions(){
+  const box=$('#actionChips');if(!box)return;box.replaceChildren();
+  actions.forEach((act,i)=>{
+    const c=document.createElement('span');c.className='chip';
+    const b=document.createElement('button');b.textContent='▶ '+act.name;b.title=(act.desc||act.name)+` (${act.dur||2}초) — 눌러서 미리보기`;
+    b.onclick=()=>previewAction(act);c.append(b);
+    if(!act.b){
+      const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label',act.name+' 지우기');
+      x.onclick=()=>{actions.splice(i,1);libRemove('actions',act.name);refreshActions();autosave()};c.append(x);
+    }
+    box.append(c);
+  });
+  renderDraftSteps();
+}
+function renderDraftSteps(){
+  const box=$('#actStepList');if(!box)return;box.replaceChildren();
+  if(!draftSteps.length){const s=document.createElement('div');s.className='muted';s.textContent='아직 추가한 단계가 없어요. 인형 자세·표정을 잡고 [+ 단계 추가]를 누르세요.';box.append(s);return}
+  draftSteps.forEach((st,idx)=>{
+    const d=document.createElement('div');d.className='stepitem';
+    const sp=document.createElement('span');sp.textContent=`${idx+1}. 표정:${st.face||'기본'} · 관절 ${Object.keys(st.roles||{}).length}개`;
+    const del=document.createElement('button');del.textContent='×';del.style.padding='1px 6px';del.onclick=()=>{draftSteps.splice(idx,1);renderDraftSteps()};
+    d.append(sp,del);box.append(d);
+  });
+}
+$('#actAddStep').onclick=()=>{
+  const roles={};for(const[id,v]of Object.entries(pose)){const n=byId[id];if(n&&n.role)roles[n.role]=Math.round(v)}
+  draftSteps.push({roles,face:curFaceName||'기본',layer:{...layerUI},dx:Math.round(root.x||0),dy:Math.round(root.y||0)});
+  renderDraftSteps();msg(`단계 ${draftSteps.length}개를 담았어요. 다음 자세를 잡고 또 추가하거나 이름을 적어 [행동 저장]을 누르세요.`);
+};
+$('#actClearSteps').onclick=()=>{draftSteps=[];renderDraftSteps()};
+$('#actSave').onclick=()=>{
+  if(draftSteps.length<2){msg('연속 행동은 최소 2개 이상의 단계를 추가해 주세요.');return}
+  const name=cleanName($('#actName').value)||('행동'+(actions.length+1));
+  const durA=clamp(parseFloat($('#actDur').value)||2.2,.4,20);
+  const segD=+(durA/draftSteps.length).toFixed(2);
+  const steps=draftSteps.map((s,i)=>({at:+(i*segD).toFixed(2),d:+(segD*.85).toFixed(2),roles:s.roles,face:s.face,layer:s.layer,dx:s.dx,dy:s.dy}));
+  const act={name,dur:durA,desc:`사용자 등록 ${steps.length}단계 행동`,steps,t:Date.now()};
+  const idx=actions.findIndex(a=>a.name===name);
+  if(idx>=0)actions[idx]=act;else actions.push(act);
+  libAdd('actions',act);draftSteps=[];$('#actName').value='';refreshActions();autosave();
+  msg(`'${name}' 연속 행동을 저장·온라인 동기화했어요! 대본에서 action ${name} 으로 쓸 수 있어요.`);
+};
+
+/* ---------- Sync Modal & Learning Buttons ---------- */
+$('#syncBtn').onclick=()=>{const cfg=syncCfgLoad();$('#ghRepo').value=cfg.repo||'eumflix/puppetmaker';$('#ghToken').value=cfg.token||'';updateSyncStatsUI();$('#syncModal').hidden=false};
+$('#syncClose').onclick=()=>{$('#syncModal').hidden=true};
+$('#syncModal').addEventListener('click',e=>{if(e.target===$('#syncModal'))$('#syncModal').hidden=true});
+$('#syncSaveCfg').onclick=()=>{syncCfgSave({repo:$('#ghRepo').value.trim()||'eumflix/puppetmaker',token:$('#ghToken').value.trim()});setSyncDot('ok','동기화 설정을 이 브라우저에 저장했어요.');cloudPullAll()};
+$('#syncPullNow').onclick=async()=>{await cloudPullAll();await loadPartLib();mergeLibrary();refreshAll();msg('온라인에서 최신 관절·자세·행동 데이터를 불러왔어요.')};
+$('#syncPushNow').onclick=async()=>{await cloudPushAll(true)};
+$('#saveCloudCharBtn').onclick=()=>saveCloudCharacter($('#cloudCharName').value);
+$('#learnJointBtn').onclick=()=>{const r=learnCurrentRigPriors();msg(`현재 관절 비율 ${r.learned}곳을 학습 데이터에 반영했어요 (누적 ${r.total}회).`)};
+$('#learnBuildBtn').onclick=()=>{const r=learnCurrentRigPriors();msg(`수정한 관절·순서 ${r.learned}곳을 내 스타일로 학습·동기화했어요 (누적 ${r.total}회).`)};
+$('#libExportBtn').onclick=()=>{const L=libLoad();L.parts=partLib;saveFile('puppetmaker-library.json',new Blob([JSON.stringify(L,null,2)],{type:'application/json'}))};
+$('#libImportIn').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const inc=JSON.parse(await f.text());const merged=mergeLibData(libLoad(),inc);libWrite(merged);
+    for(const it of merged.parts||[])if(it&&it.id&&it.png)await PDB.put(it);
+    await loadPartLib();mergeLibrary();refreshAll();scheduleCloudPush();msg('통합 라이브러리를 복원·병합했어요.')}
+  catch(err){msg('라이브러리 파일을 읽지 못했어요.')}
+};
+
+/* =================== VIDEO: script → state(t) (with Natural Motion Physics & 10-Minute Opera Broadcast UI) =================== */
+const SCENES=[
+  ['#7ec8e3','#7bb661','마을광장'],
+  ['#f2c3dc','#a58ad4','사랑의 노을'],
+  ['#232846','#4d4175','오페라 밤무대'],
+  ['#9be15d','#00e3ae','아디나의 농장'],
+  ['#4b134f','#c94b4b','연회장·극장'],
+  ['#141e30','#243b55','아리아 스포트라이트']
+];
+const bgImgs=new Array(SCENES.length).fill(null);
+let springAmt=1.0;
+$('#springAmt').oninput=e=>{springAmt=e.target.value/100;$('#springAmtV').textContent=e.target.value+'%';draw();autosave()};
+
+/* Anticipation (예비 동작) + Overshoot (잔탄성) + Hierarchical Limb Lag (어깨→팔꿈치→손목 위상차 추종) */
+function naturalEase(k,sp=1){
+  if(k<=0)return 0;if(k>=1)return 1;
+  const base=ease(k);if(sp<=.01)return base;
+  const ant=-.045*sp*Math.sin(Math.PI*clamp(k/.22,0,1))*(1-clamp(k/.25,0,1));
+  const ov=.065*sp*Math.sin(Math.PI*clamp((k-.62)/.38,0,1));
+  return base+ant+ov;
+}
+const ROLE_LAG={forearm_L:.042,forearm_R:.042,hand_L:.082,hand_R:.082,shin_L:.035,shin_R:.035,shoe_L:.065,shoe_R:.065,skirt:.075};
+
+let cues={pose:[],speak:[],gest:[],layer:[],scene:[],cap:[],face:[],mouth:[],move:[],turn:[],scale:[],cam:[],speaker:[],bubble:[],bgm:[],place:[],titlecard:[]};
+let scriptEnd=10,dur=10,tNow=0,playing=false,frameMode='w';
 const FRAMES={w:[1920,1080],p:[1080,1920]};
-const DEFAULT_SCRIPT=`# 시간(초)  명령
+const DEFAULT_SCRIPT=`# 시간(초)  명령 (10분오페라 연출 예시)
 0.0  scene 1
+0.0  place 마을광장
+0.0  bgm 도니제티 '사랑의 묘약' — 자, 마을 사람들이여 들어보시오
 0.0  pose 차렷 0.1
-0.6  pose 두팔벌림 1.0
-0.8  speak on
-0.8  face 웃음 0.3
-0.8  caption 안녕하세요, 음플릭스입니다!
-3.0  nod
-3.2  caption 오늘은 오페라 한 편을 들려드릴게요.
-3.4  pose 설명 0.9
-6.0  pose 손흔들기 0.8
-6.4  wave R 2.2
-6.0  caption 자, 막이 오릅니다!
+0.5  action 약장수호객 2.4
+0.7  speak on
+0.7  speaker 둘카마라 싸다 싸! 기적의 물약! 원래는 1만 골드나 하는 것이지만,
+3.2  nod
+3.3  pose 설명 0.8
+3.3  speaker 둘카마라 여러분께만 특별히 단돈 1골드에 드리겠습니다!
+6.0  move 0.25 0 1.2
+6.2  pose 손흔들기 0.7
+6.4  wave R 2.0
+6.2  bubble 속마음 사실은 그냥 싸구려 포도주지롱~
+8.6  bubble
 8.8  scene 2
-8.8  pose 차렷 0.8
-9.0  scratch R 2.4
-9.0  face 한숨 0.4
-9.0  caption 어디까지 이야기했더라…
-11.8 pose 만세 0.9
-11.8 face 놀람 0.2
-11.8 caption 그래요, 이제 시작입니다!
-14.0 speak off
-14.0 caption
-14.6 pose 처음 1.0
-14.6 face 기본 0.5
+8.8  place 아디나의 농장
+8.8  move 0 0 0.9
+9.0  action 아리아열창 3.0
+9.0  speaker 네모리노 아아, 남몰래 흘리는 저 눈물… 그녀도 나를 사랑하는구나!
+12.4 speak off
+12.4 speaker
+12.6 action 무대정중인사 2.0
 `;
 function lastBefore(a,t){let r=null;for(const c of a){if(c.t<=t)r=c;else break}return r}
 function findPose(name){if(name==='처음'||name==='rest')return{pose:{}};return poses.find(p=>p.name===name)||null}
-function poseAt(t){
+function findAction(name){return actions.find(a=>a.name===name)||BUILTIN_ACTIONS.find(a=>a.name===name)||null}
+
+function poseAt(t,useSpring=true){
   const l=lastBefore(cues.pose,t);if(!l)return{};
-  const k=l.d>0?Math.min(1,(t-l.t)/l.d):1,e=ease(k),o={};
-  const ids=new Set([...Object.keys(l.from),...Object.keys(l.to)]);
-  ids.forEach(id=>{const a=l.from[id]||0,b=l.to[id]||0,d=((b-a+540)%360)-180;o[id]=a+d*e});return o;
+  const o={},ids=new Set([...Object.keys(l.from),...Object.keys(l.to)]);
+  ids.forEach(id=>{
+    const n=byId[id],lag=useSpring&&n&&n.role?(ROLE_LAG[n.role]||0)*springAmt:0;
+    const te=Math.max(l.t,t-lag);
+    const k=l.d>0?clamp((te-l.t)/l.d,0,1):1;
+    const e=useSpring?naturalEase(k,springAmt):ease(k);
+    const a=l.from[id]||0,b=l.to[id]||0,d=((b-a+540)%360)-180;
+    o[id]=a+d*e;
+  });
+  return o;
 }
+function moveAt(t){
+  const l=lastBefore(cues.move,t);if(!l)return{x:0,y:0,walking:0};
+  const k=l.d>0?clamp((t-l.t)/l.d,0,1):1,e=ease(k);
+  const dist=Math.hypot(l.tx-l.fx,l.ty-l.fy);
+  const walking=(k>0&&k<1&&dist>.04)?Math.sin(Math.PI*k):0;
+  return{x:l.fx+(l.tx-l.fx)*e,y:l.fy+(l.ty-l.fy)*e,walking};
+}
+function scaleAt(t){
+  const l=lastBefore(cues.scale,t);if(!l)return 1;
+  const k=l.d>0?clamp((t-l.t)/l.d,0,1):1;return l.fs+(l.ts-l.fs)*ease(k);
+}
+function camAt(t){
+  const l=lastBefore(cues.cam,t);if(!l)return{z:1,x:0,y:0};
+  const k=l.d>0?clamp((t-l.t)/l.d,0,1):1,e=ease(k);
+  return{z:l.fz+(l.tz-l.fz)*e,x:l.fx+(l.tx-l.fx)*e,y:l.fy+(l.ty-l.fy)*e};
+}
+
 function parseScript(txt){
-  cues={pose:[],speak:[],gest:[],layer:[],scene:[],cap:[],face:[],mouth:[]};const errs=[];let end=0;const rows=[];
+  cues={pose:[],speak:[],gest:[],layer:[],scene:[],cap:[],face:[],mouth:[],move:[],turn:[],scale:[],cam:[],speaker:[],bubble:[],bgm:[],place:[],titlecard:[]};
+  const errs=[];let end=0;const rows=[];
   txt.split(/\r?\n/).forEach((line,i)=>{const s=line.trim();if(!s||s[0]==='#')return;
     const m=s.match(/^([\d.]+)\s+(\S+)\s*(.*)$/);if(!m){errs.push((i+1)+'번째 줄: 형식을 읽지 못했어요');return}
     rows.push({t:parseFloat(m[1]),cmd:m[2].toLowerCase(),arg:m[3],ln:i+1})});
   rows.sort((a,b)=>a.t-b.t);
   for(const r of rows){const a=r.arg.split(/\s+/).filter(Boolean);end=Math.max(end,r.t);
     if(r.cmd==='pose'){const p=findPose(a[0]||'');if(!p){errs.push(r.ln+`번째 줄: 저장된 자세 "${a[0]}"가 없어요`);continue}
-      const d=a[1]!==undefined?parseFloat(a[1]):.8;cues.pose.push({t:r.t,d,to:p.pose||{},from:poseAt(r.t)});
+      const d=a[1]!==undefined?parseFloat(a[1]):.8;cues.pose.push({t:r.t,d,to:p.pose||{},from:poseAt(r.t,false)});
       if(p.layer)['L','R'].forEach(sd=>p.layer[sd]&&cues.layer.push({t:r.t,side:sd,val:p.layer[sd]}));end=Math.max(end,r.t+d)}
+    else if(r.cmd==='action'){
+      const act=findAction(a[0]||'');if(!act){errs.push(r.ln+`번째 줄: 등록된 행동 "${a[0]}"이 없어요`);continue}
+      const targetDur=a[1]!==undefined?Math.max(.3,parseFloat(a[1])):Math.max(.4,act.dur||2);
+      const ratio=targetDur/Math.max(.4,act.dur||2);
+      for(const stp of act.steps||[]){
+        const stT=r.t+(stp.at||0)*ratio,stD=Math.max(.08,(stp.d||.35)*ratio),ang=resolveStepAngles(stp);
+        if(Object.keys(ang).length)cues.pose.push({t:stT,d:stD,to:ang,from:poseAt(stT,false)});
+        if(stp.layer)['L','R'].forEach(sd=>stp.layer[sd]&&cues.layer.push({t:stT,side:sd,val:stp.layer[sd]}));
+        if(stp.face){const f=faces.find(x=>x.name===stp.face);if(f){const prev=faceAt(stT);cues.face.push({t:stT,d:Math.min(.35,stD),from:prev.feat,to:clone(f.feat),fromMouth:prev.mouth,mouth:f.mouth||null})}}
+      }
+      cues.gest.push({t:r.t,type:'actionWave',act,d:targetDur,ratio});
+      end=Math.max(end,r.t+targetDur);
+    }
+    else if(r.cmd==='move'){
+      const tx=parseFloat(a[0]||'0')||0;
+      const hasY=a.length>=3,ty=hasY?(parseFloat(a[1])||0):moveAt(r.t).y;
+      const d=parseFloat(hasY?a[2]:(a[1]??'1.0'))||.8,cur=moveAt(r.t);
+      if(Math.abs(tx-cur.x)>.03)cues.turn.push({t:r.t,flip:tx<cur.x});
+      cues.move.push({t:r.t,d,fx:cur.x,fy:cur.y,tx,ty});end=Math.max(end,r.t+d);
+    }
+    else if(r.cmd==='turn'){const dir=(a[0]||'R').toUpperCase();cues.turn.push({t:r.t,flip:dir==='L'||dir==='LEFT'})}
+    else if(r.cmd==='scale'){const ts=clamp(parseFloat(a[0]||'1')||1,.2,3),d=parseFloat(a[1]??'.6')||.6;cues.scale.push({t:r.t,d,fs:scaleAt(r.t),ts});end=Math.max(end,r.t+d)}
+    else if(r.cmd==='cam'){
+      const tz=clamp(parseFloat(a[0]||'1')||1,.5,3),tx=parseFloat(a[1]||'0')||0,ty=parseFloat(a[2]||'0')||0,d=parseFloat(a[3]??'.9')||.9,cur=camAt(r.t);
+      cues.cam.push({t:r.t,d,fz:cur.z,fx:cur.x,fy:cur.y,tz,tx,ty});end=Math.max(end,r.t+d);
+    }
     else if(r.cmd==='face'){const f=faces.find(x=>x.name===a[0]);if(!f){errs.push(r.ln+`번째 줄: 표정 "${a[0]}"이 없어요`);continue}
       const d=a[1]!==undefined?parseFloat(a[1]):.3,prev=faceAt(r.t);cues.face.push({t:r.t,d,from:prev.feat,to:clone(f.feat),fromMouth:prev.mouth,mouth:f.mouth||null})}
     else if(r.cmd==='mouth'){const nm=a[0]||'자동';if(nm!=='자동'&&!mouthByName(nm)){errs.push(r.ln+`번째 줄: 입모양 "${nm}"이 없어요`);continue}cues.mouth.push({t:r.t,name:nm==='자동'?null:nm})}
@@ -1962,24 +2545,54 @@ function parseScript(txt){
       if(!['front','torso','back','mid'].includes(z)||!['L','R','ALL','BOTH'].includes(sd)){errs.push(r.ln+'번째 줄: layer L|R|ALL front|torso|back 형식으로 써 주세요');continue}
       (sd==='L'||sd==='R'?[sd]:['L','R']).forEach(x=>cues.layer.push({t:r.t,side:x,val:z==='mid'?'back':z}))}
     else if(r.cmd==='scene'){const n=clamp(parseInt(a[0]||'1',10)||1,1,SCENES.length)-1,prev=lastBefore(cues.scene,r.t);cues.scene.push({t:r.t,n,from:prev?prev.n:n})}
-    else if(r.cmd==='caption')cues.cap.push({t:r.t,text:r.arg});
+    else if(r.cmd==='caption'){cues.cap.push({t:r.t,text:r.arg});cues.speaker.push({t:r.t,name:'',text:''})}
+    else if(r.cmd==='speaker'){
+      if(!a.length){cues.speaker.push({t:r.t,name:'',text:''});cues.cap.push({t:r.t,text:''})}
+      else{const spk=a[0],restTxt=r.arg.trim().slice(spk.length).trim();cues.speaker.push({t:r.t,name:spk,text:restTxt});cues.cap.push({t:r.t,text:''})}
+    }
+    else if(r.cmd==='bubble'){
+      if(!a.length)cues.bubble.push({t:r.t,kind:'',text:''});
+      else{const k0=a[0],isThought=/^(속마음|생각|thought)$/i.test(k0),isSpeech=/^(말|말풍선|speech)$/i.test(k0);
+        const txt=(isThought||isSpeech)?r.arg.trim().slice(k0.length).trim():r.arg.trim();
+        cues.bubble.push({t:r.t,kind:isThought?'thought':'speech',text:txt})}
+    }
+    else if(r.cmd==='bgm')cues.bgm.push({t:r.t,text:r.arg.trim()});
+    else if(r.cmd==='place')cues.place.push({t:r.t,text:r.arg.trim()});
+    else if(r.cmd==='titlecard'){const d=2.2;cues.titlecard.push({t:r.t,text:r.arg.trim(),d});if(r.arg.trim())end=Math.max(end,r.t+d)}
     else errs.push(r.ln+`번째 줄: 모르는 명령 "${r.cmd}"`)}
-  cues.layer.sort((a,b)=>a.t-b.t);
+  cues.layer.sort((a,b)=>a.t-b.t);cues.pose.sort((a,b)=>a.t-b.t);cues.face.sort((a,b)=>a.t-b.t);
   scriptEnd=end+1.5;return errs;
 }
+
 /* audio envelope, computed once so mouth(t) is a pure function of t */
-let env=null,envRate=100,audBuf=null;
+let env=null,envRate=100;
 function envAt(t){if(!env)return 0;const i=t*envRate,a=Math.floor(i),f=i-a;if(a<0||a>=env.length-1)return 0;return env[a]*(1-f)+env[a+1]*f}
 function talkAt(t){
-  if(env){let on=0;for(let k=0;k<=12;k++)if(envAt(t-k*.03)>.08)on=1;return on}
-  const s=lastBefore(cues.speak,t);if(!s)return 0;const k=Math.min(1,(t-s.t)/.3);return s.on?k:1-k;
+  const s=lastBefore(cues.speak,t);
+  if(env){
+    if(cues.speak.length&&(!s||!s.on))return 0;
+    let on=0;for(let k=0;k<=12;k++)if(envAt(t-k*.03)>.065)on=1;return on;
+  }
+  if(!s)return 0;const k=Math.min(1,(t-s.t)/.3);return s.on?k:1-k;
 }
 function faceAt(t){const l=lastBefore(cues.face,t);if(!l)return{feat:{},mouth:null};const k=l.d>0?Math.min(1,(t-l.t)/l.d):1;return{feat:mixFeat(l.from,l.to,ease(k)),mouth:k<.5?l.fromMouth:l.mouth}}
+
 function stateAt(t){
-  const st={ang:poseAt(t),root:{x:0,y:0},mouth:0,blink:0,layer:{L:'back',R:'back'}};
+  const mv=moveAt(t),tn=lastBefore(cues.turn,t);
+  const st={ang:poseAt(t,true),root:{x:0,y:0},stageX:mv.x,stageY:mv.y,scale:scaleAt(t),flipX:!!(tn&&tn.flip),cam:camAt(t),mouth:0,blink:0,layer:{L:'back',R:'back'}};
   for(const sd of['L','R']){const c=[...cues.layer].filter(c=>c.side===sd&&c.t<=t).pop();if(c)st.layer[sd]=c.val}
   const talk=talkAt(t);
   applyIdle(st,t,talk);
+  // Walking cycle leg swing & step bounce when moving across stage
+  if(mv.walking>0.01){
+    const ph=t*2*Math.PI*2.4,sw=18*mv.walking;
+    const tL=byRole('thigh_L'),tR=byRole('thigh_R'),sL=byRole('shin_L'),sR=byRole('shin_R');
+    if(tL)st.ang[tL.id]=(st.ang[tL.id]||0)+sw*Math.sin(ph);
+    if(tR)st.ang[tR.id]=(st.ang[tR.id]||0)-sw*Math.sin(ph);
+    if(sL)st.ang[sL.id]=(st.ang[sL.id]||0)+Math.max(0,sw*.6*Math.cos(ph));
+    if(sR)st.ang[sR.id]=(st.ang[sR.id]||0)+Math.max(0,-sw*.6*Math.cos(ph));
+    st.root.y-=Math.abs(Math.sin(ph))*12*mv.walking;
+  }
   const fa=faceAt(t),mc=lastBefore(cues.mouth,t);
   let mouthName=(mc&&mc.name)||fa.mouth;
   let v=-1;
@@ -1988,12 +2601,28 @@ function stateAt(t){
   st.feat=buildFeat(fa.feat,mouthName);
   if(v>=0){const sh=talkShape(v);if(sh)st.feat.mouth=shapeFeat(sh)}
   for(const g of cues.gest){if(t<g.t||t>=g.t+g.d)continue;const k=(t-g.t)/g.d,w=Math.sin(Math.PI*k);
-    if(g.type==='nod'){const h=byRole('head');if(h)st.ang[h.id]=(st.ang[h.id]||0)+6*w}
+    if(g.type==='nod'){const h=byRole('head');if(h)st.ang[h.id]=(st.ang[h.id]||0)+7*w}
     else if(g.type==='wave'){const f=byRole('forearm_'+g.side),hd=byRole('hand_'+g.side),s=g.side==='L'?-1:1,a=24*w*Math.sin((t-g.t)*2*Math.PI*2.6);
       if(f)st.ang[f.id]=(st.ang[f.id]||0)+s*a;if(hd)st.ang[hd.id]=(st.ang[hd.id]||0)+s*a*.5}
-    else if(g.type==='scratch'){scratch(st,g,t)}}
+    else if(g.type==='scratch'){scratch(st,g,t)}
+    else if(g.type==='actionWave'&&g.act){
+      const el=(t-g.t)/(g.ratio||1);
+      for(const stp of g.act.steps||[]){
+        if(el>=(stp.at||0)&&el<(stp.at||0)+(stp.d||.35)*1.5){
+          const sk=clamp((el-(stp.at||0))/Math.max(.08,stp.d||.35),0,1),se=Math.sin(Math.PI*sk);
+          st.root.x+=(stp.dx||0)*se;st.root.y+=(stp.dy||0)*se;
+        }
+      }
+      if(g.act.wave){for(const[r,wv]of Object.entries(g.act.wave)){const n=byRole(r);if(n)st.ang[n.id]=(st.ang[n.id]||0)+(wv.amp||0)*w*Math.sin((t-g.t)*2*Math.PI*(wv.hz||1.5)+(wv.phase||0))}}
+    }
+  }
   const sc=lastBefore(cues.scene,t);st.scene=sc?sc.n:0;st.sceneFrom=sc?sc.from:0;st.sceneK=sc?Math.min(1,(t-sc.t)/.6):1;
   const cp=lastBefore(cues.cap,t);st.caption=cp?cp.text:'';
+  const spk=lastBefore(cues.speaker,t);st.speaker=spk&&spk.text?spk:null;
+  const bb=lastBefore(cues.bubble,t);st.bubble=bb&&bb.text?bb:null;
+  const bgm=lastBefore(cues.bgm,t);st.bgm=bgm?bgm.text:'';
+  const pl=lastBefore(cues.place,t);st.place=pl?pl.text:'';
+  const tc=cues.titlecard.find(c=>c.text&&t>=c.t&&t<=c.t+c.d);st.titlecard=tc?{text:tc.text,k:Math.min(1,(t-tc.t)/.25,(tc.t+tc.d-t)/.25)}:null;
   return st;
 }
 function scratch(st,g,t){
@@ -2008,31 +2637,162 @@ function scratch(st,g,t){
   st.ang[fa.id]+=k*7*Math.sin((t-g.t)*2*Math.PI*4.2);
   st.ang[head.id]=(st.ang[head.id]||0)+k*(g.side==='L'?-4:4);
 }
-/* video frame: frame-space (FW×FH) → canvas */
-const capFont='600 46px "IBM Plex Sans KR","Apple SD Gothic Neo",system-ui,sans-serif';
+
+/* ---------- 10-Minute Opera Broadcast Overlay Helpers ---------- */
+const SPEAKER_COLORS={'둘카마라':'#7a3db8','네모리노':'#c25e28','아디나':'#c94277','벨코레':'#b8292f','해설':'#2c5282'};
+function speakerColor(nm){
+  if(SPEAKER_COLORS[nm])return SPEAKER_COLORS[nm];
+  let h=0;for(const c of String(nm||''))h=(h*31+c.charCodeAt(0))%360;
+  return`hsl(${h},55%,42%)`;
+}
+function roundRectPath(g,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();
+}
+function drawHeadBadge(g,bx,by,sz,st){
+  const head=byRole('head');if(!head||!sheet)return;
+  const ev=makeEval({...st,root:{x:0,y:0}}),hp=ev.partOf(head);if(!hp)return;
+  const c=ap(ev.PM(head),hp.w/2,hp.h*.48),span=Math.max(hp.w,hp.h)*1.35,k=sz/span;
+  g.save();roundRectPath(g,bx,by,sz,sz,22);g.fillStyle='#f8f5f0';g.fill();g.clip();
+  const M=mul(g.getTransform?I:I,mul(T(bx+sz/2,by+sz*.54),mul(Sc(k,k),T(-c[0],-c[1]))));
+  // Render puppet clipped inside portrait badge using current canvas transform
+  const curT=g.getTransform();
+  renderPuppet(g,mul([curT.a,curT.b,curT.c,curT.d,curT.e,curT.f],M),{...st,root:{x:0,y:0}},null);
+  g.restore();
+  g.save();roundRectPath(g,bx,by,sz,sz,22);g.lineWidth=5;g.strokeStyle='#fff';g.stroke();g.restore();
+}
+function drawBubble(g,hx,hy,bb){
+  g.save();g.font='600 32px "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+  const lines=wrapText(g,bb.text,420),lh=42,pw=Math.min(460,Math.max(180,...lines.map(l=>g.measureText(l).width))+56),ph=lines.length*lh+38;
+  const bx=clamp(hx-pw/2,40,1920-pw-40),by=Math.max(36,hy-ph-46);
+  g.shadowColor='rgba(0,0,0,.22)';g.shadowBlur=14;g.shadowOffsetY=5;
+  g.fillStyle='#fff';g.strokeStyle='#22252b';g.lineWidth=3.5;
+  if(bb.kind==='thought'){
+    // Cloud thought bubble + trailing dots (like 10분오페라 사랑의 묘약!)
+    roundRectPath(g,bx,by,pw,ph,36);g.fill();g.shadowColor='transparent';g.stroke();
+    for(const[dx,dy,rad]of[[0,16,11],[8,34,7],[14,47,4.5]]){g.beginPath();g.arc(clamp(hx+dx,bx+30,bx+pw-30),by+ph+dy,rad,0,7);g.fill();g.stroke()}
+  }else{
+    roundRectPath(g,bx,by,pw,ph,22);g.fill();g.shadowColor='transparent';g.stroke();
+    const tx=clamp(hx,bx+34,bx+pw-34);
+    g.beginPath();g.moveTo(tx-14,by+ph-2);g.lineTo(tx,by+ph+26);g.lineTo(tx+14,by+ph-2);g.closePath();g.fill();
+    g.beginPath();g.moveTo(tx-14,by+ph);g.lineTo(tx,by+ph+26);g.lineTo(tx+14,by+ph);g.stroke();
+  }
+  g.fillStyle='#1b1e24';g.textAlign='center';g.textBaseline='middle';
+  let ty=by+ph/2-(lines.length-1)*lh/2;
+  for(const ln of lines){g.fillText(ln,bx+pw/2,ty);ty+=lh}
+  g.restore();
+}
+
+const capFont='600 44px "IBM Plex Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",system-ui,sans-serif';
+function paintOperaBackdrop(g,i,FW,FH){
+  const im=bgImgs[i];
+  if(im&&im.naturalWidth){const k=Math.max(FW/im.naturalWidth,FH/im.naturalHeight),dw=im.naturalWidth*k,dh=im.naturalHeight*k;g.drawImage(im,(FW-dw)/2,(FH-dh)/2,dw,dh);return}
+  const sc=SCENES[i%SCENES.length];
+  if(i===0||i===3){
+    // Pastoral opera village / meadow backdrop (sky + soft clouds + green meadow horizon)
+    const sky=g.createLinearGradient(0,0,0,FH*.56);sky.addColorStop(0,i===0?'#5ea2dc':'#7bc6ea');sky.addColorStop(1,'#cde8f8');
+    g.fillStyle=sky;g.fillRect(0,0,FW,FH*.56);
+    g.fillStyle='rgba(255,255,255,.78)';
+    for(const[cx,cy,rx,ry]of[[340,170,130,42],[440,155,95,38],[1320,190,150,45],[1450,175,100,36]]){g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.fill()}
+    const grs=g.createLinearGradient(0,FH*.52,0,FH);grs.addColorStop(0,i===0?'#6da34d':'#7cb855');grs.addColorStop(1,'#3f6e2a');
+    g.fillStyle=grs;g.fillRect(0,FH*.52,FW,FH*.48);
+  }else{
+    const gr=g.createLinearGradient(0,0,0,FH);gr.addColorStop(0,sc[0]);gr.addColorStop(1,sc[1]);g.fillStyle=gr;g.fillRect(0,0,FW,FH);
+  }
+}
+
 function paintFrame(g,F,st){
   const[FW,FH]=FRAMES[frameMode];
-  const paint=i=>{const im=bgImgs[i];
-    if(im&&im.naturalWidth){const k=Math.max(FW/im.naturalWidth,FH/im.naturalHeight),dw=im.naturalWidth*k,dh=im.naturalHeight*k;g.drawImage(im,(FW-dw)/2,(FH-dh)/2,dw,dh);return}
-    const gr=g.createLinearGradient(0,0,0,FH);gr.addColorStop(0,SCENES[i][0]);gr.addColorStop(1,SCENES[i][1]);g.fillStyle=gr;g.fillRect(0,0,FW,FH)};
   setT(g,F);g.save();g.beginPath();g.rect(0,0,FW,FH);g.clip();
-  paint(st.sceneFrom);if(st.sceneK<1||st.scene!==st.sceneFrom){g.globalAlpha=st.sceneK;paint(st.scene);g.globalAlpha=1}
-  const[x0,y0,x1,y1]=charBounds(REST),ch=y1-y0,k=FH*.86/ch;
-  const C=mul(F,mul(T(FW/2,FH*.95),mul(Sc(k,k),T(-(x0+x1)/2,-y1))));
+  // Camera transform (zoom & pan around stage center)
+  const cam=st.cam||{z:1,x:0,y:0};
+  const CamM=mul(T(FW/2-cam.x*FW*.4,FH/2-cam.y*FH*.4),mul(Sc(cam.z,cam.z),T(-FW/2,-FH/2)));
+  const FC=mul(F,CamM);
+  setT(g,FC);
+  paintOperaBackdrop(g,st.sceneFrom||0,FW,FH);
+  if(st.sceneK<1||st.scene!==st.sceneFrom){g.globalAlpha=st.sceneK;paintOperaBackdrop(g,st.scene||0,FW,FH);g.globalAlpha=1}
+
+  const[x0,y0,x1,y1]=charBounds(REST),ch=y1-y0,k=(FH*.82/ch)*(st.scale||1);
+  const posX=FW*(.5+(st.stageX||0)*.42),posY=FH*(.93+(st.stageY||0)*.3);
+  const C=mul(FC,mul(T(posX,posY),mul(Sc(k,k),T(-(x0+x1)/2,-y1))));
   renderFigure(g,C,st);
+
+  if(st.bubble&&frameMode==='w'){
+    setT(g,FC);
+    drawBubble(g,posX,posY-ch*k-16,st.bubble);
+  }
+
+  // Screen-space Broadcast HUD (음플릭스 watermark, BGM, Location plaque, RPG Speaker Bar / Subtitle, Titlecard)
   setT(g,F);
-  if(st.caption){g.font=frameMode==='w'?capFont:capFont.replace('46px','52px');g.textAlign='center';g.textBaseline='middle';
-    const lines=wrapText(g,st.caption,FW-160),lh=frameMode==='w'?62:70;let y=FH-(frameMode==='w'?70:260)-(lines.length-1)*lh;
-    g.lineJoin='round';g.lineWidth=12;for(const ln of lines){g.strokeStyle='rgba(0,0,0,.72)';g.strokeText(ln,FW/2,y);g.fillStyle='#fff';g.fillText(ln,FW/2,y);y+=lh}}
+  if(frameMode==='w'&&(st.bgm||st.place||st.speaker)){
+    g.save();g.font='700 40px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+    g.fillStyle='#d92929';g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=8;g.textAlign='left';g.textBaseline='top';
+    g.fillText('음플릭스',38,30);g.restore();
+  }
+  if(st.bgm){
+    g.save();g.font='500 26px "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+    const txt=`♪ BGM : '${st.bgm}'`,tw=g.measureText(txt).width+36;
+    roundRectPath(g,FW-tw-34,28,tw,44,22);g.fillStyle='rgba(20,24,34,.52)';g.fill();
+    g.fillStyle='#fff';g.textAlign='right';g.textBaseline='middle';g.fillText(txt,FW-52,50);g.restore();
+  }
+  let placeReservedW=84;
+  if(st.place){
+    g.save();g.font='700 30px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+    const pw=Math.max(150,g.measureText(st.place).width+52),px=FW-pw-28,py=FH-74;
+    placeReservedW=pw+52;
+    roundRectPath(g,px,py,pw,54,10);g.fillStyle='#8b5a2b';g.fill();g.lineWidth=4;g.strokeStyle='#4e2f14';g.stroke();
+    g.fillStyle='#fff3dc';g.textAlign='center';g.textBaseline='middle';g.fillText(st.place,px+pw/2,py+28);g.restore();
+  }
+  if(st.speaker&&st.speaker.text){
+    const col=speakerColor(st.speaker.name),bx=84,by=FH-156,bw=FW-bx-placeReservedW,bh=112;
+    g.save();
+    g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=18;g.shadowOffsetY=6;
+    roundRectPath(g,bx,by,bw,bh,22);g.fillStyle=col;g.fill();g.shadowColor='transparent';
+    roundRectPath(g,bx+184,by+12,bw-198,bh-24,15);g.fillStyle='rgba(255,255,255,.95)';g.fill();
+    // Character portrait & nameplate on the left
+    drawHeadBadge(g,bx+24,by-48,118,st);
+    g.font='700 32px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+    g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+    g.fillText(st.speaker.name,bx+92,by+88);
+    // Dialogue text
+    g.font='600 36px "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+    g.fillStyle='#1d2026';g.textAlign='left';
+    const lines=wrapText(g,st.speaker.text,bw-246).slice(0,2),lh=44;
+    let ty=by+bh/2-(lines.length-1)*lh/2;
+    for(const ln of lines){g.fillText(ln,bx+208,ty);ty+=lh}
+    g.restore();
+  }else if(st.caption){
+    g.font=frameMode==='w'?capFont:capFont.replace('44px','50px');g.textAlign='center';g.textBaseline='middle';
+    const lines=wrapText(g,st.caption,FW-160),lh=frameMode==='w'?60:68;let y=FH-(frameMode==='w'?74:260)-(lines.length-1)*lh;
+    g.lineJoin='round';g.lineWidth=11;for(const ln of lines){g.strokeStyle='rgba(0,0,0,.78)';g.strokeText(ln,FW/2,y);g.fillStyle='#fff';g.fillText(ln,FW/2,y);y+=lh}
+  }
+  if(st.titlecard){
+    g.save();g.globalAlpha=clamp(st.titlecard.k,0,1);
+    const gr=g.createLinearGradient(0,0,FW,FH);gr.addColorStop(0,'#2ecc71');gr.addColorStop(1,'#27ae60');
+    g.fillStyle=gr;g.fillRect(0,0,FW,FH);
+    g.font='700 96px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+    g.textAlign='center';g.textBaseline='middle';g.lineWidth=14;g.strokeStyle='rgba(0,0,0,.25)';
+    const lines=wrapText(g,st.titlecard.text,FW-240);let ty=FH/2-(lines.length-1)*58;
+    for(const ln of lines){g.strokeText(ln,FW/2,ty+6);g.fillStyle='#eb2f5b';g.fillText(ln,FW/2,ty);ty+=116}
+    g.restore();
+  }
   g.restore();
 }
 function wrapText(g,text,maxW){const out=[];let line='';for(const ch of text){const tt=line+ch;if(g.measureText(tt).width>maxW&&line){out.push(line);line=ch.trim()?ch:''}else line=tt}if(line)out.push(line);return out}
+
 function drawVideo(){
   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(!sheet)return;
   const[FW,FH]=FRAMES[frameMode],pad=16,k=Math.min((cssW-pad*2)/FW,(cssH-pad*2)/FH);
-  const F=[k*dpr,0,0,k*dpr,((cssW-FW*k)/2)*dpr,((cssH-FH*k)/2)*dpr];
-  paintFrame(ctx,F,stateAt(tNow));
-  $('#time').textContent=fmt(tNow)+' / '+fmt(dur);const sk=$('#seek');if(document.activeElement!==sk)sk.value=Math.round(tNow/dur*1000);
+  const st=stateAt(tNow);
+  // Single-pass recording optimization: render 1080p recCv ONCE and blit onto preview canvas (cuts recording CPU/GPU load in HALF!)
+  if(recording&&recCv){
+    const rg=recCv.getContext('2d');rg.setTransform(1,0,0,1,0,0);rg.clearRect(0,0,recCv.width,recCv.height);
+    paintFrame(rg,I,st);
+    ctx.drawImage(recCv,((cssW-FW*k)/2)*dpr,((cssH-FH*k)/2)*dpr,FW*k*dpr,FH*k*dpr);
+  }else{
+    const F=[k*dpr,0,0,k*dpr,((cssW-FW*k)/2)*dpr,((cssH-FH*k)/2)*dpr];
+    paintFrame(ctx,F,st);
+  }
+  $('#time').textContent=fmt(tNow)+' / '+fmt(dur);const sk=$('#seek');if(document.activeElement!==sk)sk.value=Math.round(tNow/Math.max(.01,dur)*1000);
 }
 function fmt(x){x=Math.max(0,x);const m=Math.floor(x/60),s=x-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)}
 const aud=new Audio();let hasAudio=false,AC=null,aDest=null,lastTs=0;
@@ -2049,6 +2809,11 @@ $('#home').onclick=()=>seek(0);
 $('#seek').oninput=e=>{seek(e.target.value/1000*dur)};
 $('#frame').onchange=e=>{frameMode=e.target.value;draw()};
 $('#apply').onclick=()=>{const errs=parseScript($('#script').value);setDur();$('#scriptMsg').textContent=errs.length?errs.slice(0,3).join(' / '):'적용했어요.';autosave();draw()};
+$('#copyPromptBtn').onclick=async()=>{
+  const promptTxt=aiRules()+'\n\n[요청]\n위 인형 관절·자세·연속행동 목록을 적극 활용해서 음플릭스 [10분오페라] 스타일의 생동감 있는 연기 대본을 작성해 줘.';
+  try{await navigator.clipboard.writeText(promptTxt);msg('클로드·네온·카본용 AI 연출 프롬프트를 클립보드에 복사했어요!')}
+  catch(e){msg('프롬프트 복사에 실패했어요. 브라우저 권한을 확인해 주세요.')}
+};
 $('#audf').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;pause();
   aud.src=URL.createObjectURL(f);hasAudio=true;
@@ -2059,7 +2824,7 @@ $('#audf').onchange=async e=>{
   }catch(err){env=null;msg('음성 크기를 읽지 못해 입은 speak on/off로만 움직여요.')}
   aud.onloadedmetadata=()=>{setDur();seek(0);msg('음성을 불러왔어요 ('+fmt(aud.duration)+'). 입이 소리 크기에 맞춰 움직여요.')};
 };
-/* recording */
+/* recording (single-pass via drawVideo) */
 let recording=false,rec=null,chunks=[],lastBlob=null,recCv=null;
 function startRec(){
   if(typeof MediaRecorder==='undefined'){msg('이 브라우저에서는 녹화를 지원하지 않아요.');return}
@@ -2070,20 +2835,19 @@ function startRec(){
   try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:10e6}:{})}catch(e){msg('녹화를 시작하지 못했어요.');return}
   chunks=[];rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};rec.onstop=finishRec;rec.start(500);recording=true;
   $('#rec').textContent='⏹ 녹화 끝내기';$('#rec').classList.add('on');$('#vbox').replaceChildren();msg('처음부터 재생하며 녹화해요. 끝까지 가면 자동으로 멈춰요.');
-  seek(0);play();recLoop();
+  seek(0);play();
 }
-function recLoop(){if(!recording)return;const g=recCv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,recCv.width,recCv.height);paintFrame(g,I,stateAt(tNow));requestAnimationFrame(recLoop)}
 function stopRec(){if(rec&&rec.state!=='inactive')rec.stop();recording=false;$('#rec').textContent='⏺ 녹화 (.webm)';$('#rec').classList.remove('on')}
 function finishRec(){lastBlob=new Blob(chunks,{type:'video/webm'});const box=$('#vbox');box.replaceChildren();
   const vd=document.createElement('video');vd.src=URL.createObjectURL(lastBlob);vd.controls=true;const b=document.createElement('button');b.textContent='파일로 저장 (puppet.webm)';b.style.marginTop='8px';
   b.onclick=()=>saveFile('puppet.webm',lastBlob);box.append(vd,b);msg('녹화가 끝났어요 ('+(lastBlob.size/1048576).toFixed(1)+' MB).')}
 $('#rec').onclick=()=>{recording?(stopRec(),pause()):startRec()};
 function buildBgRow(){const bg=$('#bgRow');bg.replaceChildren();
-  SCENES.forEach((_,i)=>{const id='bg_'+i,l=document.createElement('label');l.className='btn';l.htmlFor=id;l.textContent='장면 '+(i+1);
+  SCENES.forEach((sc,i)=>{const id='bg_'+i,l=document.createElement('label');l.className='btn';l.htmlFor=id;l.textContent=(i+1)+'.'+(sc[2]||('장면'+(i+1)));
     const inp=document.createElement('input');inp.type='file';inp.id=id;inp.accept='image/*';inp.onchange=()=>{const f=inp.files[0];inp.value='';if(!f)return;const im=new Image();im.onload=()=>{bgImgs[i]=im;draw()};im.src=URL.createObjectURL(f)};bg.append(l,inp)});
-  const c=document.createElement('button');c.textContent='배경 지우기';c.onclick=()=>{bgImgs.fill(null);draw()};bg.append(c)}
+  const c=document.createElement('button');c.textContent='배경 초기화';c.onclick=()=>{bgImgs.fill(null);draw()};bg.append(c)}
 
-/* ---------- AI helper ---------- */
+/* ---------- AI helper (enriched with accumulated user styleMemory, actions, and joint corpus) ---------- */
 let sampleFn=null,aiCtl=null;const aiTurns=[];
 const AI_ERR={not_granted:'Claude 사용이 허용되지 않아 쓸 수 없어요.',rate_limited:'요청이 너무 잦아요. 잠시 후 다시 해 주세요.',invalid_json:'답을 읽지 못했어요. 한 번 더 부탁해 보세요.',refused:'그 요청은 처리하지 않았어요. 다르게 말씀해 보세요.'};
 function bub(c,t){const d=document.createElement('div');d.className='bub '+c;d.textContent=t;$('#aiLog').append(d);d.scrollIntoView({block:'nearest'});return d}
@@ -2094,38 +2858,54 @@ function rigInfo(){
     if(kid){const a=ev.pivot(n),b=ev.pivot(kid);dirTxt=`, 원래 그림에서 뼈 방향 ${Math.round(deg(Math.atan2(b[1]-a[1],b[0]-a[0])))}° (0=화면 오른쪽, 90=아래)`}
     return `- ${n.role||n.id} (${n.name})${dirTxt}`}).join('\n');
 }
-function aiRules(){return `너는 2D 종이 인형의 자세와 동작 대본을 만드는 도우미다. JSON 객체 하나만 답한다.
+function aiRules(){
+  const L=libLoad(),notes=(L.styleMemory&&L.styleMemory.notes)||[];
+  return `너는 음플릭스 [10분오페라] 2D 종이 인형의 자세·연속행동·연출 대본을 만드는 전문 감독이다. JSON 객체 하나만 답한다.
 [인형 관절] 각 관절 값은 원래 그림 자세에서 얼마나 돌릴지(도)다. +는 화면에서 시계 방향, −는 반시계 방향. 자식은 부모를 따라 돈다.
 ${rigInfo()}
 화면 왼쪽에 있는 팔이 L, 오른쪽이 R이다. 원래 그림은 두 팔을 옆으로 벌린 자세다. 팔을 내리려면 L은 대략 −50, R은 +50쯤 돌린다.
 [저장된 자세] ${poses.map(p=>p.name).join(', ')||'없음'} (처음 = 원래 그림)
+[저장된 연속행동] ${actions.map(a=>`${a.name}(${a.dur||2}s)`).join(', ')||'없음'}
 [표정] ${faces.map(f=>f.name).join(', ')} / [입모양] ${mouths.map(m=>m.name).join(', ')}
-새 표정은 얼굴 부위(brow_L, brow_R, eye_L, eye_R, mouth)를 조금씩 바꿔 만든다: dy(+는 아래로, 픽셀), dx(+는 오른쪽), rot(도, +는 시계 방향), sx·sy(가로·세로 배율, 1이 원래). 예: 화남 = 눈썹 안쪽 끝을 내림 {"brow_L":{"dy":4,"rot":16},"brow_R":{"dy":4,"rot":-16}}.
-[대본 명령] "시간(초) 명령": pose 이름 [초] / face 표정 [초] / mouth 입모양|자동 / speak on|off / wave R|L 초 / scratch R|L 초 / nod / layer R|L|ALL front|torso|back / scene 1~3 / caption 자막
-[답 형식] {"reply":"한두 문장(한국어)","poses":[{"name":"띄어쓰기 없는 한글 이름","angles":{"관절역할":도}}],"faces":[{"name":"이름","mouth":"입모양 이름","feat":{"부위":{"dy":0,"rot":0,"sx":1,"sy":1}}}],"script":"대본 전체(필요 없으면 빈 문자열)"}
+${notes.length?'[사용자 연출 스타일 학습 규칙]\n'+notes.map(n=>'- '+n).join('\n')+'\n':''}새 표정은 얼굴 부위(brow_L, brow_R, eye_L, eye_R, mouth)를 조금씩 바꿔 만든다: dy(+는 아래로, 픽셀), dx(+는 오른쪽), rot(도, +는 시계 방향), sx·sy(가로·세로 배율, 1이 원래).
+[대본 명령] "시간(초) 명령":
+- pose 이름 [초] / action 행동이름 [초] / move X [Y] [초] (-0.7~0.7) / turn L|R / scale 배율 [초] / cam 배율 [X] [Y] [초]
+- face 표정 [초] / mouth 입모양|자동 / speak on|off / wave R|L 초 / scratch R|L 초 / nod / layer R|L|ALL front|torso|back
+- scene 1~6 / speaker 배역이름 대사 / caption 해설자막 / bubble 말|속마음 대사 / bgm 아리아제목 / place 장소명 / titlecard 전환문구
+[답 형식] {"reply":"한두 문장(한국어)","poses":[{"name":"이름","angles":{"관절역할":도}}],"actions":[{"name":"행동이름","dur":2.2,"steps":[{"at":0,"pose":"자세이름","face":"표정이름","d":0.4,"dy":-6}]}],"faces":[{"name":"이름","mouth":"입모양","feat":{"부위":{"dy":0,"rot":0,"sx":1,"sy":1}}}],"script":"대본 전체(필요 없으면 빈 문자열)"}
 필요 없는 항목은 빈 배열로 둔다.`}
 async function initAI(){
   try{sampleFn=await window.claude?.use?.('sample')}catch(e){sampleFn=null}
-  if(!sampleFn){$('#aiIn').hidden=true;$('#aiGo').parentNode.hidden=true;bub('a','이 기능은 Claude 안에서 연 페이지에서만 동작해요. 자세는 캐릭터포즈 화면에서 직접 잡아 저장할 수 있어요.')}
+  if(!sampleFn){$('#aiIn').hidden=true;$('#aiGo').parentNode.hidden=true;bub('a','이 화면 밖에서는 [📋 AI 연출 프롬프트 복사] 버튼이나 [🎭 무대 감독]을 통해 클로드·제미나이 네온·카본으로 바로 대본과 영상을 만들 수 있어요.')}
+}
+function applyAIResult(res){
+  const added=[];
+  for(const p of(Array.isArray(res.poses)?res.poses:[]).slice(0,8)){if(!p||typeof p.angles!=='object')continue;const ang={};
+    for(const[k,v]of Object.entries(p.angles)){const n=byRole(k)||byId[k];if(n&&isFinite(+v))ang[n.id]=clamp(+v,-180,180)}
+    added.push(savePose(p.name,ang))}
+  for(const act of(Array.isArray(res.actions)?res.actions:[]).slice(0,6)){if(!act||!Array.isArray(act.steps)||!act.steps.length)continue;
+    const name=cleanName(act.name)||('행동'+(actions.length+1)),na={name,dur:clamp(+act.dur||2,.4,20),desc:act.desc||'AI 생성 행동',steps:act.steps,wave:act.wave,t:Date.now()};
+    const i=actions.findIndex(x=>x.name===name);if(i>=0)actions[i]=na;else actions.push(na);libAdd('actions',na);added.push('행동:'+name)}
+  for(const f of(Array.isArray(res.faces)?res.faces:[]).slice(0,6)){if(!f||typeof f.feat!=='object')continue;const feat={};
+    for(const[r,v]of Object.entries(f.feat)){if(!FE_PARTS.some(x=>x[0]===r)||typeof v!=='object')continue;const o={};FEAT_KEYS.forEach(k=>{if(isFinite(+v[k]))o[k]=clamp(+v[k],k[0]==='s'?.05:-60,k[0]==='s'?3:60)});feat[r]=o}
+    const name=cleanName(f.name)||('표정'+(faces.length+1));if(faces.some(x=>x.name===name&&x.b))continue;const nf={name,feat,t:Date.now()};if(f.mouth&&mouthByName(f.mouth))nf.mouth=f.mouth;
+    const i=faces.findIndex(x=>x.name===name);if(i>=0)faces[i]=nf;else faces.push(nf);libAdd('faces',nf);added.push('표정:'+name)}
+  refreshFaces();refreshActions();autosave();
+  return added;
 }
 async function aiAsk(){
   const q=$('#aiIn').value.trim();if(!q||!sampleFn||aiCtl)return;
   $('#aiIn').value='';bub('u',q);aiTurns.push({role:'user',content:q});
-  const turns=[{role:'user',content:aiRules()+'\n\n현재 대본:\n'+$('#script').value.slice(0,6000)},{role:'assistant',content:'{"reply":"알겠습니다.","poses":[],"script":""}'},...aiTurns.slice(-8)];
+  const turns=[{role:'user',content:aiRules()+'\n\n현재 대본:\n'+$('#script').value.slice(0,6000)},{role:'assistant',content:'{"reply":"알겠습니다.","poses":[],"actions":[],"faces":[],"script":""}'},...aiTurns.slice(-8)];
   aiCtl=new AbortController();$('#aiGo').disabled=true;$('#aiStop').disabled=false;$('#aiMsg').textContent='생각 중…';
   try{const res=await sampleFn.json(turns,{cache:false,signal:aiCtl.signal});
     if(!res||typeof res!=='object'||Array.isArray(res))throw{code:'invalid_json'};
     aiTurns.push({role:'assistant',content:JSON.stringify(res)});
-    const b=bub('a',String(res.reply||'만들었어요.').slice(0,600)),added=[];
-    for(const p of(Array.isArray(res.poses)?res.poses:[]).slice(0,6)){if(!p||typeof p.angles!=='object')continue;const ang={};
-      for(const[k,v]of Object.entries(p.angles)){const n=byRole(k)||byId[k];if(n&&isFinite(+v))ang[n.id]=clamp(+v,-180,180)}
-      added.push(savePose(p.name,ang))}
-    for(const f of(Array.isArray(res.faces)?res.faces:[]).slice(0,6)){if(!f||typeof f.feat!=='object')continue;const feat={};
-      for(const[r,v]of Object.entries(f.feat)){if(!FE_PARTS.some(x=>x[0]===r)||typeof v!=='object')continue;const o={};FEAT_KEYS.forEach(k=>{if(isFinite(+v[k]))o[k]=clamp(+v[k],k[0]==='s'?.05:-60,k[0]==='s'?3:60)});feat[r]=o}
-      const name=cleanName(f.name)||('표정'+(faces.length+1));if(faces.some(x=>x.name===name&&x.b))continue;const nf={name,feat};if(f.mouth&&mouthByName(f.mouth))nf.mouth=f.mouth;
-      const i=faces.findIndex(x=>x.name===name);if(i>=0)faces[i]=nf;else faces.push(nf);libAdd('faces',nf);added.push('표정:'+name)}
-    if(added.some(a=>a.startsWith('표정:'))){refreshFaces();autosave()}
-    if(added.length){const a=document.createElement('div');a.className='acts';added.forEach(n=>{const x=document.createElement('button');x.textContent='▶ '+n;x.onclick=()=>{setMode('play');if(n.startsWith('표정:')){const f=faces.find(q=>q.name===n.slice(3));if(f){curFaceName=f.name;curFeat=clone(f.feat);curMouth=f.mouth||null;refreshFaces();draw()}}else tweenTo(poses.find(p=>p.name===n))};a.append(x)});b.append(a)}
+    const b=bub('a',String(res.reply||'만들었어요.').slice(0,600)),added=applyAIResult(res);
+    if(added.length){const a=document.createElement('div');a.className='acts';added.forEach(n=>{const x=document.createElement('button');x.textContent='▶ '+n;x.onclick=()=>{setMode('play');
+      if(n.startsWith('표정:')){const f=faces.find(q=>q.name===n.slice(3));if(f){curFaceName=f.name;curFeat=clone(f.feat);curMouth=f.mouth||null;refreshFaces();draw()}}
+      else if(n.startsWith('행동:'))previewAction(findAction(n.slice(3)));
+      else tweenTo(poses.find(p=>p.name===n))};a.append(x)});b.append(a)}
     if(typeof res.script==='string'&&res.script.trim()){const txt=res.script.slice(0,8000),a=document.createElement('div');a.className='acts';
       const r=document.createElement('button');r.textContent='대본 교체';r.onclick=()=>{$('#script').value=txt;$('#apply').onclick()};
       const p=document.createElement('button');p.textContent='대본 끝에 붙이기';p.onclick=()=>{$('#script').value=$('#script').value.replace(/\s*$/,'\n')+txt+'\n';$('#apply').onclick()};a.append(r,p);b.append(a)}
@@ -2136,14 +2916,13 @@ $('#aiGo').onclick=aiAsk;$('#aiStop').onclick=()=>aiCtl&&aiCtl.abort();
 $('#aiIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();aiAsk()}});
 
 /* ---------- modes ---------- */
-/* 놀기: the cards live in one small panel over the stage, opened from the buttons above it */
-const PGROUPS=[['표정',['#faceChips']],['자세',['#poseChips','#tIK','#sliders']],['얼굴',['#plGrid','#rcPart','#fbPart']],['겹침',['#layerRow']],['그림자',['#shOn']]];
+const PGROUPS=[['표정',['#faceChips']],['자세',['#poseChips','#tIK','#sliders']],['행동',['#actCard']],['얼굴',['#plGrid','#rcPart','#fbPart']],['겹침',['#layerRow']],['그림자',['#shOn']]];
 let popOn=null;
 for(const[l,sels]of PGROUPS){for(const q of sels){const c=$(q).closest('.card');c.dataset.grp=l;$('#pop').append(c)}
   const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-expanded','false');b.onclick=()=>openPop(popOn===l?null:l);$('#tbar').append(b)}
 function openPop(l){popOn=l;$('#pop').hidden=!l;for(const c of $('#pop').children)c.hidden=c.dataset.grp!==l;
   for(const b of $('#tbar').children){const on=b.textContent===l;b.classList.toggle('on',on);b.setAttribute('aria-expanded',String(on))}}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popOn)openPop(null)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popOn)openPop(null);if(e.key==='Escape'&&!$('#syncModal').hidden)$('#syncModal').hidden=true});
 function setMode(m){
   $('#tbar').hidden=m!=='play';if(m!=='play')openPop(null);document.querySelector('.main').classList.toggle('solo',m==='play');
   if(mode==='video'&&m!=='video')pause();
@@ -2162,12 +2941,22 @@ $('#idle').onchange=e=>{idleOn=e.target.checked;t0=performance.now();if(idleOn)l
 $('#joints').onchange=e=>{showJoints=e.target.checked;draw()};
 $('#undo').onclick=undo;
 
-/* ---------- save / load ---------- */
-function rigData(){return{faceAmt,idleAmt,genParts:genParts.filter(g=>nodes.some(n=>n.part===g.key)),libParts:usedLibRecs(),format:'puppet-workshop',version:3,sheet:sheet.src,nodes,poses,pose,root,layer:layerUI,masks:masks.map(maskToJSON),script:$('#script').value,faces:faces.filter(f=>!f.b),poses:poses.filter(p=>!p.b),mouths:mouths.filter(m=>!m.b),extras,shadow,faceBase,curFeat,curFaceName,curMouth}}
+/* ---------- save / load (FIXED: duplicate `poses` key removed & standard browser download fallback added!) ---------- */
+function rigData(){return{faceAmt,idleAmt,springAmt,genParts:genParts.filter(g=>nodes.some(n=>n.part===g.key)),libParts:usedLibRecs(),format:'puppet-workshop',version:4,sheet:sheet.src,nodes,pose,root,layer:layerUI,masks:masks.map(maskToJSON),script:$('#script').value,faces:faces.filter(f=>!f.b),poses:poses.filter(p=>!p.b),actions:actions.filter(a=>!a.b),mouths:mouths.filter(m=>!m.b),extras,shadow,faceBase,curFeat,curFaceName,curMouth}}
 function autosave(){clearTimeout(autosave.t);autosave.t=setTimeout(()=>{try{localStorage.setItem('puppet-workshop-v4',JSON.stringify(rigData()))}catch(e){}},500)}
 async function saveFile(name,data){
-  if(!downloads){msg('이 화면에서는 파일 저장을 쓸 수 없어요. claude.ai에서 열어 주세요.');return}
-  try{await downloads.save({filename:name,data});msg(name+' 저장을 요청했어요.')}catch(e){msg(e&&e.code==='declined'?'저장을 취소했어요.':'저장하지 못했어요: '+(e&&e.message||e))}
+  if(downloads){
+    try{await downloads.save({filename:name,data});msg(name+' 저장을 요청했어요.');return}
+    catch(e){if(e&&e.code==='declined'){msg('저장을 취소했어요.');return}}
+  }
+  // Standard browser fallback (Chrome, Edge, Safari, GitHub Pages, local PC)
+  try{
+    const blob=data instanceof Blob?data:new Blob([data]);
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),15000);
+    msg(`'${name}' 파일을 다운로드했어요.`);
+  }catch(e){msg('저장하지 못했어요: '+(e&&e.message||e))}
 }
 $('#saveRig').onclick=()=>saveFile('인형.json',new Blob([JSON.stringify(rigData())],{type:'application/json'}));
 $('#savePng').onclick=()=>{
@@ -2190,41 +2979,91 @@ $('#fileIn').onchange=async e=>{
 };
 async function loadRig(d){
   if(!d||!d.sheet||!Array.isArray(d.nodes))throw new Error('인형 파일 형식이 아니에요');
-  if(!sheet||sheet.src!==d.sheet)useSheet(await parseSheet(d.sheet));
+  const resolvedSheet=d.sheet==='BUILTIN_SHEET'?SHEET_SRC:d.sheet;
+  if(!sheet||sheet.src!==resolvedSheet)useSheet(await parseSheet(resolvedSheet));
   nodes=d.nodes.map(n=>({fixed:false,role:'',...n}));pose=d.pose||{};root=d.root||{x:0,y:0};poses=d.poses||[];layerUI=d.layer||{L:'back',R:'back'};sel=null;reindex();
   masks=[];for(const m of d.masks||[]){try{masks.push(await maskFromJSON(m))}catch(e){}}
   if(typeof d.script==='string')$('#script').value=d.script;
   await loadExtras(d.extras);
   faces=[...clone(BUILTIN_FACES),...(d.faces||[]).filter(f=>!BUILTIN_FACES.some(b=>b.name===f.name))];
   mouths=[...clone(BUILTIN_MOUTHS),...(d.mouths||[]).filter(m=>!BUILTIN_MOUTHS.some(b=>b.name===m.name))];
+  if(Array.isArray(d.actions))d.actions.forEach(a=>{if(a&&a.name&&!BUILTIN_ACTIONS.some(b=>b.name===a.name))libAdd('actions',a)});
   if(d.shadow)shadow={...shadow,...d.shadow};
   curFeat=clone(d.curFeat||{});curFaceName=d.curFaceName??'기본';curMouth=d.curMouth||null;faceBase=clone(d.faceBase||{});
   idleAmt=d.idleAmt??.5;$('#idleAmt').value=Math.round(idleAmt*100);$('#idleAmtV').textContent=Math.round(idleAmt*100)+'%';
   faceAmt=d.faceAmt??1;$('#faceAmt').value=Math.round(faceAmt*100);$('#faceAmtV').textContent=Math.round(faceAmt*100)+'%';
+  springAmt=d.springAmt??1;$('#springAmt').value=Math.round(springAmt*100);$('#springAmtV').textContent=Math.round(springAmt*100)+'%';
   await loadGen(d.genParts);await importLibRecs(d.libParts);await loadPartLib();
   mergeLibrary();mergeRefPoses();await loadFaceArt();
+  if(mode==='video'){parseScript($('#script').value);setDur()}
   hist=[];refreshAll();fit();autosave();
 }
 $('#resetDefault').onclick=async()=>{await loadRig({...DEFAULT_RIG,sheet:SHEET_SRC});msg('할아버지 인형으로 되돌렸어요.')};
 
-/* ---------- boot ---------- */
+/* ---------- boot & Multi-Puppet Actor API (window.PuppetAPI) ---------- */
+const urlParams=new URLSearchParams(location.search);
+const isActorIframe=urlParams.get('actor')==='1';
+if(isActorIframe){document.body.style.background='transparent';document.querySelector('header').hidden=true;$('.side').hidden=true;$('#tbar').hidden=true;$('#zoomBox').hidden=true;$('.stage').style.cssText='background:transparent;border:0;height:100vh'}
+
 readColors();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readColors();masks.forEach(m=>m.tint=null);draw()});
 new MutationObserver(()=>{readColors();masks.forEach(m=>m.tint=null);draw()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 new ResizeObserver(()=>resize()).observe(stage);
 $('#script').value=DEFAULT_SCRIPT;buildBgRow();
+
+window.PuppetAPI={
+  ready:false,
+  loadRig,
+  loadCloudCharacter,
+  rigData,
+  applyRecolors:(rules)=>{
+    // Quick role-based palette transform so one base rig can play distinct costumes/characters!
+    for(const[roleOrId,list]of Object.entries(rules||{})){
+      const targets=nodes.filter(n=>n.role===roleOrId||n.id===roleOrId);
+      targets.forEach(n=>{n.recolor=clone(list)});
+    }
+    draw();
+  },
+  setScript:(txt)=>{$('#script').value=txt;const errs=parseScript(txt);setDur();draw();return errs},
+  setEnvelope:(arr,rate=100)=>{env=arr?Float32Array.from(arr):null;envRate=rate},
+  stateAt,
+  charBounds:()=>charBounds(REST),
+  renderOnStage:(targetCtx,stageTransform,t,override)=>{
+    if(!sheet)return null;
+    const st=stateAt(t);
+    if(override){
+      if(override.headTilt){const h=byRole('head');if(h)st.ang[h.id]=(st.ang[h.id]||0)+override.headTilt}
+      if(override.torsoTilt){const tr=byRole('torso');if(tr)st.ang[tr.id]=(st.ang[tr.id]||0)+override.torsoTilt}
+      if(override.flipX!==undefined)st.flipX=!!override.flipX;
+    }
+    const[x0,y0,x1,y1]=charBounds(REST),ch=y1-y0||1;
+    return{st,bounds:[x0,y0,x1,y1],ch,draw:(M_char)=>renderFigure(targetCtx,M_char,st),drawPortrait:(bx,by,sz)=>drawHeadBadge(targetCtx,bx,by,sz,st)};
+  },
+  applyAIResult,
+  getPoses:()=>poses.map(p=>p.name),
+  getActions:()=>actions.map(a=>({name:a.name,dur:a.dur,desc:a.desc})),
+  getFaces:()=>faces.map(f=>f.name),
+  syncPull:cloudPullAll,
+  syncPush:()=>cloudPushAll(true)
+};
+
 (async()=>{
-  let saved=null;try{saved=JSON.parse(localStorage.getItem('puppet-workshop-v4')||'null')}catch(e){}
+  let saved=null;if(!isActorIframe){try{saved=JSON.parse(localStorage.getItem('puppet-workshop-v4')||'null')}catch(e){}}
   const base={...DEFAULT_RIG,sheet:SHEET_SRC};
   try{await loadRig(saved&&saved.sheet?saved:base)}catch(e){await loadRig(base)}
   if(!$('#script').value.trim())$('#script').value=DEFAULT_SCRIPT;
-  setMode('play');resize();fit();
-  if(saved)msg('지난번 작업을 이어서 열었어요. 처음 상태가 필요하면 캐릭터제작 › [할아버지 인형으로 되돌리기].');
-  // shared library from the artifact's store (other devices, and anything Claude added)
-  dbPull().then(async got=>{if(!got)return;await loadPartLib();mergeLibrary();refreshAll()});
+  setMode(isActorIframe?'video':'play');resize();fit();
+  if(saved&&!isActorIframe)msg('지난번 작업을 이어서 열었어요. 처음 상태가 필요하면 캐릭터제작 › [할아버지 인형으로 되돌리기].');
+  await cloudPullAll();
+  await loadPartLib();mergeLibrary();
+  if(mode==='video'){parseScript($('#script').value);setDur()}
+  refreshAll();
+  window.PuppetAPI.ready=true;
+  if(window.parent&&window.parent!==window)window.parent.postMessage({type:'puppet:ready',actorId:urlParams.get('id')||''},'*');
 })();
 (async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(e){downloads=null}})();
 initAI();
-window.__pw={get nodes(){return nodes},get pose(){return pose},get masks(){return masks},setMode,draw,autoLayers,autoJoints,snapNode,byId:()=>byId,stateAt,parseScript,
+
+window.__pw={get nodes(){return nodes},get pose(){return pose},get masks(){return masks},get actions(){return actions},setMode,draw,autoLayers,autoJoints,snapNode,byId:()=>byId,stateAt,parseScript,
   screenOf:id=>{const ev=makeEval(liveState()),n=byId[id];return ap(V(),...ap(ev.W(n),n.x,n.y))},
   crop:(ang,x,y,w,h,s)=>{const c=document.createElement('canvas');c.width=w*s;c.height=h*s;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);renderFigure(g,mul(Sc(s,s),T(-x,-y)),{ang,root:{x:0,y:0},mouth:0,blink:0,layer:{L:'back',R:'back'},feat:{}});return c.toDataURL()},
   tidy:()=>tidyFromRef(),autoBuild:async()=>{masks=[];const n=await autoAssemble(()=>{});await refineToRef();await fillMissing();guessTree();const r=await tidyFromRef();refreshAll();return {n,r,area:ref.area*GS*GS}},

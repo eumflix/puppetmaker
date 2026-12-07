@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무대 감독 — 멀티 퍼펫 10분오페라 스튜디오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#13161c;--panel:#1c2029;--card:#232834;--ink:#eef1f7;--mut:#9aa3b5;
+  --line:#31384a;--accent:#e04f5f;--accent2:#7c5cff;--ok:#2ecc71;--chip:#293040;
+}
+html,body{height:100%;font-family:"IBM Plex Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;overflow:hidden}
+body.headless header,body.headless .side,body.headless .tbar{display:none!important}
+body.headless .app{display:block}
+body.headless .stage-wrap{height:100vh;padding:0}
+
+.app{display:grid;grid-template-rows:50px 1fr;grid-template-columns:1fr 410px;height:100vh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:16px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+header .badge{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(224,79,95,.18);color:#ff8a97;font-weight:600}
+.sp{flex:1}
+
+.stage-col{display:flex;flex-direction:column;min-width:0;min-height:0;background:#0d0f14}
+.stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:14px;min-height:0;position:relative}
+#stageCv{max-width:100%;max-height:100%;aspect-ratio:16/9;background:#000;border-radius:10px;box-shadow:0 14px 44px rgba(0,0,0,.55)}
+.tbar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-top:1px solid var(--line)}
+.tbar input[type=range]{flex:1;accent-color:var(--accent)}
+.time{font-variant-numeric:tabular-nums;color:var(--mut);min-width:104px;text-align:right;font-size:12px}
+
+.side{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:8px}
+.card h2{font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.muted{color:var(--mut);font-weight:400;font-size:11.5px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+button,.btn{font:inherit;font-size:12px;font-weight:600;padding:6px 11px;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:.12s}
+button:hover,.btn:hover{filter:brightness(1.12);border-color:#4b5672}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button.purple{background:var(--accent2);border-color:var(--accent2);color:#fff}
+button.rec.on{background:#d92929;border-color:#ff6b6b;color:#fff;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{opacity:.72}}
+
+input[type=text],select,textarea{font:inherit;font-size:12px;background:#161922;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 8px;width:100%}
+textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:11.5px;line-height:1.5;resize:vertical}
+
+.actor-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.actor-tab{padding:5px 10px;border-radius:99px;font-size:12px;background:#181c25;border:1px solid var(--line);cursor:pointer;display:flex;align-items:center;gap:5px}
+.actor-tab.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+.status-bar{font-size:12px;color:#cbd3e3;padding:6px 10px;background:#181c25;border-radius:7px;border:1px solid var(--line)}
+#iframePool{position:fixed;left:-9999px;top:-9999px;width:640px;height:360px;opacity:0;pointer-events:none;overflow:hidden}
+
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:100}
+.modal-bg.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:min(760px,94vw);max-height:88vh;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.modal h3{font-size:15px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>🎭 무대 감독 <span class="badge">멀티 퍼펫 10분오페라 엔진</span></h1>
+    <span class="muted" id="actorCountBadge">독립 인형 인스턴스 준비 중…</span>
+    <div class="sp"></div>
+    <a class="btn" href="./인형%20공방.html">🛠️ 인형 공방 (관절·행동 제작)</a>
+    <button id="btnPrompt" class="purple">📋 클로드·네온·카본 연출 프롬프트 복사</button>
+    <button id="btnPasteAI">🤖 AI 연출 JSON 적용</button>
+    <label class="btn">📂 열기 (.opera.json/음성/SRT)<input id="fileOpen" type="file" accept=".json,.srt,audio/*" multiple hidden></label>
+    <button id="btnSaveJson">💾 프로젝트 저장</button>
+  </header>
+
+  <div class="stage-col">
+    <div class="stage-wrap">
+      <canvas id="stageCv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="tbar">
+      <button id="btnPlay" class="pri">▶ 재생</button>
+      <button id="btnStop">⏹ 처음</button>
+      <input id="seek" type="range" min="0" max="1000" value="0">
+      <span class="time" id="timeLbl">0:00.0 / 0:18.0</span>
+      <button id="btnRec" class="rec">⏺ 1080p 녹화 (.webm)</button>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="status-bar" id="statusMsg">여러 개의 퍼펫메이커가 각 배역을 독립 연기합니다.</div>
+
+    <div class="card">
+      <h2>작품 · 방송 HUD 설정 <span class="muted">· 음플릭스 10분오페라 규격</span></h2>
+      <div class="row">
+        <input id="inpBrand" type="text" value="음플릭스" placeholder="좌상단 채널 로고" style="width:36%">
+        <input id="inpTitle" type="text" value="[10분오페라] 도니제티 '사랑의 묘약'" placeholder="작품 제목" style="width:61%">
+      </div>
+      <div class="row">
+        <select id="selDefaultScene" style="width:48%">
+          <option value="0">배경 1 · 이탈리아 마을광장</option>
+          <option value="1">배경 2 · 아디나의 황금빛 농장</option>
+          <option value="2">배경 3 · 벨코레 군 막사 앞</option>
+          <option value="3">배경 4 · 남유럽 달빛 정원 (아리아)</option>
+          <option value="4">배경 5 · 오페라 극장 벨벳 무대</option>
+          <option value="5">배경 6 · 결혼 축하 연회장</option>
+        </select>
+        <input id="inpDur" type="text" value="20" placeholder="총 길이(초)" style="width:24%" title="영상 총 길이(초)">
+        <label class="btn" style="width:24%;justify-content:center">🖼️ 배경추가<input id="bgFile" type="file" accept="image/*" hidden></label>
+      </div>
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer">
+          <input id="chkReaction" type="checkbox" checked> 비발화 배역 자동 시선·호흡 리액션
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>출연 배역 (독립 퍼펫메이커 인스턴스) <button id="btnAddActor">+ 배역 추가</button></h2>
+      <div class="actor-tabs" id="actorTabs"></div>
+      <div id="actorEditor" style="display:flex;flex-direction:column;gap:6px">
+        <div class="row">
+          <input id="actName" type="text" placeholder="배역 표시 이름 (예: 둘카마라)" style="width:42%">
+          <select id="actPreset" style="width:36%"></select>
+          <button id="btnDelActor" style="width:18%;justify-content:center">삭제</button>
+        </div>
+        <div class="row">
+          <label class="muted" style="width:31%">초기X <input id="actX" type="text" value="-0.35"></label>
+          <label class="muted" style="width:31%">깊이Y <input id="actY" type="text" value="0.0"></label>
+          <label class="muted" style="width:20%">크기 <input id="actScale" type="text" value="0.94"></label>
+          <label class="muted" style="width:14%;display:flex;flex-direction:column;align-items:center">좌우반전<input id="actFlip" type="checkbox"></label>
+        </div>
+        <div class="muted">이 배역 전용 퍼펫메이커 대본 (<code>pose</code>, <code>action</code>, <code>face</code>, <code>move</code>, <code>turn</code>, <code>bubble</code>)</div>
+        <textarea id="actScript" rows="7" spellcheck="false"></textarea>
+        <button id="btnApplyActor" class="pri">이 배역 대본·위치 반영</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>통합 대사 · 자막 · 카메라 타임라인 <span class="muted">· SRT/음성편집 연동</span></h2>
+      <div class="muted">한 줄에 <code>시작초~끝초 배역명: 대사</code> 또는 <code>시간초 @bgm/@place/@cam/@card/@scene 값</code></div>
+      <textarea id="masterTimeline" rows="9" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="btnApplyTimeline" class="pri">타임라인 적용</button>
+        <button id="btnLoadDemo">🧪 '사랑의 묘약' 4인 데모 불러오기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>원클릭 자동 편집 · 1080p MP4 렌더링 안내</h2>
+      <div class="muted" style="line-height:1.55">
+        1) 녹음 실수(절은 부분) 컷편집 + 자막 + BGM 덕킹:<br>
+        <code style="color:#9be7ff">python3 tools/voice_editor.py 녹음.m4a --bgm 아리아.mp3</code><br>
+        2) 프레임 드랍 없는 1080p MP4 렌더링:<br>
+        <code style="color:#9be7ff">python3 tools/render_opera.py 작품.opera.json -o 완성.mp4</code>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="iframePool" aria-hidden="true"></div>
+
+<div class="modal-bg" id="aiModal">
+  <div class="modal">
+    <h3>🤖 클로드 · 제미나이 네온/카본 연출 JSON 붙여넣기</h3>
+    <div class="muted">AI가 출력한 <code>.opera.json</code> 코드 블록 또는 JSON 전체를 붙여넣고 [적용하기]를 누르세요.</div>
+    <textarea id="aiJsonIn" rows="16" placeholder='{"title":"...","actors":[...],"dialogue":[...]}'></textarea>
+    <div class="row" style="justify-content:flex-end">
+      <button id="aiCancel">취소</button>
+      <button id="aiConfirm" class="pri">무대에 즉시 적용하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;
+
+  const urlParams = new URLSearchParams(location.search);
+  if (urlParams.get('headless') === '1') document.body.classList.add('headless');
+
+  const cv = $('#stageCv');
+  const ctx = cv.getContext('2d');
+  const FW = 1920, FH = 1080;
+
+  const SPEAKER_COLORS = {
+    '둘카마라': '#7a3db8',
+    '네모리노': '#c25e28',
+    '아디나': '#c94277',
+    '벨코레': '#b8292f',
+    '해설': '#2c5282',
+    '해설자': '#2c5282'
+  };
+  function speakerColor(nm, custom) {
+    if (custom) return custom;
+    if (SPEAKER_COLORS[nm]) return SPEAKER_COLORS[nm];
+    let h = 0;
+    for (const c of String(nm || '')) h = (h * 31 + c.charCodeAt(0)) % 360;
+    return `hsl(${h}, 56%, 42%)`;
+  }
+
+  function msg(t) {
+    const el = $('#statusMsg');
+    if (el) el.textContent = t;
+  }
+
+  /* ---------- Cloud Shared Library Metadata ---------- */
+  let sharedLib = { poses: [], actions: [], faces: [], characters: [], styleMemory: {} };
+  async function pullSharedLibrary() {
+    for (const url of ['/api/library', './library/shared-library.json']) {
+      try {
+        const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) {
+          const j = await r.json();
+          sharedLib = j.library || j;
+          break;
+        }
+      } catch (e) {}
+    }
+    refreshPresetDropdown();
+  }
+
+  function refreshPresetDropdown() {
+    const sel = $('#actPreset');
+    if (!sel) return;
+    const chars = sharedLib.characters || [];
+    sel.replaceChildren(new Option('기본 마에스트로', ''));
+    for (const c of chars) {
+      sel.append(new Option(`🎭 ${c.name} (${c.id})`, c.id));
+    }
+  }
+
+  /* ---------- Multi-PuppetMaker Actor Pool (Independent Iframes) ---------- */
+  const pool = $('#iframePool');
+  let actorMap = new Map(); // id -> { id, iframe, api, meta }
+
+  function spawnActorInstance(actorConf) {
+    return new Promise((resolve, reject) => {
+      const id = actorConf.id || ('actor_' + Math.random().toString(36).slice(2, 8));
+      actorConf.id = id;
+
+      // Reuse existing iframe if already spawned for this actor id
+      if (actorMap.has(id) && actorMap.get(id).api && actorMap.get(id).api.ready) {
+        resolve(actorMap.get(id));
+        return;
+      }
+      if (actorMap.has(id)) {
+        try { actorMap.get(id).iframe.remove(); } catch (e) {}
+        actorMap.delete(id);
+      }
+
+      const ifr = document.createElement('iframe');
+      ifr.width = '480';
+      ifr.height = '360';
+      ifr.src = `./인형%20공방.html?actor=1&id=${encodeURIComponent(id)}`;
+      pool.appendChild(ifr);
+
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        const api = ifr.contentWindow && ifr.contentWindow.PuppetAPI;
+        if (api && api.ready) {
+          settled = true;
+          clearInterval(poller);
+          clearTimeout(timer);
+          const entry = { id, iframe: ifr, api, conf: actorConf };
+          actorMap.set(id, entry);
+          resolve(entry);
+        }
+      };
+
+      const poller = setInterval(finish, 60);
+      const timer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          clearInterval(poller);
+          reject(new Error(`배역 '${actorConf.name || id}' 퍼펫메이커 인스턴스 로드 시간 초과`));
+        }
+      }, 15000);
+    });
+  }
+
+  async function configureActorInstance(entry, actorConf, project) {
+    entry.conf = actorConf;
+    const api = entry.api;
+    if (actorConf.rig && typeof actorConf.rig === 'object') {
+      await api.loadRig(actorConf.rig);
+    } else if (actorConf.character) {
+      const ok = await api.loadCloudCharacter(actorConf.character);
+      if (!ok && actorConf.recolors) api.applyRecolors(actorConf.recolors);
+    }
+    if (actorConf.recolors) {
+      api.applyRecolors(actorConf.recolors);
+    }
+
+    // Build combined script: initial placement + user actor script + automatic dialogue speak on/off cues
+    const baseLines = [];
+    const initX = Number(actorConf.x ?? 0);
+    const initY = Number(actorConf.y ?? 0);
+    const initScale = Number(actorConf.scale ?? 0.92);
+    baseLines.push(`0 move ${initX} ${initY} 0`);
+    baseLines.push(`0 scale ${initScale} 0`);
+    if (actorConf.flip) baseLines.push(`0 turn L`);
+    else baseLines.push(`0 turn R`);
+
+    if (actorConf.script && actorConf.script.trim()) {
+      baseLines.push(actorConf.script.trim());
+    }
+
+    // Inject speak on / speak off from master dialogue timeline for this character
+    const myDialogues = (project.dialogue || []).filter(
+      d => d.speaker === actorConf.name || d.speaker === actorConf.id
+    );
+    if (myDialogues.length > 0) {
+      baseLines.push(`0 speak off`);
+      for (const d of myDialogues) {
+        baseLines.push(`${Number(d.start).toFixed(2)} speak on`);
+        baseLines.push(`${Number(d.end).toFixed(2)} speak off`);
+      }
+    }
+
+    api.setScript(baseLines.join('\n'));
+
+    // Attach audio lip-sync envelope
+    if (actorConf.envelope && actorConf.envelope.length) {
+      api.setEnvelope(actorConf.envelope, actorConf.envelope_rate || 100);
+    } else if (project.master_envelope && project.master_envelope.length) {
+      api.setEnvelope(project.master_envelope, project.envelope_rate || 100);
+    } else {
+      api.setEnvelope(null, 100);
+    }
+  }
+
+  /* ---------- Demo Project: [10분오페라 #16] 도니제티 '사랑의 묘약' 4인 앙상블 ---------- */
+  const DEMO_PROJECT = {
+    format: "puppetmaker-opera-project",
+    version: 1,
+    brand: "음플릭스",
+    title: "[10분오페라 #16] 도니제티 '사랑의 묘약'",
+    duration: 19.5,
+    defaultScene: 0,
+    reactions: true,
+    scenes: [
+      { t: 0, scene: 0 },
+      { t: 11.2, scene: 1 }
+    ],
+    bgm_cues: [
+      { t: 0, text: "도니제티 : 사랑의 묘약 - 들어봐요, 시골 양반들 (Udite, o rustici)" },
+      { t: 11.2, text: "도니제티 : 사랑의 묘약 - 남몰래 흐르는 눈물 (Una furtiva lagrima)" }
+    ],
+    place_cues: [
+      { t: 0, text: "마을광장" },
+      { t: 11.2, text: "아디나의 농장" }
+    ],
+    camera: [
+      { t: 0, zoom: 1.0, x: 0, y: 0, d: 0 },
+      { t: 4.5, zoom: 1.14, x: -0.05, y: -0.03, d: 1.1 },
+      { t: 9.8, zoom: 1.0, x: 0, y: 0, d: 0.8 },
+      { t: 12.0, zoom: 1.18, x: 0.08, y: -0.04, d: 1.2 },
+      { t: 16.5, zoom: 1.02, x: 0, y: 0, d: 1.0 }
+    ],
+    titlecards: [
+      { t: 10.2, d: 1.3, text: "잠시 후...\nA FEW MOMENTS LATER" }
+    ],
+    actors: [
+      {
+        id: "belcore",
+        name: "벨코레",
+        character: "belcore",
+        color: "#b8292f",
+        x: -0.64,
+        y: 0.02,
+        scale: 0.86,
+        flip: false,
+        script: [
+          "0 pose 거만뒷짐 0.2",
+          "0 face 거만미소 0.2",
+          "3.2 action 거만한등장 2.2",
+          "5.8 pose 팔짱 0.5",
+          "6.0 bubble 속마음 흥, 떠돌이 약장수 주제에!",
+          "9.4 bubble",
+          "11.5 pose 허리손 0.5",
+          "14.0 action 기겁뒷걸음 1.6"
+        ].join("\n")
+      },
+      {
+        id: "dulcamara",
+        name: "둘카마라",
+        character: "dulcamara",
+        color: "#7a3db8",
+        x: -0.18,
+        y: 0.04,
+        scale: 0.93,
+        flip: false,
+        script: [
+          "0 action 약장수호객 2.6",
+          "2.7 pose 약병높이들기 0.45",
+          "2.7 face 익살웃음 0.3",
+          "5.2 action 은밀속삭임 1.9",
+          "7.4 pose 약병높이들기 0.4",
+          "11.5 move -0.55 0.03 1.4",
+          "13.0 pose 손모음 0.5",
+          "16.5 action 환호박수 2.2"
+        ].join("\n")
+      },
+      {
+        id: "nemorino",
+        name: "네모리노",
+        character: "nemorino",
+        color: "#c25e28",
+        x: 0.24,
+        y: 0.05,
+        scale: 0.90,
+        flip: true,
+        script: [
+          "0 pose 손모음 0.3",
+          "0 face 간절함 0.3",
+          "4.5 action 수줍은고백 2.2",
+          "7.2 pose 무릎굽혀애원 0.5",
+          "11.4 turn R",
+          "11.6 move 0.06 0.05 1.2",
+          "12.6 action 아리아열창 3.4",
+          "16.3 pose 가슴에손 0.6",
+          "16.3 face 사랑빠짐 0.4"
+        ].join("\n")
+      },
+      {
+        id: "adina",
+        name: "아디나",
+        character: "adina",
+        color: "#c94277",
+        x: 0.64,
+        y: 0.03,
+        scale: 0.88,
+        flip: true,
+        script: [
+          "0 pose 허리손 0.3",
+          "0 face 갸웃 0.3",
+          "2.2 bubble 속마음 웬 수상한 만병통치약이지?",
+          "4.8 bubble",
+          "5.0 action 도도한외면 1.8",
+          "11.5 move 0.46 0.04 1.1",
+          "12.8 pose 양손가슴모음 0.6",
+          "12.8 face 수줍음 0.5",
+          "15.6 bubble 속마음 네모리노의 진심이 느껴져…!",
+          "18.8 bubble"
+        ].join("\n")
+      }
+    ],
+    dialogue: [
+      { start: 0.3, end: 4.4, speaker: "둘카마라", text: "자, 주목하세요! 만병통치 사랑의 묘약, 단돈 금화 한 닢에 모십니다!" },
+      { start: 4.7, end: 9.6, speaker: "네모리노", text: "박사님! 아디나의 마음을 얻을 이솔다 여왕의 묘약도 정말 있나요?" },
+      { start: 11.7, end: 16.0, speaker: "네모리노", text: "그녀의 눈가에 맺힌 남몰래 흐르는 눈물… 이제야 사랑을 알았네!" },
+      { start: 16.3, end: 19.1, speaker: "아디나", text: "네모리노, 사실은 저도 당신의 순수한 진심을 사랑하고 있었어요!" }
+    ]
+  };
+
+  let curProject = JSON.parse(JSON.stringify(DEMO_PROJECT));
+  let selActorIdx = 1; // default select Dulcamara in UI
+  let customBgImgs = {};
+  let dur = 19.5, tNow = 0, playing = false, lastTs = 0;
+
+  /* ---------- Master Audio & Browser WebM Recording ---------- */
+  const aud = new Audio();
+  let hasAudio = false, AC = null, aDest = null;
+  let recording = false, mediaRec = null, recChunks = [];
+
+  function ensureAC() {
+    if (AC) return;
+    try {
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+      const src = AC.createMediaElementSource(aud);
+      aDest = AC.createMediaStreamDestination();
+      src.connect(AC.destination);
+      src.connect(aDest);
+    } catch (e) { AC = null; }
+  }
+
+  /* ---------- Timeline Text <-> Structured Cues Serializer ---------- */
+  function projectToTimelineText(proj) {
+    const lines = [];
+    for (const s of proj.scenes || []) lines.push(`${s.t} @scene ${s.scene + 1}`);
+    for (const b of proj.bgm_cues || []) lines.push(`${b.t} @bgm ${b.text}`);
+    for (const p of proj.place_cues || []) lines.push(`${p.t} @place ${p.text}`);
+    for (const c of proj.camera || []) {
+      if (c.t > 0 || c.zoom !== 1) lines.push(`${c.t} @cam ${c.zoom} ${c.x || 0} ${c.y || 0} ${c.d || 0.8}`);
+    }
+    for (const tc of proj.titlecards || []) {
+      lines.push(`${tc.t} @card ${tc.d || 1.5} ${String(tc.text).replace(/\n/g, ' / ')}`);
+    }
+    for (const d of proj.dialogue || []) {
+      lines.push(`${Number(d.start).toFixed(2)}~${Number(d.end).toFixed(2)} ${d.speaker}: ${d.text}`);
+    }
+    return lines.join('\n');
+  }
+
+  function applyTimelineTextToProject(txt, proj) {
+    const scenes = [], bgm = [], place = [], cam = [{ t: 0, zoom: 1, x: 0, y: 0, d: 0 }], cards = [], dlg = [];
+    for (const raw of txt.split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) continue;
+      // Range dialogue: 0.30~4.40 둘카마라: 대사...
+      const dm = /^(\d+(?:\.\d+)?)\s*~\s*(\d+(?:\.\d+)?)\s+([^:]+):\s*(.+)$/.exec(line);
+      if (dm) {
+        dlg.push({ start: parseFloat(dm[1]), end: parseFloat(dm[2]), speaker: dm[3].trim(), text: dm[4].trim() });
+        continue;
+      }
+      const cm = /^(\d+(?:\.\d+)?)\s+(@\w+)\s*(.*)$/.exec(line);
+      if (cm) {
+        const t = parseFloat(cm[1]), tag = cm[2].toLowerCase(), rest = cm[3].trim();
+        if (tag === '@bgm') bgm.push({ t, text: rest });
+        else if (tag === '@place') place.push({ t, text: rest });
+        else if (tag === '@scene') scenes.push({ t, scene: Math.max(0, (parseInt(rest, 10) || 1) - 1) });
+        else if (tag === '@cam') {
+          const p = rest.split(/\s+/).map(Number);
+          cam.push({ t, zoom: p[0] || 1, x: p[1] || 0, y: p[2] || 0, d: p[3] ?? 0.8 });
+        } else if (tag === '@card') {
+          const sp = rest.split(/\s+/);
+          const d = parseFloat(sp[0]) || 1.5;
+          const cardTxt = rest.slice(sp[0].length).trim().replace(/\s*\/\s*/g, '\n');
+          cards.push({ t, d, text: cardTxt });
+        }
+      }
+    }
+    scenes.sort((a, b) => a.t - b.t);
+    bgm.sort((a, b) => a.t - b.t);
+    place.sort((a, b) => a.t - b.t);
+    cam.sort((a, b) => a.t - b.t);
+    cards.sort((a, b) => a.t - b.t);
+    dlg.sort((a, b) => a.start - b.start);
+
+    proj.scenes = scenes;
+    proj.bgm_cues = bgm;
+    proj.place_cues = place;
+    proj.camera = cam;
+    proj.titlecards = cards;
+    proj.dialogue = dlg;
+  }
+
+  /* ---------- Load Project & Sync All Actor Iframes ---------- */
+  async function loadProject(proj) {
+    await pullSharedLibrary();
+    curProject = JSON.parse(JSON.stringify(proj));
+
+    // If voice_editor.py injected auto_voice_timeline and dialogue isn't explicitly set (or auto_voice_timeline overrides)
+    if (Array.isArray(curProject.auto_voice_timeline) && curProject.auto_voice_timeline.length && !curProject.keep_manual_dialogue) {
+      curProject.dialogue = curProject.auto_voice_timeline.map(seg => ({
+        start: seg.start,
+        end: seg.end,
+        speaker: seg.speaker || (curProject.actors && curProject.actors[0] ? curProject.actors[0].name : '해설'),
+        text: seg.text
+      }));
+    }
+
+    // Remove unused actor iframes
+    const wantedIds = new Set((curProject.actors || []).map((a, i) => a.id || ('actor_' + (i + 1))));
+    for (const [id, entry] of actorMap.entries()) {
+      if (!wantedIds.has(id)) {
+        try { entry.iframe.remove(); } catch (e) {}
+        actorMap.delete(id);
+      }
+    }
+
+    msg(`배역 ${(curProject.actors || []).length}명의 독립 퍼펫메이커 인스턴스를 준비하는 중…`);
+    const entries = await Promise.all((curProject.actors || []).map(a => spawnActorInstance(a)));
+    for (let i = 0; i < entries.length; i++) {
+      await configureActorInstance(entries[i], curProject.actors[i], curProject);
+    }
+
+    // Compute duration
+    let maxEnd = Number(curProject.duration) || 12;
+    for (const d of curProject.dialogue || []) maxEnd = Math.max(maxEnd, Number(d.end) + 1.0);
+    if (hasAudio && isFinite(aud.duration)) maxEnd = Math.max(maxEnd, aud.duration);
+    dur = maxEnd;
+
+    // Update UI
+    $('#inpBrand').value = curProject.brand ?? '음플릭스';
+    $('#inpTitle').value = curProject.title ?? '';
+    $('#selDefaultScene').value = String(curProject.defaultScene ?? 0);
+    $('#inpDur').value = String(Math.round(dur * 10) / 10);
+    $('#chkReaction').checked = curProject.reactions !== false;
+    $('#masterTimeline').value = projectToTimelineText(curProject);
+    $('#actorCountBadge').textContent = `독립 퍼펫 인스턴스 ${entries.length}개 가동 중`;
+
+    selActorIdx = clamp(selActorIdx, 0, Math.max(0, (curProject.actors || []).length - 1));
+    refreshActorTabs();
+    renderStageAt(tNow);
+    msg(`✅ '${curProject.title || '오페라 무대'}' 로드 완료 — 배역 ${entries.length}명 대기 중`);
+  }
+
+  /* ---------- Stage Backdrops (10분오페라 오페라 무대 배경 6종 · 카메라 패닝 여백 포함) ---------- */
+  function paintStageBackdrop(g, sceneIdx) {
+    const BX = -420, BY = -240, BW = FW + 840, BH = FH + 480;
+    const custom = customBgImgs[sceneIdx];
+    if (custom && custom.naturalWidth) {
+      const k = Math.max(BW / custom.naturalWidth, BH / custom.naturalHeight);
+      const dw = custom.naturalWidth * k, dh = custom.naturalHeight * k;
+      g.drawImage(custom, BX + (BW - dw) / 2, BY + (BH - dh) / 2, dw, dh);
+      return;
+    }
+
+    const mode = ((sceneIdx % 6) + 6) % 6;
+    if (mode === 0) {
+      // 0: 이탈리아 마을광장 (푸른 하늘 + 구름 + 파스텔 석조 건물 실루엣 + 광장 돌바닥 + 잔디)
+      const sky = g.createLinearGradient(0, BY, 0, FH * 0.58);
+      sky.addColorStop(0, '#5aa0dc');
+      sky.addColorStop(1, '#d4ecfa');
+      g.fillStyle = sky; g.fillRect(BX, BY, BW, FH * 0.58 - BY);
+
+      // Soft clouds
+      g.fillStyle = 'rgba(255,255,255,0.82)';
+      for (const [cx, cy, rx, ry] of [[310, 155, 135, 42], [420, 142, 95, 36], [1360, 175, 155, 45], [1495, 160, 105, 35]]) {
+        g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+      }
+      // Distant Tuscan hills
+      g.fillStyle = '#89b870';
+      g.beginPath(); g.moveTo(BX, 610); g.quadraticCurveTo(480, 470, 980, 585); g.quadraticCurveTo(1480, 485, BX + BW, 590); g.lineTo(BX + BW, 660); g.lineTo(BX, 660); g.fill();
+
+      // Village buildings left & right
+      const houses = [
+        [60, 340, 230, 280, '#f3dec0', '#b84b39'],
+        [305, 390, 185, 230, '#ecd2ad', '#9e3f30'],
+        [1460, 355, 220, 265, '#f5e4c8', '#b54938'],
+        [1695, 395, 180, 225, '#ead0ab', '#8f392b']
+      ];
+      for (const [hx, hy, hw, hh, wall, roof] of houses) {
+        g.fillStyle = wall; g.fillRect(hx, hy, hw, hh);
+        g.fillStyle = roof;
+        g.beginPath(); g.moveTo(hx - 16, hy); g.lineTo(hx + hw / 2, hy - 68); g.lineTo(hx + hw + 16, hy); g.closePath(); g.fill();
+        g.fillStyle = '#6f4e37';
+        for (let wx = hx + 34; wx < hx + hw - 40; wx += 68) g.fillRect(wx, hy + 48, 34, 52);
+      }
+
+      // Cobblestone & green plaza floor
+      const flr = g.createLinearGradient(0, FH * 0.57, 0, BY + BH);
+      flr.addColorStop(0, '#c8ba9e');
+      flr.addColorStop(0.28, '#dfd3bc');
+      flr.addColorStop(1, '#9f9178');
+      g.fillStyle = flr; g.fillRect(BX, FH * 0.57, BW, BY + BH - FH * 0.57);
+      // Green border strip
+      g.fillStyle = '#689f48'; g.fillRect(BX, FH * 0.56, BW, 22);
+    } else if (mode === 1) {
+      // 1: 아디나의 황금빛 농장 (따뜻한 오후 하늘 + 황금 밀밭과 초원)
+      const sky = g.createLinearGradient(0, BY, 0, FH * 0.56);
+      sky.addColorStop(0, '#69b3e7');
+      sky.addColorStop(1, '#fef3c7');
+      g.fillStyle = sky; g.fillRect(BX, BY, BW, FH * 0.56 - BY);
+      g.fillStyle = 'rgba(255,255,255,0.78)';
+      for (const [cx, cy, rx, ry] of [[420, 165, 140, 42], [1380, 150, 160, 46]]) {
+        g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+      }
+      const mdw = g.createLinearGradient(0, FH * 0.52, 0, BY + BH);
+      mdw.addColorStop(0, '#8cc657');
+      mdw.addColorStop(0.45, '#68a33e');
+      mdw.addColorStop(1, '#3f6e27');
+      g.fillStyle = mdw; g.fillRect(BX, FH * 0.52, BW, BY + BH - FH * 0.52);
+      // Wooden fence
+      g.strokeStyle = '#8b5a2b'; g.lineWidth = 10;
+      g.beginPath(); g.moveTo(BX, 575); g.lineTo(BX + BW, 575); g.moveTo(BX, 612); g.lineTo(BX + BW, 612); g.stroke();
+      for (let fx = BX + 40; fx < BX + BW; fx += 120) { g.fillStyle = '#754920'; g.fillRect(fx, 548, 16, 86); }
+    } else if (mode === 2) {
+      // 2: 벨코레 군 막사 앞
+      const gr = g.createLinearGradient(0, BY, 0, BY + BH);
+      gr.addColorStop(0, '#7c98b6'); gr.addColorStop(0.55, '#cfdbe6'); gr.addColorStop(0.56, '#9c8d76'); gr.addColorStop(1, '#6b5e4c');
+      g.fillStyle = gr; g.fillRect(BX, BY, BW, BH);
+    } else if (mode === 3) {
+      // 3: 달빛 정원 (남몰래 흐르는 눈물 야경 아리아)
+      const sky = g.createLinearGradient(0, BY, 0, FH * 0.62);
+      sky.addColorStop(0, '#0f1b3d'); sky.addColorStop(1, '#28437a');
+      g.fillStyle = sky; g.fillRect(BX, BY, BW, FH * 0.62 - BY);
+      g.fillStyle = '#fef9c3';
+      g.beginPath(); g.arc(1540, 180, 66, 0, Math.PI * 2); g.fill();
+      const grd = g.createLinearGradient(0, FH * 0.6, 0, BY + BH);
+      grd.addColorStop(0, '#1e3a2f'); grd.addColorStop(1, '#0f221b');
+      g.fillStyle = grd; g.fillRect(BX, FH * 0.6, BW, BY + BH - FH * 0.6);
+    } else if (mode === 4) {
+      // 4: 오페라 극장 벨벳 무대
+      const bg = g.createRadialGradient(FW/2, FH*0.4, 120, FW/2, FH*0.4, 1400);
+      bg.addColorStop(0, '#5b1927'); bg.addColorStop(1, '#22070d');
+      g.fillStyle = bg; g.fillRect(BX, BY, BW, FH * 0.68 - BY);
+      const stg = g.createLinearGradient(0, FH * 0.68, 0, BY + BH);
+      stg.addColorStop(0, '#7c4d2b'); stg.addColorStop(1, '#3d2210');
+      g.fillStyle = stg; g.fillRect(BX, FH * 0.68, BW, BY + BH - FH * 0.68);
+    } else {
+      // 5: 축하 연회장
+      const bg = g.createLinearGradient(0, BY, 0, BY + BH);
+      bg.addColorStop(0, '#fceabb'); bg.addColorStop(0.6, '#f8b500'); bg.addColorStop(0.61, '#8c5230'); bg.addColorStop(1, '#593119');
+      g.fillStyle = bg; g.fillRect(BX, BY, BW, BH);
+    }
+  }
+
+  /* ---------- HUD Helpers ---------- */
+  function roundRectPath(g, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function wrapText(g, text, maxW) {
+    const out = [];
+    for (const para of String(text || '').split('\n')) {
+      let line = '';
+      for (const ch of para) {
+        const tt = line + ch;
+        if (g.measureText(tt).width > maxW && line) {
+          out.push(line);
+          line = ch.trim() ? ch : '';
+        } else line = tt;
+      }
+      if (line) out.push(line);
+    }
+    return out;
+  }
+
+  function drawStageBubble(g, hx, hy, bb) {
+    g.save();
+    g.font = '600 30px "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+    const lines = wrapText(g, bb.text, 400);
+    const lh = 40;
+    const pw = Math.min(440, Math.max(170, ...lines.map(l => g.measureText(l).width)) + 52);
+    const ph = lines.length * lh + 34;
+    const bx = clamp(hx - pw / 2, 36, FW - pw - 36);
+    // Keep bubble cleanly below top-left 음플릭스 & top-right BGM HUD bar (y >= 84)
+    const by = Math.max(84, hy - ph - 44);
+
+    g.shadowColor = 'rgba(0,0,0,0.24)';
+    g.shadowBlur = 14;
+    g.shadowOffsetY = 5;
+    g.fillStyle = '#fff';
+    g.strokeStyle = '#20242c';
+    g.lineWidth = 3.5;
+
+    if (bb.kind === 'thought') {
+      roundRectPath(g, bx, by, pw, ph, 34);
+      g.fill(); g.shadowColor = 'transparent'; g.stroke();
+      for (const [dx, dy, rad] of [[0, 15, 10.5], [8, 32, 6.5], [14, 44, 4]]) {
+        g.beginPath();
+        g.arc(clamp(hx + dx, bx + 28, bx + pw - 28), by + ph + dy, rad, 0, Math.PI * 2);
+        g.fill(); g.stroke();
+      }
+    } else {
+      roundRectPath(g, bx, by, pw, ph, 20);
+      g.fill(); g.shadowColor = 'transparent'; g.stroke();
+      const tx = clamp(hx, bx + 32, bx + pw - 32);
+      g.beginPath(); g.moveTo(tx - 13, by + ph - 2); g.lineTo(tx, by + ph + 24); g.lineTo(tx + 13, by + ph - 2); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(tx - 13, by + ph); g.lineTo(tx, by + ph + 24); g.lineTo(tx + 13, by + ph); g.stroke();
+    }
+
+    g.fillStyle = '#181b22';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    let ty = by + ph / 2 - (lines.length - 1) * lh / 2;
+    for (const ln of lines) {
+      g.fillText(ln, bx + pw / 2, ty);
+      ty += lh;
+    }
+    g.restore();
+  }
+
+  function lastCueBefore(list, t) {
+    let ans = null;
+    for (const c of list || []) {
+      if (c.t <= t + 1e-6) ans = c;
+      else break;
+    }
+    return ans;
+  }
+
+  function cameraAt(t) {
+    const list = curProject.camera || [];
+    if (!list.length) return { z: 1, x: 0, y: 0 };
+    let idx = 0;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].t <= t + 1e-6) idx = i;
+      else break;
+    }
+    const cur = list[idx];
+    const prev = idx > 0 ? list[idx - 1] : cur;
+    const d = cur.d || 0;
+    const k = d > 0 ? ease(clamp((t - cur.t) / d, 0, 1)) : 1;
+    return {
+      z: (prev.zoom || 1) + ((cur.zoom || 1) - (prev.zoom || 1)) * k,
+      x: (prev.x || 0) + ((cur.x || 0) - (prev.x || 0)) * k,
+      y: (prev.y || 0) + ((cur.y || 0) - (prev.y || 0)) * k
+    };
+  }
+
+  /* ---------- Matrix Helpers matching PuppetMaker ---------- */
+  const mul = (A, B) => [
+    A[0]*B[0] + A[2]*B[1], A[1]*B[0] + A[3]*B[1],
+    A[0]*B[2] + A[2]*B[3], A[1]*B[2] + A[3]*B[3],
+    A[0]*B[4] + A[2]*B[5] + A[4], A[1]*B[4] + A[3]*B[5] + A[5]
+  ];
+  const T = (x, y) => [1, 0, 0, 1, x, y];
+  const Sc = (sx, sy) => [sx, 0, 0, sy, 0, 0];
+
+  /* ---------- Composite Master Frame at Time t ---------- */
+  function renderStageAt(t) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, FW, FH);
+
+    // 1. Determine active scene, BGM, place, dialogue speaker, camera
+    const scCue = lastCueBefore(curProject.scenes, t);
+    const activeScene = scCue ? scCue.scene : (curProject.defaultScene || 0);
+    const bgmCue = lastCueBefore(curProject.bgm_cues, t);
+    const placeCue = lastCueBefore(curProject.place_cues, t);
+    const activeDlg = (curProject.dialogue || []).find(d => t >= d.start && t <= d.end) || null;
+
+    const cam = cameraAt(t);
+    const CamM = mul(
+      T(FW / 2 - cam.x * FW * 0.4, FH / 2 - cam.y * FH * 0.4),
+      mul(Sc(cam.z, cam.z), T(-FW / 2, -FH / 2))
+    );
+
+    ctx.save();
+    ctx.setTransform(CamM[0], CamM[1], CamM[2], CamM[3], CamM[4], CamM[5]);
+    paintStageBackdrop(ctx, activeScene);
+    ctx.restore();
+
+    // 2. Query each independent PuppetMaker actor instance & sort by stage depth
+    const actorDraws = [];
+    let speakerEntry = null;
+    let speakerX = 0;
+
+    // First pass: find speaker position for natural listening gaze reactions
+    for (const actorConf of curProject.actors || []) {
+      const entry = actorMap.get(actorConf.id);
+      if (!entry || !entry.api || !entry.api.ready) continue;
+      const st0 = entry.api.stateAt(t);
+      const isSpk = activeDlg && (activeDlg.speaker === actorConf.name || activeDlg.speaker === actorConf.id);
+      if (isSpk) {
+        speakerEntry = entry;
+        speakerX = st0.stageX ?? actorConf.x ?? 0;
+      }
+      actorDraws.push({ actorConf, entry, st0, isSpk });
+    }
+
+    // Sort by stageY (back to front) so foreground actors overlap background actors naturally
+    actorDraws.sort((a, b) => ((a.st0.stageY ?? 0) - (b.st0.stageY ?? 0)) || ((a.actorConf.zIndex || 0) - (b.actorConf.zIndex || 0)));
+
+    const bubblesToDraw = [];
+    let activeSpeakerDrawPortrait = null;
+
+    // 3. Render every PuppetMaker character onto the unified 1920x1080 stage
+    for (const item of actorDraws) {
+      const { actorConf, entry, st0, isSpk } = item;
+      let override = null;
+      if (curProject.reactions !== false && activeDlg && !isSpk && speakerEntry) {
+        // Subtle ensemble listening reaction: gently incline head toward the active speaker
+        const myX = st0.stageX ?? actorConf.x ?? 0;
+        const dir = Math.sign(speakerX - myX);
+        const facingSign = st0.flipX ? -1 : 1;
+        override = {
+          headTilt: dir * facingSign * 3.2 + Math.sin(t * 1.7 + myX * 4) * 1.2,
+          torsoTilt: dir * facingSign * 1.1
+        };
+      }
+
+      const packet = entry.api.renderOnStage(ctx, CamM, t, override);
+      if (!packet) continue;
+      const { st, bounds, ch } = packet;
+      const [x0, y0, x1, y1] = bounds;
+      const scale = (FH * 0.78 / ch) * (st.scale || 1);
+      const posX = FW * (0.5 + (st.stageX || 0) * 0.42);
+      const posY = FH * (0.88 + (st.stageY || 0) * 0.22);
+
+      // Soft ground contact shadow under character's shoes
+      ctx.save();
+      ctx.setTransform(CamM[0], CamM[1], CamM[2], CamM[3], CamM[4], CamM[5]);
+      ctx.fillStyle = 'rgba(15, 18, 24, 0.26)';
+      ctx.beginPath();
+      ctx.ellipse(posX, posY - 6, 115 * (st.scale || 1), 20 * (st.scale || 1), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const M_char = mul(CamM, mul(T(posX, posY), mul(Sc(scale, scale), T(-(x0 + x1) / 2, -y1))));
+      packet.draw(M_char);
+
+      if (isSpk) {
+        activeSpeakerDrawPortrait = packet.drawPortrait;
+      }
+      if (st.bubble && st.bubble.text) {
+        const wx = posX, wy = posY - ch * scale - 10;
+        const sx = CamM[0]*wx + CamM[2]*wy + CamM[4];
+        const sy = CamM[1]*wx + CamM[3]*wy + CamM[5];
+        bubblesToDraw.push({ x: sx, y: sy, bubble: st.bubble });
+      }
+    }
+
+    // 4. Screen-space per-character speech / cloud thought bubbles (guaranteed below top HUD bar)
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (bubblesToDraw.length) {
+      for (const b of bubblesToDraw) drawStageBubble(ctx, b.x, b.y, b.bubble);
+    }
+
+    // 5. Screen-space [10분오페라] Broadcast HUD
+
+    // Top-left red 음플릭스 watermark
+    const brand = curProject.brand ?? '음플릭스';
+    if (brand) {
+      ctx.save();
+      ctx.font = '700 42px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+      ctx.fillStyle = '#e02424';
+      ctx.shadowColor = 'rgba(0,0,0,0.48)';
+      ctx.shadowBlur = 9;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(brand, 38, 28);
+      ctx.restore();
+    }
+
+    // Top-right BGM Aria Badge
+    if (bgmCue && bgmCue.text) {
+      ctx.save();
+      ctx.font = '600 25px "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+      const txt = `♪ BGM : '${bgmCue.text}'`;
+      const tw = ctx.measureText(txt).width + 40;
+      roundRectPath(ctx, FW - tw - 32, 26, tw, 44, 22);
+      ctx.fillStyle = 'rgba(18, 22, 32, 0.58)';
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, FW - 52, 48);
+      ctx.restore();
+    }
+
+    // Bottom-right Wooden Location Sign (e.g., 마을광장 / 아디나의 농장)
+    let placeReservedW = 76;
+    if (placeCue && placeCue.text) {
+      ctx.save();
+      ctx.font = '700 30px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+      const pw = Math.max(154, ctx.measureText(placeCue.text).width + 54);
+      const px = FW - pw - 28, py = FH - 82;
+      placeReservedW = pw + 52;
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 4;
+      roundRectPath(ctx, px, py, pw, 54, 10);
+      ctx.fillStyle = '#8b5a2b';
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#4e2f14';
+      ctx.stroke();
+      ctx.fillStyle = '#fff4de';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(placeCue.text, px + pw / 2, py + 28);
+      ctx.restore();
+    }
+
+    // Bottom RPG Speaker Portrait + Colored Nameplate + Dialogue Box
+    if (activeDlg && activeDlg.text) {
+      const spkActor = (curProject.actors || []).find(a => a.name === activeDlg.speaker || a.id === activeDlg.speaker);
+      const col = speakerColor(activeDlg.speaker, spkActor && spkActor.color);
+      const bx = 76, by = FH - 154, bw = FW - bx - placeReservedW, bh = 114;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.38)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      roundRectPath(ctx, bx, by, bw, bh, 22);
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+
+      // White inner dialogue panel
+      roundRectPath(ctx, bx + 186, by + 12, bw - 200, bh - 24, 15);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+      ctx.fill();
+
+      // Live character face portrait popping out of top-left nameplate!
+      if (activeSpeakerDrawPortrait) {
+        activeSpeakerDrawPortrait(bx + 26, by - 46, 116);
+      }
+
+      // Speaker Nameplate Text
+      ctx.font = '700 31px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(activeDlg.speaker, bx + 84, by + 90);
+
+      // Dialogue Subtitle Lines
+      ctx.font = '600 35px "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+      ctx.fillStyle = '#181b22';
+      ctx.textAlign = 'left';
+      const lines = wrapText(ctx, activeDlg.text, bw - 244).slice(0, 2);
+      const lh = 44;
+      let ty = by + bh / 2 - (lines.length - 1) * lh / 2;
+      for (const ln of lines) {
+        ctx.fillText(ln, bx + 210, ty);
+        ty += lh;
+      }
+      ctx.restore();
+    }
+
+    // 6. Full-screen Transition Intertitle Card (e.g., A FEW MOMENTS LATER)
+    const tc = (curProject.titlecards || []).find(c => c.text && t >= c.t && t <= c.t + (c.d || 1.8));
+    if (tc) {
+      const d = tc.d || 1.8;
+      const alpha = clamp(Math.min((t - tc.t) / 0.22, (tc.t + d - t) / 0.22, 1), 0, 1);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const gr = ctx.createLinearGradient(0, 0, FW, FH);
+      gr.addColorStop(0, '#32c973');
+      gr.addColorStop(1, '#239d58');
+      ctx.fillStyle = gr;
+      ctx.fillRect(0, 0, FW, FH);
+
+      ctx.font = '700 84px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+      const lines = wrapText(ctx, tc.text, FW - 220);
+      let ty = FH / 2 - (lines.length - 1) * 54;
+      for (const ln of lines) {
+        ctx.strokeText(ln, FW / 2, ty + 5);
+        ctx.fillStyle = '#eb2f5b';
+        ctx.fillText(ln, FW / 2, ty);
+        ty += 108;
+      }
+      ctx.restore();
+    }
+
+    // Update time scrubber
+    const fmt = x => {
+      x = Math.max(0, x);
+      const m = Math.floor(x / 60), s = x - m * 60;
+      return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1);
+    };
+    const lbl = $('#timeLbl');
+    if (lbl) lbl.textContent = `${fmt(t)} / ${fmt(dur)}`;
+    const sk = $('#seek');
+    if (sk && document.activeElement !== sk) sk.value = Math.round((t / Math.max(0.01, dur)) * 1000);
+  }
+
+  /* ---------- Playback Loop ---------- */
+  function tick(now) {
+    if (!playing) return;
+    if (hasAudio && !aud.paused) {
+      tNow = aud.currentTime;
+    } else {
+      tNow += (now - lastTs) / 1000;
+    }
+    lastTs = now;
+    if (tNow >= dur) {
+      tNow = dur;
+      renderStageAt(tNow);
+      pause();
+      if (recording) stopRecording();
+      return;
+    }
+    renderStageAt(tNow);
+    requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (tNow >= dur - 0.05) tNow = 0;
+    if (hasAudio) {
+      ensureAC();
+      if (AC && AC.state === 'suspended') AC.resume();
+      aud.currentTime = tNow;
+      aud.play().catch(() => {});
+    }
+    playing = true;
+    $('#btnPlay').textContent = '⏸ 멈춤';
+    lastTs = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    playing = false;
+    if (hasAudio) aud.pause();
+    $('#btnPlay').textContent = '▶ 재생';
+  }
+
+  $('#btnPlay').onclick = () => (playing ? pause() : play());
+  $('#btnStop').onclick = () => { pause(); tNow = 0; renderStageAt(0); };
+  $('#seek').oninput = e => {
+    tNow = (Number(e.target.value) / 1000) * dur;
+    if (hasAudio && !aud.paused) aud.currentTime = tNow;
+    renderStageAt(tNow);
+  };
+
+  /* ---------- WebM 1080p Recording in Browser ---------- */
+  function stopRecording() {
+    if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+    recording = false;
+    $('#btnRec').classList.remove('on');
+    $('#btnRec').textContent = '⏺ 1080p 녹화 (.webm)';
+  }
+
+  $('#btnRec').onclick = () => {
+    if (recording) { stopRecording(); pause(); return; }
+    const stream = cv.captureStream(30);
+    if (hasAudio) {
+      ensureAC();
+      if (aDest) aDest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+    }
+    const mime = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+    recChunks = [];
+    mediaRec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8_000_000 } : {});
+    mediaRec.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+    mediaRec.onstop = () => {
+      const blob = new Blob(recChunks, { type: 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (curProject.title || '10분오페라').replace(/[^\w가-힣_-]+/g, '_') + '.webm';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+      msg('🎬 1080p WebM 영상 파일을 다운로드했어요. (고화질 MP4는 tools/render_opera.py 사용)');
+    };
+    tNow = 0;
+    recording = true;
+    $('#btnRec').classList.add('on');
+    $('#btnRec').textContent = '⏹ 녹화 종료·저장';
+    mediaRec.start(200);
+    play();
+  };
+
+  /* ---------- Actor Tabs & Editor ---------- */
+  function refreshActorTabs() {
+    const box = $('#actorTabs');
+    box.replaceChildren();
+    const actors = curProject.actors || [];
+    actors.forEach((a, idx) => {
+      const b = document.createElement('button');
+      b.className = 'actor-tab' + (idx === selActorIdx ? ' on' : '');
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.background = speakerColor(a.name, a.color);
+      b.append(dot, document.createTextNode(a.name || a.id));
+      b.onclick = () => { selActorIdx = idx; refreshActorTabs(); };
+      box.append(b);
+    });
+
+    const cur = actors[selActorIdx];
+    if (!cur) return;
+    $('#actName').value = cur.name || '';
+    $('#actPreset').value = cur.character || '';
+    $('#actX').value = cur.x ?? 0;
+    $('#actY').value = cur.y ?? 0;
+    $('#actScale').value = cur.scale ?? 0.9;
+    $('#actFlip').checked = !!cur.flip;
+    $('#actScript').value = cur.script || '';
+  }
+
+  $('#btnApplyActor').onclick = async () => {
+    const cur = (curProject.actors || [])[selActorIdx];
+    if (!cur) return;
+    cur.name = $('#actName').value.trim() || cur.id;
+    cur.character = $('#actPreset').value;
+    cur.x = parseFloat($('#actX').value) || 0;
+    cur.y = parseFloat($('#actY').value) || 0;
+    cur.scale = parseFloat($('#actScale').value) || 0.9;
+    cur.flip = $('#actFlip').checked;
+    cur.script = $('#actScript').value;
+    const entry = await spawnActorInstance(cur);
+    await configureActorInstance(entry, cur, curProject);
+    refreshActorTabs();
+    renderStageAt(tNow);
+    msg(`'${cur.name}' 배역의 대본과 위치를 무대에 반영했어요.`);
+  };
+
+  $('#btnAddActor').onclick = async () => {
+    const n = (curProject.actors || []).length + 1;
+    const newAct = {
+      id: 'actor_' + Date.now().toString(36),
+      name: '배역' + n,
+      character: 'narrator',
+      x: 0,
+      y: 0.04,
+      scale: 0.9,
+      flip: false,
+      script: '0 pose 기본 0.2\n0 face 웃음 0.2'
+    };
+    curProject.actors.push(newAct);
+    selActorIdx = curProject.actors.length - 1;
+    await loadProject(curProject);
+  };
+
+  $('#btnDelActor').onclick = async () => {
+    if ((curProject.actors || []).length <= 1) { msg('최소 1명의 배역은 무대에 있어야 해요.'); return; }
+    curProject.actors.splice(selActorIdx, 1);
+    selActorIdx = Math.max(0, selActorIdx - 1);
+    await loadProject(curProject);
+  };
+
+  /* ---------- Top Settings & Timeline Controls ---------- */
+  $('#inpBrand').oninput = e => { curProject.brand = e.target.value; renderStageAt(tNow); };
+  $('#inpTitle').oninput = e => { curProject.title = e.target.value; };
+  $('#selDefaultScene').onchange = e => { curProject.defaultScene = Number(e.target.value); renderStageAt(tNow); };
+  $('#inpDur').onchange = e => { dur = curProject.duration = Math.max(1, parseFloat(e.target.value) || 15); renderStageAt(tNow); };
+  $('#chkReaction').onchange = e => { curProject.reactions = e.target.checked; renderStageAt(tNow); };
+
+  $('#bgFile').onchange = e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const im = new Image();
+    im.onload = () => {
+      const idx = Number($('#selDefaultScene').value) || 0;
+      customBgImgs[idx] = im;
+      renderStageAt(tNow);
+      msg(`배경 ${idx + 1}번에 사용자 이미지를 적용했어요.`);
+    };
+    im.src = URL.createObjectURL(f);
+  };
+
+  $('#btnApplyTimeline').onclick = async () => {
+    applyTimelineTextToProject($('#masterTimeline').value, curProject);
+    await loadProject(curProject);
+    msg('통합 대사·자막·카메라 타임라인을 모든 배역에 동기화했어요.');
+  };
+
+  $('#btnLoadDemo').onclick = async () => {
+    tNow = 0;
+    await loadProject(DEMO_PROJECT);
+  };
+
+  /* ---------- File Open (.opera.json / Audio / .srt) & Save ---------- */
+  function parseSrtToDialogue(srtText) {
+    const blocks = srtText.trim().split(/\r?\n\r?\n+/);
+    const out = [];
+    for (const blk of blocks) {
+      const lines = blk.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const tLine = lines.find(l => l.includes('-->'));
+      if (!tLine) continue;
+      const m = /(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)/.exec(tLine);
+      if (!m) continue;
+      const t0 = +m[1]*3600 + +m[2]*60 + +m[3] + +m[4]/1000;
+      const t1 = +m[5]*3600 + +m[6]*60 + +m[7] + +m[8]/1000;
+      const txtRaw = lines.slice(lines.indexOf(tLine) + 1).join(' ');
+      const sp = /^([^:]{1,12}):\s*(.+)$/.exec(txtRaw);
+      out.push({
+        start: t0,
+        end: t1,
+        speaker: sp ? sp[1].trim() : ((curProject.actors[0] && curProject.actors[0].name) || '해설'),
+        text: sp ? sp[2].trim() : txtRaw
+      });
+    }
+    return out;
+  }
+
+  async function computeAudioEnvelopeInBrowser(file) {
+    const ab = await file.arrayBuffer();
+    const ac = new (window.OfflineAudioContext || window.AudioContext)(1, 1, 44100);
+    const buf = await ac.decodeAudioData(ab.slice(0));
+    const ch = buf.getChannelData(0), sr = buf.sampleRate, rate = 100, step = Math.floor(sr / rate);
+    const n = Math.max(1, Math.floor(ch.length / step));
+    const env = new Array(n);
+    let peak = 1e-6;
+    for (let i = 0; i < n; i++) {
+      let s = 0;
+      const base = i * step;
+      for (let j = 0; j < step; j++) { const v = ch[base + j] || 0; s += v * v; }
+      env[i] = Math.sqrt(s / step);
+      if (env[i] > peak) peak = env[i];
+    }
+    for (let i = 0; i < n; i++) env[i] = Math.round(Math.min(1, (env[i] / peak) * 1.25) * 1000) / 1000;
+    return { env, rate, duration: buf.duration };
+  }
+
+  $('#fileOpen').onchange = async e => {
+    const files = [...e.target.files];
+    e.target.value = '';
+    for (const f of files) {
+      if (/\.json$/i.test(f.name)) {
+        const j = JSON.parse(await f.text());
+        await loadProject(j);
+      } else if (/\.srt$/i.test(f.name)) {
+        curProject.dialogue = parseSrtToDialogue(await f.text());
+        await loadProject(curProject);
+        msg(`SRT 자막 ${curProject.dialogue.length}줄을 대사 타임라인에 반영했어요.`);
+      } else if (/^audio\//i.test(f.type) || /\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(f.name)) {
+        aud.src = URL.createObjectURL(f);
+        hasAudio = true;
+        const { env, rate, duration } = await computeAudioEnvelopeInBrowser(f);
+        curProject.master_envelope = env;
+        curProject.envelope_rate = rate;
+        curProject.duration = Math.max(curProject.duration || 0, duration);
+        await loadProject(curProject);
+        msg(`🎵 음성 '${f.name}' (${duration.toFixed(1)}초) 립싱크 파형 분석 완료!`);
+      }
+    }
+  };
+
+  $('#btnSaveJson').onclick = () => {
+    const blob = new Blob([JSON.stringify(curProject, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (curProject.title || 'opera_project').replace(/[^\w가-힣_-]+/g, '_') + '.opera.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  };
+
+  /* ---------- Claude / Gemini 4 Neon / Gemini 4 Carbon Prompt Builder ---------- */
+  function buildMultiPuppetPrompt() {
+    const poseNames = ['기본','차렷','인사','손흔들기','생각','설명','두팔벌림','허리손','팔짱','갸웃','손모음','만세','걸음','항복','깜짝','발표','빡침','쓰러짐',
+      ...(sharedLib.poses || []).map(p => p.name)];
+    const actList = (sharedLib.actions || []).map(a => `- ${a.name} (${a.dur || 2}초): ${a.desc || ''}`).join('\n');
+    const faceNames = ['기본','웃음','씨익','놀람','슬픔','화남','찡그림','윙크L','윙크R','멍','삐짐','근엄','부끄','한숨',
+      ...(sharedLib.faces || []).map(f => f.name)];
+    const charList = (sharedLib.characters || []).map(c => `- "${c.id}" (${c.name}): ${c.desc || ''}`).join('\n');
+    const styleNotes = ((sharedLib.styleMemory && sharedLib.styleMemory.notes) || []).map(n => `- ${n}`).join('\n');
+
+    return `당신은 '음플릭스 [10분오페라]'의 멀티 퍼펫 무대 감독입니다.
+여러 개의 퍼펫메이커(인형 공방) 인스턴스가 각 인물을 독립적으로 연기하도록 아래 규격의 \`.opera.json\` 전체 JSON을 작성해 주세요.
+(클로드, 제미나이 4 네온, 제미나이 4 카본 모두 그대로 사용할 수 있는 표준 포맷입니다.)
+
+## 1. 사용 가능한 등록 배역 (character ID)
+${charList || '- "dulcamara" (둘카마라), "nemorino" (네모리노), "adina" (아디나), "belcore" (벨코레), "narrator" (해설자)'}
+
+## 2. 누적 등록된 연속 행동 (action 명령 — 가장 자연스러운 연기이므로 적극 활용!)
+${actList}
+
+## 3. 사용 가능한 단일 자세 (pose 명령)
+${[...new Set(poseNames)].join(', ')}
+
+## 4. 사용 가능한 표정 (face 명령)
+${[...new Set(faceNames)].join(', ')}
+
+## 5. 내 연출 스타일 규칙 (누적 학습 데이터)
+${styleNotes}
+- 각 배역의 \`script\`에는 시간(초)별로 \`action 행동명 [초]\`, \`pose 자세명 [초]\`, \`face 표정명 [초]\`, \`move X Y 초\` (-0.75 왼쪽 ~ +0.75 오른쪽), \`turn L|R\`, \`bubble 속마음|말 텍스트\`(지울 땐 \`시간 bubble\`)를 조합하세요.
+- 말하지 않는 상대 배역도 같은 시간대에 \`bubble 속마음 ...\`이나 리액션 \`action\`/\`face\`를 넣어 다인극의 생동감을 극대화하세요.
+
+## 6. 출력 JSON 스키마 (.opera.json)
+\`\`\`json
+{
+  "format": "puppetmaker-opera-project",
+  "version": 1,
+  "brand": "음플릭스",
+  "title": "[10분오페라] 작품명",
+  "duration": 30.0,
+  "defaultScene": 0,
+  "reactions": true,
+  "scenes": [{ "t": 0, "scene": 0 }],
+  "bgm_cues": [{ "t": 0, "text": "작곡가 : 오페라명 - 아리아 제목" }],
+  "place_cues": [{ "t": 0, "text": "마을광장" }],
+  "camera": [{ "t": 0, "zoom": 1.0, "x": 0, "y": 0, "d": 0 }],
+  "titlecards": [{ "t": 15.0, "d": 1.5, "text": "잠시 후..." }],
+  "actors": [
+    {
+      "id": "dulcamara",
+      "name": "둘카마라",
+      "character": "dulcamara",
+      "x": -0.25,
+      "y": 0.04,
+      "scale": 0.92,
+      "flip": false,
+      "script": "0 action 약장수호객 2.5\\n2.6 pose 약병높이들기 0.4"
+    }
+  ],
+  "dialogue": [
+    { "start": 0.4, "end": 4.5, "speaker": "둘카마라", "text": "자막 및 대사 내용" }
+  ]
+}
+\`\`\`
+
+아래 줄거리/대본(또는 SRT 타임라인)에 맞춰 위 JSON만 코드블록으로 출력해 주세요:
+[여기에 오페라 대본이나 SRT 자막을 붙여넣으세요]`;
+  }
+
+  $('#btnPrompt').onclick = async () => {
+    await pullSharedLibrary();
+    const p = buildMultiPuppetPrompt();
+    try {
+      await navigator.clipboard.writeText(p);
+      msg('📋 클로드·네온·카본용 멀티배역 연출 프롬프트를 클립보드에 복사했어요! (최신 동기화 자세·행동 포함)');
+    } catch (e) {
+      $('#aiJsonIn').value = p;
+      $('#aiModal').classList.add('open');
+      msg('클립보드 권한이 없어 창에 프롬프트를 띄웠어요. 복사해서 AI에게 전달하세요.');
+    }
+  };
+
+  $('#btnPasteAI').onclick = () => {
+    $('#aiJsonIn').value = '';
+    $('#aiModal').classList.add('open');
+  };
+  $('#aiCancel').onclick = () => $('#aiModal').classList.remove('open');
+  $('#aiConfirm').onclick = async () => {
+    let raw = $('#aiJsonIn').value.trim();
+    const fence = /```(?:json)?\s*([\s\S]*?)```/i.exec(raw);
+    if (fence) raw = fence[1].trim();
+    try {
+      const proj = JSON.parse(raw);
+      $('#aiModal').classList.remove('open');
+      tNow = 0;
+      await loadProject(proj);
+      msg('🤖 AI 연출 JSON을 무대 감독에 성공적으로 적용했어요!');
+    } catch (err) {
+      msg('JSON 형식을 확인해 주세요: ' + (err && err.message || err));
+    }
+  };
+
+  /* ---------- Deterministic Headless Renderer Hook (tools/render_opera.py) ---------- */
+  window.OperaDirector = {
+    ready: false,
+    loadProject: async (proj) => {
+      await loadProject(proj);
+      renderStageAt(0);
+      return true;
+    },
+    seek: (t) => {
+      tNow = t;
+      renderStageAt(t);
+    },
+    renderFrameJPEG: (t, quality = 0.94) => {
+      tNow = t;
+      renderStageAt(t);
+      return cv.toDataURL('image/jpeg', quality);
+    },
+    getProject: () => curProject
+  };
+
+  /* ---------- Boot ---------- */
+  (async () => {
+    try {
+      if (urlParams.get('headless') === '1') {
+        // Headless CLI renderer will call window.OperaDirector.loadProject(proj) immediately
+        await pullSharedLibrary();
+        window.OperaDirector.ready = true;
+        return;
+      }
+      await loadProject(DEMO_PROJECT);
+      window.OperaDirector.ready = true;
+    } catch (e) {
+      msg('초기화 오류: ' + (e && e.message || e));
+      window.OperaDirector.ready = true;
+    }
+  })();
+})();
+</script>
+</body>
+</html>

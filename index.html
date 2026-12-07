@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>음플릭스 퍼펫메이커 스튜디오 — 인형 공방 & 무대 감독</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;background:#11141b;color:#eef1f8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.wrap{max-width:960px;width:100%;display:flex;flex-direction:column;gap:22px}
+.hero{background:linear-gradient(135deg,#1d2230,#261e38);border:1px solid #353d54;border-radius:18px;padding:28px 30px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#ff8a97;background:rgba(224,79,95,.16);padding:4px 11px;border-radius:99px;width:fit-content}
+h1{font-size:26px;letter-spacing:-.02em}
+p.sub{color:#aeb7ca;font-size:14px;line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{font-size:12px;background:#161a24;border:1px solid #323a4f;padding:5px 12px;border-radius:99px;color:#d6def0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+a.card{background:#1b202b;border:1px solid #30384b;border-radius:16px;padding:24px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:10px;transition:.16s}
+a.card:hover{transform:translateY(-3px);border-color:#7c5cff;box-shadow:0 14px 36px rgba(124,92,255,.2)}
+a.card h2{font-size:19px;display:flex;align-items:center;gap:8px}
+a.card p{color:#a5afc4;font-size:13.5px;line-height:1.6;flex:1}
+.go{font-size:13px;font-weight:700;color:#9d86ff;margin-top:6px}
+.pipe{background:#171b24;border:1px solid #2b3244;border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.pipe h3{font-size:15px;color:#fff}
+pre{background:#101319;border:1px solid #282f40;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#9be7ff;overflow-x:auto;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="tag">음플릭스 [10분오페라] 코드 기반 자동 제작 스튜디오</span>
+    <h1>🎭 PuppetMaker — 인형 공방 & 멀티 퍼펫 무대 감독</h1>
+    <p class="sub">
+      관절·자세·연속 행동을 등록할수록 내 연출 스타일이 온라인(<code>library/shared-library.json</code>)에 누적 동기화되며,
+      여러 개의 퍼펫메이커가 각 배역을 독립 연기하고 음성 자동 컷편집·자막·1080p MP4 렌더링까지 코드로 일괄 완성합니다.
+    </p>
+    <div class="stats" id="libStats">
+      <span class="pill">☁️ 온라인 공유 라이브러리 불러오는 중…</span>
+    </div>
+  </section>
+
+  <section class="grid">
+    <a class="card" href="./인형%20공방.html">
+      <h2>🛠️ 인형 공방 열기</h2>
+      <p>
+        투명 PNG 캐릭터 자동 조립, 관절 위치 학습, 표정·입모양·연속 행동(Action) 등록,
+        클라우드 양방향 동기화(다른 PC 100% 동일 유지), 단일 캐릭터 대본·녹화를 수행합니다.
+      </p>
+      <span class="go">인형 공방 시작하기 →</span>
+    </a>
+
+    <a class="card" href="./무대%20감독.html">
+      <h2>🎬 무대 감독 열기 (멀티 배역 오페라)</h2>
+      <p>
+        둘카마라·네모리노·아디나·벨코레 등 여러 개의 퍼펫메이커 인스턴스를 한 무대에서 동시 연출합니다.
+        음플릭스 로고, 아리아 BGM, 장소 팻말, 초상화 RPG 대사창, 속마음 구름풍선과 클로드·네온·카본 프롬프트를 지원합니다.
+      </p>
+      <span class="go">무대 감독 시작하기 →</span>
+    </a>
+  </section>
+
+  <section class="pipe">
+    <h3>⚡ 음성 자동 컷편집(절은 부분 삭제) + 자막 + 1080p MP4 렌더링 (Antigravity 네온 / 카본 / 로컬 터미널)</h3>
+    <pre># 1) 어느 PC에서든 저장 즉시 GitHub 자동 동기화되는 로컬 스튜디오 서버 실행
+python3 tools/studio_server.py --git-push
+
+# 2) 녹음 실수("아 다시", 더듬은 재녹음) 자동 삭제 + 무음 압축 + BGM 자동 덕킹 + SRT 자막 생성
+python3 tools/voice_editor.py raw_voice.m4a --script lines.txt --bgm aria_bgm.mp3 -o output/voice_clean
+
+# 3) 멀티 퍼펫 오페라 프로젝트(.opera.json)를 프레임 드랍 0% 1920x1080 MP4 영상으로 렌더링
+python3 tools/render_opera.py examples/elixir_of_love_demo.opera.json -o output/elixir_demo.mp4</pre>
+  </section>
+</div>
+<script>
+fetch('./library/shared-library.json?t='+Date.now()).then(r=>r.json()).then(L=>{
+  const jp=L.jointPriors||{};
+  document.getElementById('libStats').innerHTML=[
+    `☁️ 동기화 배역 <b>${(L.characters||[]).length}명</b>`,
+    `🕺 공유 자세 <b>${(L.poses||[]).length}개</b>`,
+    `🎭 연속 행동 <b>${(L.actions||[]).length}개</b>`,
+    `😊 오페라 표정 <b>${(L.faces||[]).length}개</b>`,
+    `🦴 관절 비율 학습 <b>${Object.keys(jp.roles||{}).length}부위</b>`
+  ].map(s=>`<span class="pill">${s}</span>`).join('');
+}).catch(()=>{});
+</script>
+</body>
+</html>

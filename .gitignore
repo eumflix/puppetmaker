@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+output/
+*.mp4
+*.webm
+.DS_Store
+.env

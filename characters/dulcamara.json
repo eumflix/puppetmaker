@@ -1,0 +1,1599 @@
+{
+  "id": "dulcamara",
+  "name": "둘카마라",
+  "desc": "오페라 '사랑의 묘약'의 능청스러운 떠돌이 약장수 (베이스)",
+  "rig": {
+    "faceAmt": 1,
+    "idleAmt": 0.65,
+    "springAmt": 1.15,
+    "genParts": [],
+    "libParts": [],
+    "format": "puppet-workshop",
+    "version": 4,
+    "sheet": "BUILTIN_SHEET",
+    "nodes": [
+      {
+        "fixed": false,
+        "role": "skirt",
+        "id": "coat_tail",
+        "name": "연미복 꼬리",
+        "part": "1639,661",
+        "flip": 0,
+        "x": 478,
+        "y": 633,
+        "rot": 0,
+        "parent": "hip",
+        "px": 478.4,
+        "py": 548.6,
+        "recolor": [
+          {
+            "from": [
+              0,
+              0,
+              0
+            ],
+            "to": [
+              68,
+              24,
+              104
+            ],
+            "tol": 50
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "shin_L",
+        "id": "shin_L",
+        "name": "종아리 L",
+        "part": "1371,633",
+        "flip": 0,
+        "x": 365,
+        "y": 876.5,
+        "rot": 0,
+        "parent": "thigh_L",
+        "px": 380.9,
+        "py": 779.8,
+        "recolor": [
+          {
+            "from": [
+              48,
+              54,
+              54
+            ],
+            "to": [
+              52,
+              32,
+              74
+            ],
+            "tol": 52
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "shin_R",
+        "id": "shin_R",
+        "name": "종아리 R",
+        "part": "1371,633",
+        "flip": 1,
+        "x": 590.567289610167,
+        "y": 879.5,
+        "rot": -1,
+        "parent": "thigh_R",
+        "px": 574.7,
+        "py": 783.1,
+        "recolor": [
+          {
+            "from": [
+              48,
+              54,
+              54
+            ],
+            "to": [
+              52,
+              32,
+              74
+            ],
+            "tol": 52
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "shoe_L",
+        "id": "shoe_L",
+        "name": "신발 L",
+        "part": "1393,900",
+        "flip": 0,
+        "x": 326,
+        "y": 1000,
+        "rot": 0,
+        "parent": "shin_L",
+        "px": 348.8,
+        "py": 949.9,
+        "_jf": "1393,900|348.8|949.9"
+      },
+      {
+        "fixed": false,
+        "role": "shoe_R",
+        "id": "shoe_R",
+        "name": "신발 R",
+        "part": "1393,900",
+        "flip": 1,
+        "x": 633,
+        "y": 997,
+        "rot": 2,
+        "parent": "shin_R",
+        "px": 608.8,
+        "py": 952.9,
+        "_jf": "1393,900|608.8|952.9"
+      },
+      {
+        "fixed": false,
+        "role": "thigh_L",
+        "id": "thigh_L",
+        "name": "허벅지 L",
+        "part": "1474,629",
+        "flip": 0,
+        "x": 406,
+        "y": 659,
+        "rot": 0,
+        "parent": "hip",
+        "px": 424.7,
+        "py": 569.1,
+        "recolor": [
+          {
+            "from": [
+              48,
+              54,
+              54
+            ],
+            "to": [
+              52,
+              32,
+              74
+            ],
+            "tol": 52
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "thigh_R",
+        "id": "thigh_R",
+        "name": "허벅지 R",
+        "part": "1474,629",
+        "flip": 1,
+        "x": 544,
+        "y": 658,
+        "rot": 0,
+        "parent": "hip",
+        "px": 525.3,
+        "py": 568.1,
+        "recolor": [
+          {
+            "from": [
+              48,
+              54,
+              54
+            ],
+            "to": [
+              52,
+              32,
+              74
+            ],
+            "tol": 52
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "hip",
+        "id": "hip",
+        "name": "골반",
+        "part": "1555,424",
+        "flip": 0,
+        "x": 484,
+        "y": 507,
+        "rot": 0,
+        "parent": "torso",
+        "px": 483.4,
+        "py": 486,
+        "recolor": [
+          {
+            "from": [
+              48,
+              56,
+              58
+            ],
+            "to": [
+              52,
+              32,
+              74
+            ],
+            "tol": 52
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "uparm_R",
+        "id": "uparm_R",
+        "name": "윗팔 R",
+        "part": "1471,163",
+        "flip": 1,
+        "x": 640,
+        "y": 339,
+        "rot": -61,
+        "parent": "torso",
+        "px": 583.8,
+        "py": 300.5,
+        "recolor": [
+          {
+            "from": [
+              74,
+              43,
+              61
+            ],
+            "to": [
+              108,
+              42,
+              158
+            ],
+            "tol": 58
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "forearm_R",
+        "id": "forearm_R",
+        "name": "아랫팔 R",
+        "part": "1395,177",
+        "flip": 1,
+        "x": 764,
+        "y": 392,
+        "rot": -79,
+        "parent": "uparm_R",
+        "px": 700.7,
+        "py": 378.5,
+        "recolor": [
+          {
+            "from": [
+              74,
+              43,
+              61
+            ],
+            "to": [
+              108,
+              42,
+              158
+            ],
+            "tol": 58
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "hand_R",
+        "id": "hand_R",
+        "name": "손 R",
+        "part": "1332,376",
+        "flip": 1,
+        "x": 887,
+        "y": 392,
+        "rot": -31,
+        "parent": "forearm_R",
+        "px": 849.5,
+        "py": 400,
+        "_jf": "1332,376|849.5|400"
+      },
+      {
+        "id": "prop_bottle",
+        "name": "묘약병",
+        "role": "",
+        "part": "prop_elixir",
+        "flip": 0,
+        "x": 918,
+        "y": 352,
+        "rot": 12,
+        "parent": "hand_R",
+        "px": 892,
+        "py": 392,
+        "fixed": true
+      },
+      {
+        "fixed": false,
+        "role": "uparm_L",
+        "id": "uparm_L",
+        "name": "윗팔 L",
+        "part": "1471,163",
+        "flip": 0,
+        "x": 328,
+        "y": 352,
+        "rot": 55,
+        "parent": "torso",
+        "px": 381.3,
+        "py": 306.5,
+        "recolor": [
+          {
+            "from": [
+              74,
+              43,
+              61
+            ],
+            "to": [
+              108,
+              42,
+              158
+            ],
+            "tol": 58
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "forearm_L",
+        "id": "forearm_L",
+        "name": "아랫팔 L",
+        "part": "1395,177",
+        "flip": 0,
+        "x": 189,
+        "y": 416,
+        "rot": 80,
+        "parent": "uparm_L",
+        "px": 270.8,
+        "py": 398,
+        "recolor": [
+          {
+            "from": [
+              74,
+              43,
+              61
+            ],
+            "to": [
+              108,
+              42,
+              158
+            ],
+            "tol": 58
+          }
+        ]
+      },
+      {
+        "fixed": false,
+        "role": "hand_L",
+        "id": "hand_L",
+        "name": "손 L",
+        "part": "1332,376",
+        "flip": 0,
+        "x": 62,
+        "y": 433,
+        "rot": -1,
+        "parent": "forearm_L",
+        "px": 101.6,
+        "py": 428.9,
+        "_jf": "1332,376|101.6|428.9"
+      },
+      {
+        "fixed": false,
+        "role": "head",
+        "id": "head",
+        "name": "머리",
+        "part": "1069,315",
+        "flip": 0,
+        "x": 484,
+        "y": 121,
+        "rot": 0,
+        "parent": "torso",
+        "px": 478.5,
+        "py": 218.6
+      },
+      {
+        "fixed": true,
+        "role": "eye_L",
+        "id": "eye_L",
+        "name": "눈 L",
+        "part": "1096,136",
+        "flip": 0,
+        "x": 442,
+        "y": 144,
+        "rot": -1,
+        "parent": "head",
+        "px": 442,
+        "py": 144
+      },
+      {
+        "fixed": true,
+        "role": "eye_R",
+        "id": "eye_R",
+        "name": "눈 R",
+        "part": "1183,134",
+        "flip": 0,
+        "x": 529,
+        "y": 143,
+        "rot": -3,
+        "parent": "head",
+        "px": 529,
+        "py": 143
+      },
+      {
+        "fixed": true,
+        "role": "brow_L",
+        "id": "brow_L",
+        "name": "눈썹 L",
+        "part": "1092,100",
+        "flip": 0,
+        "x": 445,
+        "y": 118,
+        "rot": 0,
+        "parent": "head",
+        "px": 445,
+        "py": 118
+      },
+      {
+        "fixed": true,
+        "role": "brow_R",
+        "id": "brow_R",
+        "name": "눈썹 R",
+        "part": "1171,98",
+        "flip": 0,
+        "x": 522,
+        "y": 117,
+        "rot": 0,
+        "parent": "head",
+        "px": 522,
+        "py": 117
+      },
+      {
+        "fixed": true,
+        "role": "",
+        "id": "glasses",
+        "name": "안경",
+        "part": "1102,228",
+        "flip": 0,
+        "x": 487,
+        "y": 160,
+        "rot": 0,
+        "parent": "head",
+        "px": 487,
+        "py": 160
+      },
+      {
+        "id": "prop_hat",
+        "name": "실크해트",
+        "role": "",
+        "part": "prop_tophat",
+        "flip": 0,
+        "x": 484,
+        "y": 6,
+        "rot": -3,
+        "parent": "head",
+        "px": 484,
+        "py": 52,
+        "fixed": true
+      },
+      {
+        "fixed": true,
+        "role": "mouth",
+        "id": "mouth",
+        "name": "입",
+        "part": "1145,198",
+        "flip": 0,
+        "x": 487,
+        "y": 195,
+        "rot": 0,
+        "parent": "head",
+        "px": 487,
+        "py": 195
+      },
+      {
+        "fixed": false,
+        "role": "torso",
+        "id": "torso",
+        "name": "몸통",
+        "part": "1521,82",
+        "flip": 0,
+        "x": 482,
+        "y": 427,
+        "rot": 0,
+        "parent": null,
+        "px": 482,
+        "py": 540,
+        "recolor": [
+          {
+            "from": [
+              74,
+              43,
+              61
+            ],
+            "to": [
+              108,
+              42,
+              158
+            ],
+            "tol": 56
+          },
+          {
+            "from": [
+              109,
+              112,
+              93
+            ],
+            "to": [
+              222,
+              168,
+              38
+            ],
+            "tol": 54
+          },
+          {
+            "from": [
+              133,
+              41,
+              76
+            ],
+            "to": [
+              210,
+              35,
+              70
+            ],
+            "tol": 52
+          }
+        ]
+      }
+    ],
+    "pose": {},
+    "root": {
+      "x": 0,
+      "y": 0
+    },
+    "layer": {
+      "L": "back",
+      "R": "back"
+    },
+    "masks": [
+      {
+        "front": "torso",
+        "back": "head",
+        "on": true,
+        "space": "back",
+        "png": "data:image/png;base64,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"
+      }
+    ],
+    "script": "# 시간(초)  명령 (10분오페라 연출 예시)\n0.0  scene 1\n0.0  place 마을광장\n0.0  bgm 도니제티 '사랑의 묘약' — 자, 마을 사람들이여 들어보시오\n0.0  pose 차렷 0.1\n0.5  action 약장수호객 2.4\n0.7  speak on\n0.7  speaker 둘카마라 싸다 싸! 기적의 물약! 원래는 1만 골드나 하는 것이지만,\n3.2  nod\n3.3  pose 설명 0.8\n3.3  speaker 둘카마라 여러분께만 특별히 단돈 1골드에 드리겠습니다!\n6.0  move 0.25 0 1.2\n6.2  pose 손흔들기 0.7\n6.4  wave R 2.0\n6.2  bubble 속마음 사실은 그냥 싸구려 포도주지롱~\n8.6  bubble\n8.8  scene 2\n8.8  place 아디나의 농장\n8.8  move 0 0 0.9\n9.0  action 아리아열창 3.0\n9.0  speaker 네모리노 아아, 남몰래 흘리는 저 눈물… 그녀도 나를 사랑하는구나!\n12.4 speak off\n12.4 speaker\n12.6 action 무대정중인사 2.0\n",
+    "faces": [
+      {
+        "name": "익살웃음",
+        "feat": {
+          "eye_L": {
+            "part": "ppt_씨익_eyeL",
+            "rot": -4
+          },
+          "eye_R": {
+            "part": "ppt_웃음_eyeR",
+            "rot": 4
+          },
+          "brow_L": {
+            "dy": -8.02,
+            "rot": -8,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.035
+          },
+          "brow_R": {
+            "dy": -3.44,
+            "rot": 6,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.015
+          },
+          "mouth": {
+            "part": "ppt_웃음_mouth",
+            "sx": 1.12,
+            "sy": 1.08
+          }
+        },
+        "t": 1765132230000
+      },
+      {
+        "name": "아리아열창",
+        "mouth": "고음아",
+        "feat": {
+          "eye_L": {
+            "part": "ppt_한숨_eyeL"
+          },
+          "eye_R": {
+            "part": "ppt_한숨_eyeR"
+          },
+          "brow_L": {
+            "dy": -8.7,
+            "rot": -16,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.038
+          },
+          "brow_R": {
+            "dy": -8.7,
+            "rot": 16,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.038
+          }
+        },
+        "t": 1765132231000
+      },
+      {
+        "name": "간절함",
+        "feat": {
+          "eye_L": {
+            "part": "ppt_서러움_eyeL"
+          },
+          "eye_R": {
+            "part": "ppt_서러움_eyeR"
+          },
+          "brow_L": {
+            "dy": -5.73,
+            "rot": -18,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.025
+          },
+          "brow_R": {
+            "dy": -5.73,
+            "rot": 18,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.025
+          },
+          "mouth": {
+            "part": "ppt_시무룩_mouth",
+            "sx": 0.9
+          }
+        },
+        "t": 1765132232000
+      },
+      {
+        "name": "사랑빠짐",
+        "feat": {
+          "eye_L": {
+            "part": "ppt_미소_eyeL",
+            "sx": 1.08,
+            "sy": 1.08
+          },
+          "eye_R": {
+            "part": "ppt_미소_eyeR",
+            "sx": 1.08,
+            "sy": 1.08
+          },
+          "brow_L": {
+            "dy": -4.58,
+            "rot": -10,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.02
+          },
+          "brow_R": {
+            "dy": -4.58,
+            "rot": 10,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.02
+          },
+          "mouth": {
+            "part": "ppt_미소_mouth",
+            "sx": 1.05
+          }
+        },
+        "t": 1765132233000
+      },
+      {
+        "name": "수줍음",
+        "feat": {
+          "eye_L": {
+            "part": "ppt_미소_eyeL",
+            "dy": 2.29,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": 0.01
+          },
+          "eye_R": {
+            "part": "ppt_미소_eyeR",
+            "dy": 2.29,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": 0.01
+          },
+          "brow_L": {
+            "dy": 2.29,
+            "rot": -12,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": 0.01
+          },
+          "brow_R": {
+            "dy": 2.29,
+            "rot": 12,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": 0.01
+          },
+          "mouth": {
+            "part": "ppt_작게_mouth",
+            "sx": 0.82,
+            "sy": 0.85
+          }
+        },
+        "t": 1765132234000
+      },
+      {
+        "name": "거만미소",
+        "feat": {
+          "eye_L": {
+            "part": "ppt_근엄_eyeL"
+          },
+          "eye_R": {
+            "part": "ppt_근엄_eyeR"
+          },
+          "brow_L": {
+            "dy": -6.87,
+            "rot": -6,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.03
+          },
+          "brow_R": {
+            "dy": 4.12,
+            "rot": -10,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": 0.018
+          },
+          "mouth": {
+            "part": "ppt_씨익_mouth"
+          }
+        },
+        "t": 1765132235000
+      },
+      {
+        "name": "취함",
+        "feat": {
+          "eye_L": {
+            "part": "ppt_어지러움_eyeL"
+          },
+          "eye_R": {
+            "part": "ppt_어지러움_eyeR"
+          },
+          "brow_L": {
+            "dy": -2.29,
+            "rot": -14,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": -0.01
+          },
+          "brow_R": {
+            "dy": 3.44,
+            "rot": 8,
+            "hw": 1,
+            "_dx0": 0,
+            "_dy0": 0.015
+          },
+          "mouth": {
+            "part": "ppt_웃음_mouth",
+            "rot": 5
+          }
+        },
+        "t": 1765132236000
+      }
+    ],
+    "poses": [
+      {
+        "name": "차렷",
+        "pose": {
+          "uparm_L": -48,
+          "forearm_L": -28,
+          "uparm_R": 52,
+          "forearm_R": 24,
+          "hand_L": -20,
+          "hand_R": 40
+        }
+      },
+      {
+        "name": "두팔벌림",
+        "pose": {
+          "uparm_L": -10,
+          "forearm_L": -15,
+          "uparm_R": 12,
+          "forearm_R": 18,
+          "head": -3
+        }
+      },
+      {
+        "name": "설명",
+        "pose": {
+          "uparm_L": -45,
+          "forearm_L": 30,
+          "uparm_R": 45,
+          "forearm_R": -30,
+          "head": 4
+        }
+      },
+      {
+        "name": "손흔들기",
+        "pose": {
+          "uparm_L": -48,
+          "forearm_L": -28,
+          "hand_L": -20,
+          "uparm_R": -20,
+          "forearm_R": -80,
+          "hand_R": -40,
+          "head": 5
+        }
+      },
+      {
+        "name": "만세",
+        "pose": {
+          "uparm_L": 92,
+          "forearm_L": -8,
+          "uparm_R": -88,
+          "forearm_R": 8,
+          "head": -4
+        }
+      },
+      {
+        "name": "갸웃",
+        "pose": {
+          "head": -12,
+          "uparm_L": -40,
+          "forearm_L": -20,
+          "uparm_R": 45,
+          "forearm_R": 30,
+          "torso": -3
+        }
+      },
+      {
+        "name": "약병높이들기",
+        "pose": {
+          "torso": -3,
+          "head": -5,
+          "uparm_L": -40,
+          "forearm_L": -24,
+          "hand_L": -15,
+          "uparm_R": -78,
+          "forearm_R": -32,
+          "hand_R": -10,
+          "thigh_L": -4,
+          "thigh_R": 6
+        },
+        "layer": {
+          "L": "back",
+          "R": "front"
+        },
+        "lib": 1,
+        "t": 1765132200000
+      },
+      {
+        "name": "가슴에손",
+        "pose": {
+          "torso": 2,
+          "head": 5,
+          "uparm_L": -48,
+          "forearm_L": -26,
+          "hand_L": -18,
+          "uparm_R": 64,
+          "forearm_R": 122,
+          "hand_R": 22
+        },
+        "layer": {
+          "L": "back",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132201000
+      },
+      {
+        "name": "양손가슴모음",
+        "pose": {
+          "torso": 3,
+          "head": 7,
+          "uparm_L": -64,
+          "forearm_L": -122,
+          "hand_L": -20,
+          "uparm_R": 64,
+          "forearm_R": 122,
+          "hand_R": 20
+        },
+        "layer": {
+          "L": "torso",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132202000
+      },
+      {
+        "name": "아리아열창자세",
+        "pose": {
+          "torso": -4,
+          "head": -8,
+          "uparm_L": -18,
+          "forearm_L": -24,
+          "hand_L": -12,
+          "uparm_R": 22,
+          "forearm_R": 28,
+          "hand_R": 14,
+          "thigh_L": -5,
+          "thigh_R": 5
+        },
+        "layer": {
+          "L": "torso",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132203000
+      },
+      {
+        "name": "거만뒷짐",
+        "pose": {
+          "torso": -4,
+          "head": -7,
+          "uparm_L": -62,
+          "forearm_L": -68,
+          "hand_L": -20,
+          "uparm_R": 62,
+          "forearm_R": 68,
+          "hand_R": 20,
+          "thigh_L": -6,
+          "thigh_R": 8
+        },
+        "layer": {
+          "L": "back",
+          "R": "back"
+        },
+        "lib": 1,
+        "t": 1765132204000
+      },
+      {
+        "name": "정중인사",
+        "pose": {
+          "torso": 18,
+          "head": 14,
+          "uparm_L": -35,
+          "forearm_L": -20,
+          "hand_L": -15,
+          "uparm_R": 68,
+          "forearm_R": 115,
+          "hand_R": 20,
+          "thigh_L": -6,
+          "shin_L": 6
+        },
+        "layer": {
+          "L": "back",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132205000
+      },
+      {
+        "name": "고개돌려외면",
+        "pose": {
+          "torso": -5,
+          "head": -14,
+          "uparm_L": -55,
+          "forearm_L": -95,
+          "uparm_R": 55,
+          "forearm_R": 95
+        },
+        "layer": {
+          "L": "torso",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132206000
+      },
+      {
+        "name": "무릎굽혀애원",
+        "pose": {
+          "torso": 16,
+          "head": -8,
+          "uparm_L": -15,
+          "forearm_L": 25,
+          "hand_L": 10,
+          "uparm_R": 18,
+          "forearm_R": -28,
+          "hand_R": -10,
+          "thigh_L": -24,
+          "shin_L": 28,
+          "thigh_R": 18,
+          "shin_R": 22
+        },
+        "layer": {
+          "L": "front",
+          "R": "front"
+        },
+        "lib": 1,
+        "t": 1765132207000
+      }
+    ],
+    "actions": [
+      {
+        "name": "약장수호객",
+        "desc": "둘카마라처럼 양팔을 크게 벌리고 리듬감 있게 들썩이며 관객을 사로잡는 호객 연기",
+        "dur": 2.4,
+        "loop": false,
+        "tags": [
+          "둘카마라",
+          "호객",
+          "활기",
+          "연설"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "두팔벌림",
+            "face": "씨익",
+            "d": 0.35,
+            "dy": -10,
+            "layer": {
+              "L": "torso",
+              "R": "front"
+            }
+          },
+          {
+            "at": 0.65,
+            "pose": "약병높이들기",
+            "face": "익살웃음",
+            "d": 0.4,
+            "dy": 0
+          },
+          {
+            "at": 1.35,
+            "pose": "설명",
+            "face": "웃음",
+            "d": 0.4,
+            "dy": -8
+          },
+          {
+            "at": 1.95,
+            "pose": "두팔벌림",
+            "face": "씨익",
+            "d": 0.35,
+            "dy": 0
+          }
+        ],
+        "wave": {
+          "torso": {
+            "amp": 3.5,
+            "hz": 1.8
+          },
+          "head": {
+            "amp": 5.5,
+            "hz": 1.8,
+            "phase": 0.7
+          },
+          "forearm_R": {
+            "amp": 12,
+            "hz": 2.5
+          }
+        },
+        "t": 1765132210000
+      },
+      {
+        "name": "아리아열창",
+        "desc": "가슴에 손을 모았다가 두 팔을 서서히 펼치며 클라이맥스 고음을 부르는 오페라 가창 동작",
+        "dur": 3.2,
+        "loop": false,
+        "tags": [
+          "아리아",
+          "노래",
+          "남몰래흘리는눈물",
+          "클라이맥스"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "양손가슴모음",
+            "face": "간절함",
+            "d": 0.55,
+            "dy": 4
+          },
+          {
+            "at": 1.1,
+            "pose": "가슴에손",
+            "face": "아리아열창",
+            "d": 0.65,
+            "dy": -4
+          },
+          {
+            "at": 2.1,
+            "pose": "아리아열창자세",
+            "face": "아리아열창",
+            "d": 0.75,
+            "dy": -10
+          }
+        ],
+        "wave": {
+          "torso": {
+            "amp": 2.2,
+            "hz": 0.9
+          },
+          "head": {
+            "amp": 3.8,
+            "hz": 1.4,
+            "phase": 0.5
+          }
+        },
+        "t": 1765132211000
+      },
+      {
+        "name": "거만한등장",
+        "desc": "허리에 손을 얹거나 팔짱을 끼고 턱을 치켜들며 당당하게 위세를 과시하는 연기",
+        "dur": 2.2,
+        "loop": false,
+        "tags": [
+          "벨코레",
+          "장교",
+          "거만",
+          "등장"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "거만뒷짐",
+            "face": "근엄",
+            "d": 0.4,
+            "dy": -6
+          },
+          {
+            "at": 0.85,
+            "pose": "허리손",
+            "face": "씨익",
+            "d": 0.45,
+            "dy": 0
+          },
+          {
+            "at": 1.6,
+            "pose": "팔짱",
+            "face": "거만미소",
+            "d": 0.45,
+            "dy": -3
+          }
+        ],
+        "wave": {
+          "torso": {
+            "amp": 2,
+            "hz": 1.1
+          }
+        },
+        "t": 1765132213000
+      },
+      {
+        "name": "도도한외면",
+        "desc": "팔짱을 끼고 흥! 하며 고개를 휙 돌려 외면하는 새침한 리액션",
+        "dur": 1.8,
+        "loop": false,
+        "tags": [
+          "아디나",
+          "질투",
+          "새침",
+          "삐짐"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "팔짱",
+            "face": "찡그림",
+            "d": 0.3,
+            "dy": -4
+          },
+          {
+            "at": 0.5,
+            "pose": "고개돌려외면",
+            "face": "삐짐",
+            "d": 0.35,
+            "dy": 0
+          }
+        ],
+        "wave": {
+          "head": {
+            "amp": 3,
+            "hz": 1.5
+          }
+        },
+        "t": 1765132214000
+      },
+      {
+        "name": "수줍은고백",
+        "desc": "머리를 긁적이다가 가슴에 손을 얹고 조심스레 마음을 고백하는 연기",
+        "dur": 2.6,
+        "loop": false,
+        "tags": [
+          "네모리노",
+          "짝사랑",
+          "고백",
+          "수줍음"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "긁적",
+            "face": "수줍음",
+            "d": 0.45,
+            "dy": 2
+          },
+          {
+            "at": 0.95,
+            "pose": "손모음",
+            "face": "미소",
+            "d": 0.5,
+            "dy": 0
+          },
+          {
+            "at": 1.75,
+            "pose": "가슴에손",
+            "face": "사랑빠짐",
+            "d": 0.55,
+            "dy": -4
+          }
+        ],
+        "wave": {
+          "head": {
+            "amp": 4,
+            "hz": 1.2
+          }
+        },
+        "t": 1765132212000
+      },
+      {
+        "name": "기겁뒷걸음",
+        "desc": "깜짝 놀라 두 손을 들고 뒤로 움찔 물러나는 코믹 리액션",
+        "dur": 1.5,
+        "loop": false,
+        "tags": [
+          "놀람",
+          "충격",
+          "리액션",
+          "코믹"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "깜짝",
+            "face": "깜짝",
+            "d": 0.18,
+            "dx": -18,
+            "dy": -14
+          },
+          {
+            "at": 0.45,
+            "pose": "입틀막",
+            "face": "놀람",
+            "d": 0.35,
+            "dx": -12,
+            "dy": 0
+          }
+        ],
+        "wave": {
+          "torso": {
+            "amp": 5,
+            "hz": 5
+          }
+        },
+        "t": 1765132215000
+      },
+      {
+        "name": "절망한탄",
+        "desc": "얼굴을 감싸 쥐고 고개를 떨구며 서럽게 한탄하는 비극/코믹 연기",
+        "dur": 2.5,
+        "loop": false,
+        "tags": [
+          "슬픔",
+          "눈물",
+          "실연",
+          "한탄"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "얼굴감싸기",
+            "face": "눈물",
+            "d": 0.4,
+            "dy": 6
+          },
+          {
+            "at": 0.9,
+            "pose": "무릎굽혀애원",
+            "face": "엉엉",
+            "d": 0.55,
+            "dy": 14
+          },
+          {
+            "at": 1.8,
+            "pose": "얼굴감싸기",
+            "face": "서러움",
+            "d": 0.5,
+            "dy": 8
+          }
+        ],
+        "wave": {
+          "torso": {
+            "amp": 3.5,
+            "hz": 3.2
+          },
+          "head": {
+            "amp": 4.5,
+            "hz": 3.2
+          }
+        },
+        "t": 1765132216000
+      },
+      {
+        "name": "분노항의",
+        "desc": "삿대질하며 거세게 따지고 분노하는 갈등 장면 연기",
+        "dur": 2,
+        "loop": false,
+        "tags": [
+          "분노",
+          "갈등",
+          "싸움",
+          "항의"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "빡침",
+            "face": "화남",
+            "d": 0.25,
+            "dy": -6
+          },
+          {
+            "at": 0.55,
+            "pose": "삿대질",
+            "face": "대노",
+            "d": 0.28,
+            "dx": 10,
+            "dy": -4
+          },
+          {
+            "at": 1.25,
+            "pose": "빡침",
+            "face": "화남",
+            "d": 0.35,
+            "dx": 0,
+            "dy": 0
+          }
+        ],
+        "wave": {
+          "forearm_R": {
+            "amp": 10,
+            "hz": 4
+          },
+          "head": {
+            "amp": 4,
+            "hz": 3.5
+          }
+        },
+        "t": 1765132217000
+      },
+      {
+        "name": "은밀속삭임",
+        "desc": "입에 손가락을 대고 주위를 살피며 비밀스럽게 속삭이는 연기",
+        "dur": 2.2,
+        "loop": false,
+        "tags": [
+          "비밀",
+          "음모",
+          "속삭임",
+          "사기"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "쉿",
+            "face": "씨익",
+            "d": 0.35,
+            "dx": 8,
+            "dy": 4
+          },
+          {
+            "at": 0.9,
+            "pose": "고민",
+            "face": "익살웃음",
+            "d": 0.45,
+            "dx": -6,
+            "dy": 2
+          },
+          {
+            "at": 1.6,
+            "pose": "쉿",
+            "face": "미소",
+            "d": 0.35,
+            "dx": 0,
+            "dy": 0
+          }
+        ],
+        "t": 1765132218000
+      },
+      {
+        "name": "환호박수",
+        "desc": "만세를 부르며 깡충깡충 기뻐하는 군중·해피엔딩 환호 동작",
+        "dur": 2,
+        "loop": false,
+        "tags": [
+          "환호",
+          "합창",
+          "엔딩",
+          "기쁨"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "만세",
+            "face": "웃음",
+            "d": 0.3,
+            "dy": -14
+          },
+          {
+            "at": 0.5,
+            "pose": "두팔벌림",
+            "face": "익살웃음",
+            "d": 0.3,
+            "dy": 0
+          },
+          {
+            "at": 1,
+            "pose": "만세",
+            "face": "웃음",
+            "d": 0.3,
+            "dy": -16
+          },
+          {
+            "at": 1.5,
+            "pose": "손모음",
+            "face": "미소",
+            "d": 0.35,
+            "dy": 0
+          }
+        ],
+        "wave": {
+          "forearm_L": {
+            "amp": 10,
+            "hz": 3.2
+          },
+          "forearm_R": {
+            "amp": -10,
+            "hz": 3.2
+          }
+        },
+        "t": 1765132221000
+      },
+      {
+        "name": "묘약취함",
+        "desc": "싸구려 포도주(사랑의 묘약)를 마시고 기분 좋게 알딸딸해져 흥얼거리는 연기",
+        "dur": 2.8,
+        "loop": false,
+        "tags": [
+          "네모리노",
+          "사랑의묘약",
+          "포도주",
+          "취함",
+          "행복"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "약병높이들기",
+            "face": "웃음",
+            "d": 0.4,
+            "dy": -4
+          },
+          {
+            "at": 0.8,
+            "pose": "두팔벌림",
+            "face": "취함",
+            "d": 0.5,
+            "dx": 12,
+            "dy": 2
+          },
+          {
+            "at": 1.7,
+            "pose": "만세",
+            "face": "익살웃음",
+            "d": 0.55,
+            "dx": -10,
+            "dy": -6
+          }
+        ],
+        "wave": {
+          "torso": {
+            "amp": 7,
+            "hz": 1.1
+          },
+          "head": {
+            "amp": 9,
+            "hz": 1.1,
+            "phase": 1
+          }
+        },
+        "t": 1765132219000
+      },
+      {
+        "name": "무대정중인사",
+        "desc": "해설자나 출연진이 오프닝·엔딩에서 정중하게 허리 숙여 인사하는 동작",
+        "dur": 2.2,
+        "loop": false,
+        "tags": [
+          "해설",
+          "인사",
+          "오프닝",
+          "엔딩"
+        ],
+        "steps": [
+          {
+            "at": 0,
+            "pose": "차렷",
+            "face": "미소",
+            "d": 0.3,
+            "dy": 0
+          },
+          {
+            "at": 0.45,
+            "pose": "정중인사",
+            "face": "미소",
+            "d": 0.5,
+            "dy": 8
+          },
+          {
+            "at": 1.45,
+            "pose": "설명",
+            "face": "웃음",
+            "d": 0.5,
+            "dy": 0
+          }
+        ],
+        "t": 1765132220000
+      }
+    ],
+    "mouths": [
+      {
+        "name": "고음아",
+        "open": 0.92,
+        "sx": 1.18,
+        "sy": 2.05,
+        "dy": 2.5,
+        "t": 1765132240000
+      },
+      {
+        "name": "비브라토오",
+        "open": 0.75,
+        "sx": 0.78,
+        "sy": 1.68,
+        "dy": 1.5,
+        "t": 1765132241000
+      }
+    ],
+    "extras": [
+      {
+        "key": "prop_tophat",
+        "png": "data:image/png;base64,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"
+      },
+      {
+        "key": "prop_elixir",
+        "png": "data:image/png;base64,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"
+      }
+    ],
+    "shadow": {
+      "on": true,
+      "inner": true,
+      "dist": 5,
+      "blur": 5,
+      "alpha": 0.32,
+      "chin": 0.38
+    },
+    "faceBase": {},
+    "curFeat": {},
+    "curFaceName": "씨익",
+    "curMouth": null
+  },
+  "updatedAt": 1765132300000
+}

@@ -1,0 +1,84 @@
+{
+  "format": "puppetmaker-opera-project",
+  "version": 1,
+  "brand": "음플릭스",
+  "title": "[10분오페라 #16] 도니제티 '사랑의 묘약'",
+  "duration": 16.5,
+  "defaultScene": 0,
+  "reactions": true,
+  "keep_manual_dialogue": false,
+  "scenes": [
+    { "t": 0, "scene": 0 },
+    { "t": 9.2, "scene": 1 }
+  ],
+  "bgm_cues": [
+    { "t": 0, "text": "도니제티 : 사랑의 묘약 - 들어봐요, 시골 양반들 (Udite, o rustici)" },
+    { "t": 9.2, "text": "도니제티 : 사랑의 묘약 - 남몰래 흐르는 눈물 (Una furtiva lagrima)" }
+  ],
+  "place_cues": [
+    { "t": 0, "text": "마을광장" },
+    { "t": 9.2, "text": "아디나의 농장" }
+  ],
+  "camera": [
+    { "t": 0, "zoom": 1.0, "x": 0, "y": 0, "d": 0 },
+    { "t": 4.2, "zoom": 1.14, "x": -0.04, "y": -0.03, "d": 1.0 },
+    { "t": 8.0, "zoom": 1.0, "x": 0, "y": 0, "d": 0.6 },
+    { "t": 10.0, "zoom": 1.18, "x": 0.08, "y": -0.04, "d": 1.1 },
+    { "t": 14.0, "zoom": 1.02, "x": 0, "y": 0, "d": 0.9 }
+  ],
+  "titlecards": [
+    { "t": 8.2, "d": 1.1, "text": "잠시 후...\nA FEW MOMENTS LATER" }
+  ],
+  "actors": [
+    {
+      "id": "belcore",
+      "name": "벨코레",
+      "character": "belcore",
+      "color": "#b8292f",
+      "x": -0.64,
+      "y": 0.02,
+      "scale": 0.86,
+      "flip": false,
+      "script": "0 pose 거만뒷짐 0.2\n0 face 거만미소 0.2\n2.8 action 거만한등장 2.0\n5.0 pose 팔짱 0.4\n5.1 bubble 속마음 흥, 떠돌이 약장수 주제에!\n7.9 bubble\n9.6 pose 허리손 0.4\n12.0 action 기겁뒷걸음 1.5"
+    },
+    {
+      "id": "dulcamara",
+      "name": "둘카마라",
+      "character": "dulcamara",
+      "color": "#7a3db8",
+      "x": -0.18,
+      "y": 0.04,
+      "scale": 0.93,
+      "flip": false,
+      "script": "0 action 약장수호객 2.4\n2.5 pose 약병높이들기 0.4\n2.5 face 익살웃음 0.3\n4.5 action 은밀속삭임 1.8\n6.5 pose 약병높이들기 0.4\n9.5 move -0.55 0.03 1.2\n11.0 pose 손모음 0.5\n13.5 action 환호박수 2.2"
+    },
+    {
+      "id": "nemorino",
+      "name": "네모리노",
+      "character": "nemorino",
+      "color": "#c25e28",
+      "x": 0.24,
+      "y": 0.05,
+      "scale": 0.90,
+      "flip": true,
+      "script": "0 pose 손모음 0.3\n0 face 간절함 0.3\n4.0 action 수줍은고백 2.1\n6.4 pose 무릎굽혀애원 0.5\n9.4 turn R\n9.5 move 0.06 0.05 1.0\n10.3 action 아리아열창 3.0\n13.4 pose 가슴에손 0.5\n13.4 face 사랑빠짐 0.4"
+    },
+    {
+      "id": "adina",
+      "name": "아디나",
+      "character": "adina",
+      "color": "#c94277",
+      "x": 0.64,
+      "y": 0.03,
+      "scale": 0.88,
+      "flip": true,
+      "script": "0 pose 허리손 0.3\n0 face 갸웃 0.3\n1.6 bubble 속마음 웬 수상한 만병통치약이지?\n3.9 bubble\n4.2 action 도도한외면 1.8\n9.5 move 0.46 0.04 1.0\n10.6 pose 양손가슴모음 0.5\n10.6 face 수줍음 0.5\n12.8 bubble 속마음 네모리노의 진심이 느껴져…!\n15.8 bubble"
+    }
+  ],
+  "dialogue": [
+    { "start": 0.3, "end": 4.0, "speaker": "둘카마라", "text": "자, 주목하세요! 만병통치 사랑의 묘약, 단돈 금화 한 닢에 모십니다!" },
+    { "start": 4.3, "end": 8.0, "speaker": "네모리노", "text": "박사님! 아디나의 마음을 얻을 이솔다 여왕의 묘약도 정말 있나요?" },
+    { "start": 9.5, "end": 13.0, "speaker": "네모리노", "text": "그녀의 눈가에 맺힌 남몰래 흐르는 눈물… 이제야 사랑을 알았네!" },
+    { "start": 13.3, "end": 16.2, "speaker": "아디나", "text": "네모리노, 사실은 저도 당신의 순수한 진심을 사랑하고 있었어요!" }
+  ]
+}
