@@ -7,39 +7,49 @@
       "name": "약병높이들기",
       "roles": {
         "torso": -3,
-        "head": -5,
-        "uparm_L": -40,
-        "forearm_L": -24,
-        "hand_L": -15,
-        "uparm_R": -78,
-        "forearm_R": -32,
-        "hand_R": -10,
-        "thigh_L": -4,
-        "thigh_R": 6
+        "head": -5
+      },
+      "dir": {
+        "uparm_L": 122,
+        "forearm_L": 146,
+        "hand_L": 150,
+        "uparm_R": 18,
+        "forearm_R": -58,
+        "hand_R": -72,
+        "thigh_L": 100,
+        "shin_L": 94,
+        "thigh_R": 80,
+        "shin_R": 86
       },
       "layer": {
-        "L": "back",
+        "L": "torso",
         "R": "front"
       },
       "tags": [
         "호객",
         "자랑",
         "둘카마라",
-        "소품"
+        "소품",
+        "점프"
       ],
-      "t": 1765132200000
+      "t": 1765142200000
     },
     {
       "name": "가슴에손",
       "roles": {
-        "torso": 2,
-        "head": 5,
-        "uparm_L": -48,
-        "forearm_L": -26,
-        "hand_L": -18,
-        "uparm_R": 64,
-        "forearm_R": 122,
-        "hand_R": 22
+        "torso": 3,
+        "head": 5
+      },
+      "dir": {
+        "uparm_L": 106,
+        "forearm_L": 116,
+        "hand_L": 118,
+        "uparm_R": 62,
+        "forearm_R": 154,
+        "thigh_L": 94,
+        "shin_L": 91,
+        "thigh_R": 86,
+        "shin_R": 89
       },
       "layer": {
         "L": "back",
@@ -52,19 +62,23 @@
         "아리아",
         "네모리노"
       ],
-      "t": 1765132201000
+      "t": 1765142201000
     },
     {
       "name": "양손가슴모음",
       "roles": {
         "torso": 3,
-        "head": 7,
-        "uparm_L": -64,
-        "forearm_L": -122,
-        "hand_L": -20,
+        "head": 6
+      },
+      "dir": {
+        "uparm_L": 116,
+        "forearm_L": -30,
         "uparm_R": 64,
-        "forearm_R": 122,
-        "hand_R": 20
+        "forearm_R": -150,
+        "thigh_L": 93,
+        "shin_L": 90,
+        "thigh_R": 87,
+        "shin_R": 90
       },
       "layer": {
         "L": "torso",
@@ -76,21 +90,25 @@
         "사랑",
         "아리아"
       ],
-      "t": 1765132202000
+      "t": 1765142202000
     },
     {
       "name": "아리아열창자세",
       "roles": {
         "torso": -4,
-        "head": -8,
-        "uparm_L": -18,
-        "forearm_L": -24,
-        "hand_L": -12,
-        "uparm_R": 22,
-        "forearm_R": 28,
-        "hand_R": 14,
-        "thigh_L": -5,
-        "thigh_R": 5
+        "head": -6
+      },
+      "dir": {
+        "uparm_L": 152,
+        "forearm_L": -132,
+        "hand_L": -125,
+        "uparm_R": 28,
+        "forearm_R": -48,
+        "hand_R": -55,
+        "thigh_L": 95,
+        "shin_L": 92,
+        "thigh_R": 85,
+        "shin_R": 88
       },
       "layer": {
         "L": "torso",
@@ -100,27 +118,31 @@
         "노래",
         "고음",
         "클라이맥스",
-        "오페라"
+        "오페라",
+        "아디나"
       ],
-      "t": 1765132203000
+      "t": 1765142203000
     },
     {
       "name": "거만뒷짐",
       "roles": {
         "torso": -4,
-        "head": -7,
-        "uparm_L": -62,
-        "forearm_L": -68,
-        "hand_L": -20,
-        "uparm_R": 62,
-        "forearm_R": 68,
-        "hand_R": 20,
-        "thigh_L": -6,
-        "thigh_R": 8
+        "head": -5
+      },
+      "dir": {
+        "uparm_L": 138,
+        "forearm_L": 42,
+        "uparm_R": -32,
+        "forearm_R": -48,
+        "hand_R": -50,
+        "thigh_L": 98,
+        "shin_L": 91,
+        "thigh_R": 82,
+        "shin_R": 89
       },
       "layer": {
-        "L": "back",
-        "R": "back"
+        "L": "torso",
+        "R": "torso"
       },
       "tags": [
         "벨코레",
@@ -128,21 +150,24 @@
         "거만",
         "장교"
       ],
-      "t": 1765132204000
+      "t": 1765142204000
     },
     {
       "name": "정중인사",
       "roles": {
         "torso": 18,
-        "head": 14,
-        "uparm_L": -35,
-        "forearm_L": -20,
-        "hand_L": -15,
+        "head": 13
+      },
+      "dir": {
+        "uparm_L": 138,
+        "forearm_L": 146,
+        "hand_L": 150,
         "uparm_R": 68,
-        "forearm_R": 115,
-        "hand_R": 20,
-        "thigh_L": -6,
-        "shin_L": 6
+        "forearm_R": 152,
+        "thigh_L": 98,
+        "shin_L": 91,
+        "thigh_R": 84,
+        "shin_R": 89
       },
       "layer": {
         "L": "back",
@@ -154,17 +179,23 @@
         "오프닝",
         "클로징"
       ],
-      "t": 1765132205000
+      "t": 1765142205000
     },
     {
       "name": "고개돌려외면",
       "roles": {
-        "torso": -5,
-        "head": -14,
-        "uparm_L": -55,
-        "forearm_L": -95,
-        "uparm_R": 55,
-        "forearm_R": 95
+        "torso": -4,
+        "head": -11
+      },
+      "dir": {
+        "uparm_L": 114,
+        "forearm_L": 6,
+        "uparm_R": 66,
+        "forearm_R": 174,
+        "thigh_L": 94,
+        "shin_L": 90,
+        "thigh_R": 86,
+        "shin_R": 90
       },
       "layer": {
         "L": "torso",
@@ -172,39 +203,41 @@
       },
       "tags": [
         "아디나",
-        "삐짐",
-        "도도함",
-        "거절"
+        "질투",
+        "외면",
+        "새침"
       ],
-      "t": 1765132206000
+      "t": 1765142206000
     },
     {
       "name": "무릎굽혀애원",
       "roles": {
-        "torso": 16,
-        "head": -8,
-        "uparm_L": -15,
-        "forearm_L": 25,
-        "hand_L": 10,
-        "uparm_R": 18,
+        "torso": 8,
+        "head": -6
+      },
+      "dir": {
+        "uparm_L": 42,
+        "forearm_L": -18,
+        "hand_L": -24,
+        "uparm_R": 30,
         "forearm_R": -28,
-        "hand_R": -10,
-        "thigh_L": -24,
-        "shin_L": 28,
-        "thigh_R": 18,
-        "shin_R": 22
+        "hand_R": -32,
+        "thigh_L": 110,
+        "shin_L": 84,
+        "thigh_R": 74,
+        "shin_R": 98
       },
       "layer": {
-        "L": "front",
+        "L": "torso",
         "R": "front"
       },
       "tags": [
         "네모리노",
         "애원",
         "청혼",
-        "코믹"
+        "부탁"
       ],
-      "t": 1765132207000
+      "t": 1765142207000
     }
   ],
   "actions": [
@@ -752,29 +785,29 @@
       "feat": {
         "eye_L": {
           "part": "ppt_씨익_eyeL",
-          "rot": -4
+          "rot": -3
         },
         "eye_R": {
           "part": "ppt_웃음_eyeR",
-          "rot": 4
+          "rot": 3
         },
         "brow_L": {
-          "dy": -0.035,
-          "rot": -8,
+          "dy": -0.03,
+          "rot": -7,
           "hw": 1
         },
         "brow_R": {
-          "dy": -0.015,
-          "rot": 6,
+          "dy": -0.012,
+          "rot": 5,
           "hw": 1
         },
         "mouth": {
-          "part": "ppt_웃음_mouth",
-          "sx": 1.12,
-          "sy": 1.08
+          "part": "ppt_미소_mouth",
+          "sx": 0.92,
+          "sy": 0.92
         }
       },
-      "t": 1765132230000
+      "t": 1765140030000
     },
     {
       "name": "아리아열창",
@@ -787,104 +820,114 @@
           "part": "ppt_한숨_eyeR"
         },
         "brow_L": {
-          "dy": -0.038,
-          "rot": -16,
+          "dy": -0.032,
+          "rot": -14,
           "hw": 1
         },
         "brow_R": {
-          "dy": -0.038,
-          "rot": 16,
+          "dy": -0.032,
+          "rot": 14,
           "hw": 1
         }
       },
-      "t": 1765132231000
+      "t": 1765140031000
     },
     {
       "name": "간절함",
       "feat": {
         "eye_L": {
-          "part": "ppt_서러움_eyeL"
+          "part": "ppt_서러움_eyeL",
+          "sx": 0.94,
+          "sy": 0.94
         },
         "eye_R": {
-          "part": "ppt_서러움_eyeR"
+          "part": "ppt_서러움_eyeR",
+          "sx": 0.94,
+          "sy": 0.94
         },
         "brow_L": {
-          "dy": -0.025,
-          "rot": -18,
+          "dy": -0.022,
+          "rot": -16,
           "hw": 1
         },
         "brow_R": {
-          "dy": -0.025,
-          "rot": 18,
+          "dy": -0.022,
+          "rot": 16,
           "hw": 1
         },
         "mouth": {
           "part": "ppt_시무룩_mouth",
-          "sx": 0.9
+          "sx": 0.78,
+          "sy": 0.85
         }
       },
-      "t": 1765132232000
+      "t": 1765140032000
     },
     {
       "name": "사랑빠짐",
       "feat": {
         "eye_L": {
           "part": "ppt_미소_eyeL",
-          "sx": 1.08,
-          "sy": 1.08
+          "sx": 0.96,
+          "sy": 0.96
         },
         "eye_R": {
           "part": "ppt_미소_eyeR",
-          "sx": 1.08,
-          "sy": 1.08
+          "sx": 0.96,
+          "sy": 0.96
         },
         "brow_L": {
-          "dy": -0.02,
-          "rot": -10,
+          "dy": -0.018,
+          "rot": -9,
           "hw": 1
         },
         "brow_R": {
-          "dy": -0.02,
-          "rot": 10,
+          "dy": -0.018,
+          "rot": 9,
           "hw": 1
         },
         "mouth": {
           "part": "ppt_미소_mouth",
-          "sx": 1.05
+          "sx": 0.86,
+          "sy": 0.88
         }
       },
-      "t": 1765132233000
+      "t": 1765140033000
     },
     {
       "name": "수줍음",
       "feat": {
         "eye_L": {
           "part": "ppt_미소_eyeL",
-          "dy": 0.01,
+          "sx": 0.94,
+          "sy": 0.94,
+          "dy": 0.008,
           "hw": 1
         },
         "eye_R": {
           "part": "ppt_미소_eyeR",
-          "dy": 0.01,
+          "sx": 0.94,
+          "sy": 0.94,
+          "dy": 0.008,
           "hw": 1
         },
         "brow_L": {
-          "dy": 0.01,
-          "rot": -12,
+          "dy": 0.008,
+          "rot": -10,
           "hw": 1
         },
         "brow_R": {
-          "dy": 0.01,
-          "rot": 12,
+          "dy": 0.008,
+          "rot": 10,
           "hw": 1
         },
         "mouth": {
-          "part": "ppt_작게_mouth",
-          "sx": 0.82,
-          "sy": 0.85
+          "part": "ppt_미소_mouth",
+          "sx": 0.72,
+          "sy": 0.76
         }
       },
-      "t": 1765132234000
+      "t": 1765140034000
     },
     {
       "name": "거만미소",
@@ -896,64 +939,71 @@
           "part": "ppt_근엄_eyeR"
         },
         "brow_L": {
-          "dy": -0.03,
-          "rot": -6,
+          "dy": -0.025,
+          "rot": -5,
           "hw": 1
         },
         "brow_R": {
-          "dy": 0.018,
-          "rot": -10,
+          "dy": 0.014,
+          "rot": -9,
           "hw": 1
         },
         "mouth": {
-          "part": "ppt_씨익_mouth"
+          "part": "ppt_미소_mouth",
+          "sx": 0.84,
+          "sy": 0.84
         }
       },
-      "t": 1765132235000
+      "t": 1765140035000
     },
     {
       "name": "취함",
       "feat": {
         "eye_L": {
-          "part": "ppt_어지러움_eyeL"
+          "part": "ppt_어지러움_eyeL",
+          "sx": 0.92,
+          "sy": 0.92
         },
         "eye_R": {
-          "part": "ppt_어지러움_eyeR"
+          "part": "ppt_어지러움_eyeR",
+          "sx": 0.92,
+          "sy": 0.92
         },
         "brow_L": {
           "dy": -0.01,
-          "rot": -14,
+          "rot": -12,
           "hw": 1
         },
         "brow_R": {
-          "dy": 0.015,
-          "rot": 8,
+          "dy": 0.012,
+          "rot": 7,
           "hw": 1
         },
         "mouth": {
-          "part": "ppt_웃음_mouth",
-          "rot": 5
+          "part": "ppt_미소_mouth",
+          "sx": 0.85,
+          "rot": 4
         }
       },
-      "t": 1765132236000
+      "t": 1765140036000
     }
   ],
   "mouths": [
     {
       "name": "고음아",
       "open": 0.92,
-      "sx": 1.18,
-      "sy": 2.05,
-      "dy": 2.5,
-      "t": 1765132240000
+      "sx": 0.92,
+      "sy": 1.32,
+      "dy": 1.0,
+      "t": 1765140040000
     },
     {
       "name": "비브라토오",
       "open": 0.75,
-      "sx": 0.78,
-      "sy": 1.68,
-      "dy": 1.5,
-      "t": 1765132241000
+      "sx": 0.68,
+      "sy": 1.18,
+      "dy": 0.8,
+      "t": 1765140041000
     }
   ],
   "parts": [],
