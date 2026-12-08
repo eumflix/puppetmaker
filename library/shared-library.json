@@ -37,15 +37,16 @@
     {
       "name": "가슴에손",
       "roles": {
-        "torso": 3,
-        "head": 5
+        "torso": 2,
+        "head": 4
       },
       "dir": {
-        "uparm_L": 106,
-        "forearm_L": 116,
-        "hand_L": 118,
-        "uparm_R": 62,
-        "forearm_R": 154,
+        "uparm_L": 102,
+        "forearm_L": 96,
+        "hand_L": 92,
+        "uparm_R": 68,
+        "forearm_R": -142,
+        "hand_R": -148,
         "thigh_L": 94,
         "shin_L": 91,
         "thigh_R": 86,
@@ -126,23 +127,24 @@
     {
       "name": "거만뒷짐",
       "roles": {
-        "torso": -4,
-        "head": -5
+        "torso": -3,
+        "head": -4
       },
       "dir": {
-        "uparm_L": 138,
-        "forearm_L": 42,
-        "uparm_R": -32,
-        "forearm_R": -48,
-        "hand_R": -50,
-        "thigh_L": 98,
-        "shin_L": 91,
-        "thigh_R": 82,
-        "shin_R": 89
+        "uparm_L": 82,
+        "forearm_L": 45,
+        "hand_L": 35,
+        "uparm_R": 98,
+        "forearm_R": 135,
+        "hand_R": 145,
+        "thigh_L": 96,
+        "shin_L": 92,
+        "thigh_R": 84,
+        "shin_R": 88
       },
       "layer": {
-        "L": "torso",
-        "R": "torso"
+        "L": "back",
+        "R": "back"
       },
       "tags": [
         "벨코레",
