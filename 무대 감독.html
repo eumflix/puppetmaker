@@ -254,7 +254,7 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
       const ifr = document.createElement('iframe');
       ifr.width = '480';
       ifr.height = '360';
-      ifr.src = `./인형%20공방.html?actor=1&v=20261208v3&id=${encodeURIComponent(id)}`;
+      ifr.src = `./인형%20공방.html?actor=1&id=${encodeURIComponent(id)}`;
       pool.appendChild(ifr);
 
       let settled = false;
@@ -347,7 +347,7 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
       { t: 11.2, scene: 1 }
     ],
     bgm_cues: [
-      { t: 0, text: "도니제티 : 사랑의 묘약 - 자! 마을사람들이여 들어보세요 (Udite, o rustici)" },
+      { t: 0, text: "도니제티 : 사랑의 묘약 - 들어봐요, 시골 양반들 (Udite, o rustici)" },
       { t: 11.2, text: "도니제티 : 사랑의 묘약 - 남몰래 흐르는 눈물 (Una furtiva lagrima)" }
     ],
     place_cues: [
@@ -356,13 +356,13 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
     ],
     camera: [
       { t: 0, zoom: 1.0, x: 0, y: 0, d: 0 },
-      { t: 4.5, zoom: 1.12, x: 0.04, y: -0.02, d: 1.1 },
+      { t: 4.5, zoom: 1.14, x: -0.05, y: -0.03, d: 1.1 },
       { t: 9.8, zoom: 1.0, x: 0, y: 0, d: 0.8 },
-      { t: 12.0, zoom: 1.15, x: 0.08, y: -0.03, d: 1.2 },
-      { t: 16.3, zoom: 1.04, x: 0.04, y: -0.01, d: 1.0 }
+      { t: 12.0, zoom: 1.18, x: 0.08, y: -0.04, d: 1.2 },
+      { t: 16.5, zoom: 1.02, x: 0, y: 0, d: 1.0 }
     ],
     titlecards: [
-      { t: 10.1, d: 1.3, text: "A FEW\nMOMENTS LATER" }
+      { t: 10.2, d: 1.3, text: "잠시 후...\nA FEW MOMENTS LATER" }
     ],
     actors: [
       {
@@ -370,20 +370,19 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
         name: "벨코레",
         character: "belcore",
         color: "#b8292f",
-        x: -0.68,
-        y: -0.03,
-        scale: 0.72,
+        x: -0.64,
+        y: 0.02,
+        scale: 0.86,
         flip: false,
         script: [
-          "0 pose 팔짱 0.2",
+          "0 pose 거만뒷짐 0.2",
           "0 face 거만미소 0.2",
           "3.2 action 거만한등장 2.2",
           "5.8 pose 팔짱 0.5",
           "6.0 bubble 속마음 흥, 떠돌이 약장수 주제에!",
           "9.4 bubble",
-          "11.3 move -0.68 0.01 0.2",
-          "11.5 pose 팔짱 0.5",
-          "16.4 action 기겁뒷걸음 1.6"
+          "11.5 pose 허리손 0.5",
+          "14.0 action 기겁뒷걸음 1.6"
         ].join("\n")
       },
       {
@@ -391,19 +390,18 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
         name: "둘카마라",
         character: "dulcamara",
         color: "#7a3db8",
-        x: -0.22,
-        y: 0.03,
-        scale: 0.77,
+        x: -0.18,
+        y: 0.04,
+        scale: 0.93,
         flip: false,
         script: [
-          "0 pose 약병높이들기 0.25",
-          "0 face 익살웃음 0.2",
-          "0.3 action 약장수호객 2.6",
-          "3.0 pose 약병높이들기 0.4",
-          "5.0 action 은밀속삭임 1.9",
-          "7.2 pose 약병높이들기 0.45",
-          "11.3 move -0.38 -0.04 0.2",
-          "11.5 pose 손모음 0.5",
+          "0 action 약장수호객 2.6",
+          "2.7 pose 약병높이들기 0.45",
+          "2.7 face 익살웃음 0.3",
+          "5.2 action 은밀속삭임 1.9",
+          "7.4 pose 약병높이들기 0.4",
+          "11.5 move -0.55 0.03 1.4",
+          "13.0 pose 손모음 0.5",
           "16.5 action 환호박수 2.2"
         ].join("\n")
       },
@@ -412,21 +410,20 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
         name: "네모리노",
         character: "nemorino",
         color: "#c25e28",
-        x: 0.28,
-        y: 0.02,
-        scale: 0.73,
+        x: 0.24,
+        y: 0.05,
+        scale: 0.90,
         flip: true,
         script: [
-          "0 pose 긁적 0.3",
+          "0 pose 손모음 0.3",
           "0 face 간절함 0.3",
-          "4.5 move 0.16 0.04 0.9",
-          "4.6 action 수줍은고백 2.2",
+          "4.5 action 수줍은고백 2.2",
           "7.2 pose 무릎굽혀애원 0.5",
-          "11.3 turn R",
-          "11.4 move 0.08 0.03 0.3",
-          "11.8 action 아리아열창 3.6",
-          "16.2 pose 가슴에손 0.6",
-          "16.2 face 사랑빠짐 0.4"
+          "11.4 turn R",
+          "11.6 move 0.06 0.05 1.2",
+          "12.6 action 아리아열창 3.4",
+          "16.3 pose 가슴에손 0.6",
+          "16.3 face 사랑빠짐 0.4"
         ].join("\n")
       },
       {
@@ -434,32 +431,27 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
         name: "아디나",
         character: "adina",
         color: "#c94277",
-        x: 0.68,
-        y: -0.03,
-        scale: 0.71,
+        x: 0.64,
+        y: 0.03,
+        scale: 0.88,
         flip: true,
         script: [
-          "0 pose 손모음 0.3",
-          "0 face 미소 0.3",
-          "2.0 pose 고개돌려외면 0.4",
-          "2.0 face 삐짐 0.3",
-          "2.1 bubble 속마음 흥, 네모리노 주제에 // 날 이렇게 대해?",
-          "4.9 bubble",
-          "5.2 action 도도한외면 1.8",
-          "11.3 move 0.56 0.02 0.3",
-          "12.4 pose 양손가슴모음 0.6",
-          "12.4 face 수줍음 0.5",
-          "14.2 bubble 속마음 네모리노의 진심이 느껴져…!",
-          "16.1 bubble",
-          "16.3 move 0.48 0.03 1.0",
-          "16.4 pose 아리아열창자세 0.6",
-          "16.4 face 사랑빠짐 0.4"
+          "0 pose 허리손 0.3",
+          "0 face 갸웃 0.3",
+          "2.2 bubble 속마음 웬 수상한 만병통치약이지?",
+          "4.8 bubble",
+          "5.0 action 도도한외면 1.8",
+          "11.5 move 0.46 0.04 1.1",
+          "12.8 pose 양손가슴모음 0.6",
+          "12.8 face 수줍음 0.5",
+          "15.6 bubble 속마음 네모리노의 진심이 느껴져…!",
+          "18.8 bubble"
         ].join("\n")
       }
     ],
     dialogue: [
-      { start: 0.3, end: 4.4, speaker: "둘카마라", text: "싸다 싸! 기적의 물약! 원래는 1만 골드나 하는 것이지만 특별히 드립니다!" },
-      { start: 4.7, end: 9.6, speaker: "네모리노", text: "박사님! 아디나의 마음을 얻을 이솔다 여왕의 사랑의 묘약도 정말 있나요?" },
+      { start: 0.3, end: 4.4, speaker: "둘카마라", text: "자, 주목하세요! 만병통치 사랑의 묘약, 단돈 금화 한 닢에 모십니다!" },
+      { start: 4.7, end: 9.6, speaker: "네모리노", text: "박사님! 아디나의 마음을 얻을 이솔다 여왕의 묘약도 정말 있나요?" },
       { start: 11.7, end: 16.0, speaker: "네모리노", text: "그녀의 눈가에 맺힌 남몰래 흐르는 눈물… 이제야 사랑을 알았네!" },
       { start: 16.3, end: 19.1, speaker: "아디나", text: "네모리노, 사실은 저도 당신의 순수한 진심을 사랑하고 있었어요!" }
     ]
@@ -599,19 +591,6 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
   }
 
   /* ---------- Stage Backdrops (10분오페라 오페라 무대 배경 6종 · 카메라 패닝 여백 포함) ---------- */
-  function drawFluffyCloudSky(g, list) {
-    for (const [cx, cy, s] of list) {
-      g.fillStyle = 'rgba(220, 232, 245, 0.7)';
-      for (const [dx, dy, r] of [[-46, 10, 26], [-16, 14, 32], [22, 12, 30], [52, 10, 24]]) {
-        g.beginPath(); g.arc(cx + dx*s, cy + dy*s, r*s, 0, Math.PI*2); g.fill();
-      }
-      g.fillStyle = 'rgba(255, 255, 255, 0.94)';
-      for (const [dx, dy, r] of [[-48, 4, 26], [-22, -12, 34], [14, -14, 36], [48, 2, 26], [0, 6, 32]]) {
-        g.beginPath(); g.arc(cx + dx*s, cy + dy*s, r*s, 0, Math.PI*2); g.fill();
-      }
-    }
-  }
-
   function paintStageBackdrop(g, sceneIdx) {
     const BX = -420, BY = -240, BW = FW + 840, BH = FH + 480;
     const custom = customBgImgs[sceneIdx];
@@ -624,160 +603,70 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
 
     const mode = ((sceneIdx % 6) + 6) % 6;
     if (mode === 0) {
-      // 0: 10분오페라 마을광장 (푸른 하늘 + 입체 구름 + 숲 실루엣 + 유럽 목조 오두막 + 잔디 광장 + 둘카마라 보라색 약마차!)
-      const sky = g.createLinearGradient(0, BY, 0, FH * 0.50);
-      sky.addColorStop(0, '#3f84c8');
-      sky.addColorStop(1, '#9dc9eb');
-      g.fillStyle = sky; g.fillRect(BX, BY, BW, FH * 0.50 - BY);
+      // 0: 이탈리아 마을광장 (푸른 하늘 + 구름 + 파스텔 석조 건물 실루엣 + 광장 돌바닥 + 잔디)
+      const sky = g.createLinearGradient(0, BY, 0, FH * 0.58);
+      sky.addColorStop(0, '#5aa0dc');
+      sky.addColorStop(1, '#d4ecfa');
+      g.fillStyle = sky; g.fillRect(BX, BY, BW, FH * 0.58 - BY);
 
-      drawFluffyCloudSky(g, [[340, 145, 1.15], [680, 195, 0.9], [1080, 130, 1.25], [1540, 170, 1.1]]);
-
-      // Distant dark evergreen treeline
-      g.fillStyle = '#1f4226';
-      g.beginPath(); g.moveTo(BX, 505);
-      for (let tx = BX; tx <= BX + BW; tx += 48) {
-        g.quadraticCurveTo(tx + 24, 455 - (Math.abs(Math.sin(tx)) * 28), tx + 48, 505);
+      // Soft clouds
+      g.fillStyle = 'rgba(255,255,255,0.82)';
+      for (const [cx, cy, rx, ry] of [[310, 155, 135, 42], [420, 142, 95, 36], [1360, 175, 155, 45], [1495, 160, 105, 35]]) {
+        g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill();
       }
-      g.lineTo(BX + BW, 535); g.lineTo(BX, 535); g.closePath(); g.fill();
+      // Distant Tuscan hills
+      g.fillStyle = '#89b870';
+      g.beginPath(); g.moveTo(BX, 610); g.quadraticCurveTo(480, 470, 980, 585); g.quadraticCurveTo(1480, 485, BX + BW, 590); g.lineTo(BX + BW, 660); g.lineTo(BX, 660); g.fill();
 
-      // Lush green village meadow
-      const grs = g.createLinearGradient(0, 495, 0, BY + BH);
-      grs.addColorStop(0, '#78ab4e');
-      grs.addColorStop(0.45, '#5f9438');
-      grs.addColorStop(1, '#3f6c22');
-      g.fillStyle = grs; g.fillRect(BX, 495, BW, BY + BH - 495);
-
-      // Left rustic steep-gable timber cottage (like hq1.jpg!)
-      g.fillStyle = '#a87d56'; g.fillRect(28, 315, 235, 220);
-      g.fillStyle = '#6c4932';
-      g.beginPath(); g.moveTo(10, 320); g.lineTo(195, 138); g.lineTo(282, 320); g.closePath(); g.fill();
-      g.fillStyle = '#c89b6e';
-      g.beginPath(); g.moveTo(125, 320); g.lineTo(195, 158); g.lineTo(265, 320); g.closePath(); g.fill();
-      g.strokeStyle = '#4e3320'; g.lineWidth = 4;
-      g.strokeRect(28, 315, 235, 220);
-      for (const [wx, wy] of [[68, 355], [148, 355], [182, 245]]) {
-        g.fillStyle = '#d9ecf7'; g.fillRect(wx, wy, 36, 44); g.strokeRect(wx, wy, 36, 44);
+      // Village buildings left & right
+      const houses = [
+        [60, 340, 230, 280, '#f3dec0', '#b84b39'],
+        [305, 390, 185, 230, '#ecd2ad', '#9e3f30'],
+        [1460, 355, 220, 265, '#f5e4c8', '#b54938'],
+        [1695, 395, 180, 225, '#ead0ab', '#8f392b']
+      ];
+      for (const [hx, hy, hw, hh, wall, roof] of houses) {
+        g.fillStyle = wall; g.fillRect(hx, hy, hw, hh);
+        g.fillStyle = roof;
+        g.beginPath(); g.moveTo(hx - 16, hy); g.lineTo(hx + hw / 2, hy - 68); g.lineTo(hx + hw + 16, hy); g.closePath(); g.fill();
+        g.fillStyle = '#6f4e37';
+        for (let wx = hx + 34; wx < hx + hw - 40; wx += 68) g.fillRect(wx, hy + 48, 34, 52);
       }
 
-      // Right half-timbered European cottage
-      g.fillStyle = '#d6c6ad'; g.fillRect(1660, 330, 260, 200);
-      g.fillStyle = '#7c5d46';
-      g.beginPath(); g.moveTo(1640, 335); g.lineTo(1790, 235); g.lineTo(1950, 335); g.closePath(); g.fill();
-      g.strokeStyle = '#5c402c'; g.lineWidth = 5;
-      g.strokeRect(1660, 330, 260, 200);
-      g.beginPath(); g.moveTo(1660, 425); g.lineTo(1920, 425); g.moveTo(1745, 330); g.lineTo(1745, 530); g.moveTo(1835, 330); g.lineTo(1835, 530); g.stroke();
-
-      // Dulcamara's whimsical purple & gold Medicine Steam Wagon (약마차 — iconic centerpiece of hq1.jpg!)
-      g.save();
-      g.translate(1150, 360);
-      // Smoke puffs
-      g.fillStyle = 'rgba(58, 62, 70, 0.78)';
-      for (const [sx, sy, sr] of [[195, -55, 28], [225, -88, 38], [262, -112, 46]]) {
-        g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI*2); g.fill();
-      }
-      // Boiler pipe
-      g.fillStyle = '#94a3b8'; g.strokeStyle = '#334155'; g.lineWidth = 3;
-      g.save(); g.translate(155, 45); g.rotate(0.22); g.fillRect(-18, -70, 36, 95); g.strokeRect(-18, -70, 36, 95); g.restore();
-      // Purple bulbous carriage body
-      g.fillStyle = '#4c1d7a'; g.strokeStyle = '#240a40'; g.lineWidth = 4;
-      g.beginPath(); g.ellipse(40, 58, 138, 108, 0, 0, Math.PI*2); g.fill(); g.stroke();
-      // Pink-gold center door & round window
-      g.fillStyle = '#f9a8d4'; roundRectPath(g, -36, -16, 96, 138, 14); g.fill(); g.stroke();
-      g.fillStyle = '#78350f'; roundRectPath(g, -10, -4, 44, 118, 6); g.fill(); g.stroke();
-      g.fillStyle = '#e0f2fe'; g.fillRect(0, 8, 24, 34);
-      g.fillStyle = '#bae6fd'; g.strokeStyle = '#fde047'; g.lineWidth = 5;
-      g.beginPath(); g.arc(105, 44, 28, 0, Math.PI*2); g.fill(); g.stroke();
-      // Giant top-hat roof ornament & golden scrollwork
-      g.fillStyle = '#f472b6'; roundRectPath(g, -46, -64, 172, 22, 10); g.fill();
-      g.fillStyle = '#111318'; g.fillRect(-28, -74, 136, 12); g.fillRect(4, -158, 72, 86);
-      g.strokeStyle = '#fde047'; g.lineWidth = 5;
-      g.beginPath();
-      g.moveTo(-46, -54); g.bezierCurveTo(-115, -110, -135, -35, -88, -22);
-      g.moveTo(126, -54); g.bezierCurveTo(195, -110, 215, -35, 168, -22);
-      g.stroke();
-      // Spoked wooden wagon wheels
-      for (const [wx, wy, wr] of [[-62, 148, 52], [116, 142, 66]]) {
-        g.strokeStyle = '#5c3310'; g.lineWidth = 8;
-        g.beginPath(); g.arc(wx, wy, wr, 0, Math.PI*2); g.stroke();
-        g.lineWidth = 4;
-        for (let a = 0; a < Math.PI; a += Math.PI / 4) {
-          g.beginPath();
-          g.moveTo(wx - Math.cos(a)*wr, wy - Math.sin(a)*wr);
-          g.lineTo(wx + Math.cos(a)*wr, wy + Math.sin(a)*wr);
-          g.stroke();
-        }
-        g.fillStyle = '#eab308'; g.beginPath(); g.arc(wx, wy, 10, 0, Math.PI*2); g.fill();
-      }
-      g.restore();
+      // Cobblestone & green plaza floor
+      const flr = g.createLinearGradient(0, FH * 0.57, 0, BY + BH);
+      flr.addColorStop(0, '#c8ba9e');
+      flr.addColorStop(0.28, '#dfd3bc');
+      flr.addColorStop(1, '#9f9178');
+      g.fillStyle = flr; g.fillRect(BX, FH * 0.57, BW, BY + BH - FH * 0.57);
+      // Green border strip
+      g.fillStyle = '#689f48'; g.fillRect(BX, FH * 0.56, BW, 22);
     } else if (mode === 1) {
-      // 1: 아디나의 농장 · 정원 (hq2.jpg 스타일: 참나무 + 곡선 산책로 + 초원 + 하얀 유럽 성채 저택 + 전경 수풀!)
-      const sky = g.createLinearGradient(0, BY, 0, FH * 0.48);
-      sky.addColorStop(0, '#3a7ec2');
-      sky.addColorStop(1, '#9ac7ea');
-      g.fillStyle = sky; g.fillRect(BX, BY, BW, FH * 0.48 - BY);
-
-      drawFluffyCloudSky(g, [[560, 140, 1.15], [960, 185, 1.0], [1340, 130, 1.2]]);
-
-      // White European manor & round tower on upper-right (like hq2.jpg!)
-      g.save();
-      g.translate(1410, 185);
-      // Round tower
-      g.fillStyle = '#f1f5f9'; g.strokeStyle = '#94a3b8'; g.lineWidth = 2.5;
-      g.fillRect(215, -55, 165, 220); g.strokeRect(215, -55, 165, 220);
-      // Manor wing & olive roof
-      g.fillStyle = '#9ca87c';
-      g.beginPath(); g.moveTo(20, 110); g.lineTo(185, 38); g.lineTo(395, 110); g.closePath(); g.fill();
-      g.fillStyle = '#f8fafc'; g.fillRect(35, 110, 355, 185); g.strokeRect(35, 110, 355, 185);
-      // Grey conical spire turret
-      g.fillStyle = '#94a3b8';
-      g.beginPath(); g.moveTo(110, 95); g.lineTo(148, 8); g.lineTo(186, 95); g.closePath(); g.fill();
-      g.fillStyle = '#e2e8f0'; g.fillRect(116, 95, 64, 180);
-      // Arched windows
-      g.fillStyle = '#475569';
-      for (let wx = 210; wx < 365; wx += 32) { roundRectPath(g, wx, 132, 16, 32, 8); g.fill(); }
-      g.fillStyle = '#cbd5b4'; g.fillRect(60, 232, 340, 68);
-      g.restore();
-
-      // Lush green garden lawn
-      const mdw = g.createLinearGradient(0, 470, 0, BY + BH);
-      mdw.addColorStop(0, '#7ab04e');
-      mdw.addColorStop(0.5, '#629839');
-      mdw.addColorStop(1, '#447224');
-      g.fillStyle = mdw; g.fillRect(BX, 470, BW, BY + BH - 470);
-
-      // Curved earth-stone garden path on bottom-left (like hq2.jpg!)
-      g.fillStyle = '#8b7d6b'; g.strokeStyle = '#5c5245'; g.lineWidth = 6;
-      g.beginPath();
-      g.moveTo(BX, 710);
-      g.quadraticCurveTo(560, 695, 980, BY + BH);
-      g.lineTo(BX, BY + BH);
-      g.closePath(); g.fill(); g.stroke();
-
-      // Shaded oak tree on the left
-      g.fillStyle = '#543b22';
-      g.beginPath();
-      g.moveTo(155, 625); g.quadraticCurveTo(215, 490, 205, 310);
-      g.lineTo(275, 310); g.quadraticCurveTo(270, 495, 335, 625);
-      g.closePath(); g.fill();
-      g.fillStyle = '#3f6e26';
-      for (const [tx, ty, tr] of [[115, 250, 125], [240, 195, 145], [375, 255, 125], [235, 295, 120]]) {
-        g.beginPath(); g.arc(tx, ty, tr, 0, Math.PI*2); g.fill();
+      // 1: 아디나의 황금빛 농장 (따뜻한 오후 하늘 + 황금 밀밭과 초원)
+      const sky = g.createLinearGradient(0, BY, 0, FH * 0.56);
+      sky.addColorStop(0, '#69b3e7');
+      sky.addColorStop(1, '#fef3c7');
+      g.fillStyle = sky; g.fillRect(BX, BY, BW, FH * 0.56 - BY);
+      g.fillStyle = 'rgba(255,255,255,0.78)';
+      for (const [cx, cy, rx, ry] of [[420, 165, 140, 42], [1380, 150, 160, 46]]) {
+        g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill();
       }
-      g.fillStyle = '#588e36';
-      for (const [tx, ty, tr] of [[135, 235, 95], [250, 180, 115], [355, 245, 95]]) {
-        g.beginPath(); g.arc(tx, ty, tr, 0, Math.PI*2); g.fill();
-      }
-
-      // Soft foreground framing bushes at bottom-left & bottom-right corners
-      g.fillStyle = '#558b34';
-      for (const [bx, by, br] of [[60, 995, 130], [210, 1025, 115], [1760, 1010, 135], [1890, 975, 125]]) {
-        g.beginPath(); g.arc(bx, by, br, 0, Math.PI*2); g.fill();
-      }
+      const mdw = g.createLinearGradient(0, FH * 0.52, 0, BY + BH);
+      mdw.addColorStop(0, '#8cc657');
+      mdw.addColorStop(0.45, '#68a33e');
+      mdw.addColorStop(1, '#3f6e27');
+      g.fillStyle = mdw; g.fillRect(BX, FH * 0.52, BW, BY + BH - FH * 0.52);
+      // Wooden fence
+      g.strokeStyle = '#8b5a2b'; g.lineWidth = 10;
+      g.beginPath(); g.moveTo(BX, 575); g.lineTo(BX + BW, 575); g.moveTo(BX, 612); g.lineTo(BX + BW, 612); g.stroke();
+      for (let fx = BX + 40; fx < BX + BW; fx += 120) { g.fillStyle = '#754920'; g.fillRect(fx, 548, 16, 86); }
     } else if (mode === 2) {
+      // 2: 벨코레 군 막사 앞
       const gr = g.createLinearGradient(0, BY, 0, BY + BH);
       gr.addColorStop(0, '#7c98b6'); gr.addColorStop(0.55, '#cfdbe6'); gr.addColorStop(0.56, '#9c8d76'); gr.addColorStop(1, '#6b5e4c');
       g.fillStyle = gr; g.fillRect(BX, BY, BW, BH);
     } else if (mode === 3) {
+      // 3: 달빛 정원 (남몰래 흐르는 눈물 야경 아리아)
       const sky = g.createLinearGradient(0, BY, 0, FH * 0.62);
       sky.addColorStop(0, '#0f1b3d'); sky.addColorStop(1, '#28437a');
       g.fillStyle = sky; g.fillRect(BX, BY, BW, FH * 0.62 - BY);
@@ -787,6 +676,7 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
       grd.addColorStop(0, '#1e3a2f'); grd.addColorStop(1, '#0f221b');
       g.fillStyle = grd; g.fillRect(BX, FH * 0.6, BW, BY + BH - FH * 0.6);
     } else if (mode === 4) {
+      // 4: 오페라 극장 벨벳 무대
       const bg = g.createRadialGradient(FW/2, FH*0.4, 120, FW/2, FH*0.4, 1400);
       bg.addColorStop(0, '#5b1927'); bg.addColorStop(1, '#22070d');
       g.fillStyle = bg; g.fillRect(BX, BY, BW, FH * 0.68 - BY);
@@ -794,6 +684,7 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
       stg.addColorStop(0, '#7c4d2b'); stg.addColorStop(1, '#3d2210');
       g.fillStyle = stg; g.fillRect(BX, FH * 0.68, BW, BY + BH - FH * 0.68);
     } else {
+      // 5: 축하 연회장
       const bg = g.createLinearGradient(0, BY, 0, BY + BH);
       bg.addColorStop(0, '#fceabb'); bg.addColorStop(0.6, '#f8b500'); bg.addColorStop(0.61, '#8c5230'); bg.addColorStop(1, '#593119');
       g.fillStyle = bg; g.fillRect(BX, BY, BW, BH);
@@ -814,84 +705,48 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
 
   function wrapText(g, text, maxW) {
     const out = [];
-    for (const para of String(text || '').replace(/\s*\/\/\s*/g, '\n').split('\n')) {
-      const words = para.trim().split(/\s+/).filter(Boolean);
+    for (const para of String(text || '').split('\n')) {
       let line = '';
-      for (const wd of words) {
-        const cand = line ? (line + ' ' + wd) : wd;
-        if (g.measureText(cand).width <= maxW) {
-          line = cand;
-        } else if (line) {
+      for (const ch of para) {
+        const tt = line + ch;
+        if (g.measureText(tt).width > maxW && line) {
           out.push(line);
-          line = wd;
-        } else {
-          for (const ch of wd) {
-            if (g.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; }
-            else line += ch;
-          }
-        }
+          line = ch.trim() ? ch : '';
+        } else line = tt;
       }
       if (line) out.push(line);
     }
     return out;
   }
 
-  function drawFluffyCloudShape(g, cx, cy, rx, ry) {
-    // Scalloped cartoon thought-cloud matching 10분오페라 hq2.jpg!
-    const puffs = 12;
-    g.save();
-    g.shadowColor = 'rgba(0,0,0,0.22)';
-    g.shadowBlur = 14;
-    g.shadowOffsetY = 5;
-    // Outer dark contour pass
-    g.fillStyle = '#262b36';
-    for (let i = 0; i < puffs; i++) {
-      const a = (i / puffs) * Math.PI * 2;
-      const px = cx + Math.cos(a) * rx * 0.84;
-      const py = cy + Math.sin(a) * ry * 0.78;
-      const pr = (i % 2 === 0 ? 0.36 : 0.30) * Math.min(rx, ry * 1.45) + 3.2;
-      g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
-    }
-    g.beginPath(); g.ellipse(cx, cy, rx * 0.86, ry * 0.80, 0, 0, Math.PI * 2); g.fill();
-    g.shadowColor = 'transparent';
-    // Crisp white inner fill pass
-    g.fillStyle = '#ffffff';
-    for (let i = 0; i < puffs; i++) {
-      const a = (i / puffs) * Math.PI * 2;
-      const px = cx + Math.cos(a) * rx * 0.84;
-      const py = cy + Math.sin(a) * ry * 0.78;
-      const pr = (i % 2 === 0 ? 0.36 : 0.30) * Math.min(rx, ry * 1.45);
-      g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
-    }
-    g.beginPath(); g.ellipse(cx, cy, rx * 0.86, ry * 0.80, 0, 0, Math.PI * 2); g.fill();
-    g.restore();
-  }
-
   function drawStageBubble(g, hx, hy, bb) {
     g.save();
-    g.font = '700 28px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
-    const lines = wrapText(g, bb.text, 360);
-    const lh = 38;
-    const pw = Math.min(430, Math.max(190, ...lines.map(l => g.measureText(l).width)) + 74);
-    const ph = lines.length * lh + 52;
-    const bx = clamp(hx - pw / 2, 42, FW - pw - 42);
-    // Keep bubble cleanly below top-left 음플릭스 & top-right BGM HUD bar (y >= 88)
-    const by = Math.max(88, hy - ph - 42);
-    const cx = bx + pw / 2, cy = by + ph / 2;
+    g.font = '600 30px "IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+    const lines = wrapText(g, bb.text, 400);
+    const lh = 40;
+    const pw = Math.min(440, Math.max(170, ...lines.map(l => g.measureText(l).width)) + 52);
+    const ph = lines.length * lh + 34;
+    const bx = clamp(hx - pw / 2, 36, FW - pw - 36);
+    // Keep bubble cleanly below top-left 음플릭스 & top-right BGM HUD bar (y >= 84)
+    const by = Math.max(84, hy - ph - 44);
+
+    g.shadowColor = 'rgba(0,0,0,0.24)';
+    g.shadowBlur = 14;
+    g.shadowOffsetY = 5;
+    g.fillStyle = '#fff';
+    g.strokeStyle = '#20242c';
+    g.lineWidth = 3.5;
 
     if (bb.kind === 'thought') {
-      drawFluffyCloudShape(g, cx, cy, pw * 0.52, ph * 0.56);
-      const dir = hx >= cx ? 1 : -1;
-      for (const [dx, dy, rad] of [[dir * 12, 12, 11], [dir * 26, 29, 7], [dir * 37, 42, 4.5]]) {
-        g.fillStyle = '#ffffff'; g.strokeStyle = '#262b36'; g.lineWidth = 3;
+      roundRectPath(g, bx, by, pw, ph, 34);
+      g.fill(); g.shadowColor = 'transparent'; g.stroke();
+      for (const [dx, dy, rad] of [[0, 15, 10.5], [8, 32, 6.5], [14, 44, 4]]) {
         g.beginPath();
-        g.arc(clamp(cx + dx, bx + 20, bx + pw - 20), by + ph + dy, rad, 0, Math.PI * 2);
+        g.arc(clamp(hx + dx, bx + 28, bx + pw - 28), by + ph + dy, rad, 0, Math.PI * 2);
         g.fill(); g.stroke();
       }
     } else {
-      g.shadowColor = 'rgba(0,0,0,0.24)'; g.shadowBlur = 14; g.shadowOffsetY = 5;
-      g.fillStyle = '#fff'; g.strokeStyle = '#20242c'; g.lineWidth = 3.5;
-      roundRectPath(g, bx, by, pw, ph, 22);
+      roundRectPath(g, bx, by, pw, ph, 20);
       g.fill(); g.shadowColor = 'transparent'; g.stroke();
       const tx = clamp(hx, bx + 32, bx + pw - 32);
       g.beginPath(); g.moveTo(tx - 13, by + ph - 2); g.lineTo(tx, by + ph + 24); g.lineTo(tx + 13, by + ph - 2); g.closePath(); g.fill();
@@ -901,9 +756,9 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
     g.fillStyle = '#181b22';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    let ty = cy - (lines.length - 1) * lh / 2;
+    let ty = by + ph / 2 - (lines.length - 1) * lh / 2;
     for (const ln of lines) {
-      g.fillText(ln, cx, ty);
+      g.fillText(ln, bx + pw / 2, ty);
       ty += lh;
     }
     g.restore();
@@ -1148,69 +1003,31 @@ textarea{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
       ctx.restore();
     }
 
-    // 6. Full-screen Transition Intertitle Card (matching 10분오페라 hq3.jpg elixir-bottle card!)
+    // 6. Full-screen Transition Intertitle Card (e.g., A FEW MOMENTS LATER)
     const tc = (curProject.titlecards || []).find(c => c.text && t >= c.t && t <= c.t + (c.d || 1.8));
     if (tc) {
       const d = tc.d || 1.8;
       const alpha = clamp(Math.min((t - tc.t) / 0.22, (tc.t + d - t) / 0.22, 1), 0, 1);
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = '#32d768';
+      const gr = ctx.createLinearGradient(0, 0, FW, FH);
+      gr.addColorStop(0, '#32c973');
+      gr.addColorStop(1, '#239d58');
+      ctx.fillStyle = gr;
       ctx.fillRect(0, 0, FW, FH);
 
-      // Subtle background heart pattern
-      ctx.strokeStyle = 'rgba(20, 150, 60, 0.22)';
-      ctx.lineWidth = 3;
-      for (let hy = 80; hy < FH; hy += 160) {
-        for (let hx = 90; hx < FW; hx += 180) {
-          ctx.beginPath();
-          ctx.moveTo(hx, hy + 28);
-          ctx.bezierCurveTo(hx - 42, hy - 5, hx - 30, hy - 42, hx, hy - 20);
-          ctx.bezierCurveTo(hx + 30, hy - 42, hx + 42, hy - 5, hx, hy + 28);
-          ctx.stroke();
-        }
-      }
-
-      ctx.font = '700 118px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
+      ctx.font = '700 84px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.lineWidth = 10;
-      ctx.strokeStyle = 'rgba(0,0,0,0.18)';
-      const lines = wrapText(ctx, tc.text, FW - 200);
-      let ty = FH / 2 - (lines.length - 1) * 72;
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+      const lines = wrapText(ctx, tc.text, FW - 220);
+      let ty = FH / 2 - (lines.length - 1) * 54;
       for (const ln of lines) {
-        ctx.strokeText(ln, FW / 2, ty + 6);
-        ctx.fillStyle = '#ee3253';
+        ctx.strokeText(ln, FW / 2, ty + 5);
+        ctx.fillStyle = '#eb2f5b';
         ctx.fillText(ln, FW / 2, ty);
-        ty += 144;
-      }
-
-      // Floating tilted Elixir Bottles (bottom-left & top-right, just like hq3.jpg!)
-      const drawCardBottle = (bx, by, rot) => {
-        ctx.save();
-        ctx.translate(bx, by);
-        ctx.rotate(rot);
-        ctx.shadowColor = 'rgba(0,0,0,0.22)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6;
-        ctx.fillStyle = '#94a3b8'; roundRectPath(ctx, -32, -165, 64, 34, 8); ctx.fill();
-        ctx.fillStyle = '#e2e8f0'; roundRectPath(ctx, -95, -120, 190, 240, 34); ctx.fill();
-        ctx.shadowColor = 'transparent';
-        ctx.fillStyle = '#38d86c'; roundRectPath(ctx, -87, -20, 174, 132, 26); ctx.fill();
-        ctx.fillStyle = '#ef3349';
-        ctx.beginPath();
-        ctx.moveTo(0, 62);
-        ctx.bezierCurveTo(-72, 12, -58, -56, 0, -18);
-        ctx.bezierCurveTo(58, -56, 72, 12, 0, 62);
-        ctx.fill();
-        ctx.restore();
-      };
-      drawCardBottle(430, 740, -1.12);
-      drawCardBottle(1460, 250, 1.96);
-
-      if (brand) {
-        ctx.font = '700 42px "Do Hyeon","IBM Plex Sans KR","Noto Sans CJK KR",sans-serif';
-        ctx.fillStyle = '#d92626';
-        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-        ctx.fillText(brand, 38, 28);
+        ty += 108;
       }
       ctx.restore();
     }

@@ -787,7 +787,234 @@
         "t": 1765132236000
       }
     ],
-    "poses": [],
+    "poses": [
+      {
+        "name": "차렷",
+        "pose": {
+          "uparm_L": -48,
+          "forearm_L": -28,
+          "uparm_R": 52,
+          "forearm_R": 24,
+          "hand_L": -20,
+          "hand_R": 40
+        }
+      },
+      {
+        "name": "두팔벌림",
+        "pose": {
+          "uparm_L": -10,
+          "forearm_L": -15,
+          "uparm_R": 12,
+          "forearm_R": 18,
+          "head": -3
+        }
+      },
+      {
+        "name": "설명",
+        "pose": {
+          "uparm_L": -45,
+          "forearm_L": 30,
+          "uparm_R": 45,
+          "forearm_R": -30,
+          "head": 4
+        }
+      },
+      {
+        "name": "손흔들기",
+        "pose": {
+          "uparm_L": -48,
+          "forearm_L": -28,
+          "hand_L": -20,
+          "uparm_R": -20,
+          "forearm_R": -80,
+          "hand_R": -40,
+          "head": 5
+        }
+      },
+      {
+        "name": "만세",
+        "pose": {
+          "uparm_L": 92,
+          "forearm_L": -8,
+          "uparm_R": -88,
+          "forearm_R": 8,
+          "head": -4
+        }
+      },
+      {
+        "name": "갸웃",
+        "pose": {
+          "head": -12,
+          "uparm_L": -40,
+          "forearm_L": -20,
+          "uparm_R": 45,
+          "forearm_R": 30,
+          "torso": -3
+        }
+      },
+      {
+        "name": "약병높이들기",
+        "pose": {
+          "torso": -3,
+          "head": -5,
+          "uparm_L": -40,
+          "forearm_L": -24,
+          "hand_L": -15,
+          "uparm_R": -78,
+          "forearm_R": -32,
+          "hand_R": -10,
+          "thigh_L": -4,
+          "thigh_R": 6
+        },
+        "layer": {
+          "L": "back",
+          "R": "front"
+        },
+        "lib": 1,
+        "t": 1765132200000
+      },
+      {
+        "name": "가슴에손",
+        "pose": {
+          "torso": 2,
+          "head": 5,
+          "uparm_L": -48,
+          "forearm_L": -26,
+          "hand_L": -18,
+          "uparm_R": 64,
+          "forearm_R": 122,
+          "hand_R": 22
+        },
+        "layer": {
+          "L": "back",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132201000
+      },
+      {
+        "name": "양손가슴모음",
+        "pose": {
+          "torso": 3,
+          "head": 7,
+          "uparm_L": -64,
+          "forearm_L": -122,
+          "hand_L": -20,
+          "uparm_R": 64,
+          "forearm_R": 122,
+          "hand_R": 20
+        },
+        "layer": {
+          "L": "torso",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132202000
+      },
+      {
+        "name": "아리아열창자세",
+        "pose": {
+          "torso": -4,
+          "head": -8,
+          "uparm_L": -18,
+          "forearm_L": -24,
+          "hand_L": -12,
+          "uparm_R": 22,
+          "forearm_R": 28,
+          "hand_R": 14,
+          "thigh_L": -5,
+          "thigh_R": 5
+        },
+        "layer": {
+          "L": "torso",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132203000
+      },
+      {
+        "name": "거만뒷짐",
+        "pose": {
+          "torso": -4,
+          "head": -7,
+          "uparm_L": -62,
+          "forearm_L": -68,
+          "hand_L": -20,
+          "uparm_R": 62,
+          "forearm_R": 68,
+          "hand_R": 20,
+          "thigh_L": -6,
+          "thigh_R": 8
+        },
+        "layer": {
+          "L": "back",
+          "R": "back"
+        },
+        "lib": 1,
+        "t": 1765132204000
+      },
+      {
+        "name": "정중인사",
+        "pose": {
+          "torso": 18,
+          "head": 14,
+          "uparm_L": -35,
+          "forearm_L": -20,
+          "hand_L": -15,
+          "uparm_R": 68,
+          "forearm_R": 115,
+          "hand_R": 20,
+          "thigh_L": -6,
+          "shin_L": 6
+        },
+        "layer": {
+          "L": "back",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132205000
+      },
+      {
+        "name": "고개돌려외면",
+        "pose": {
+          "torso": -5,
+          "head": -14,
+          "uparm_L": -55,
+          "forearm_L": -95,
+          "uparm_R": 55,
+          "forearm_R": 95
+        },
+        "layer": {
+          "L": "torso",
+          "R": "torso"
+        },
+        "lib": 1,
+        "t": 1765132206000
+      },
+      {
+        "name": "무릎굽혀애원",
+        "pose": {
+          "torso": 16,
+          "head": -8,
+          "uparm_L": -15,
+          "forearm_L": 25,
+          "hand_L": 10,
+          "uparm_R": 18,
+          "forearm_R": -28,
+          "hand_R": -10,
+          "thigh_L": -24,
+          "shin_L": 28,
+          "thigh_R": 18,
+          "shin_R": 22
+        },
+        "layer": {
+          "L": "front",
+          "R": "front"
+        },
+        "lib": 1,
+        "t": 1765132207000
+      }
+    ],
     "actions": [
       {
         "name": "약장수호객",
@@ -1363,19 +1590,9 @@
       "alpha": 0.32,
       "chin": 0.38
     },
-    "faceBase": {
-      "eye_L": {
-        "s": 0.8
-      },
-      "eye_R": {
-        "s": 0.8
-      },
-      "mouth": {
-        "s": 0.74
-      }
-    },
+    "faceBase": {},
     "curFeat": {},
-    "curFaceName": "미소",
+    "curFaceName": "씨익",
     "curMouth": null
   },
   "updatedAt": 1765132300000

@@ -499,8 +499,6 @@ function drawOrder(st){
     const z=st.layer&&st.layer[sd];if(!z||z==='back')continue;
     const arm=order.filter(n=>/^(uparm|forearm|hand)_/.test(n.role||'')&&n.role.endsWith('_'+sd));
     if(!arm.length)continue;
-    const armIds=new Set(arm.map(n=>n.id));
-    order.forEach(n=>{if(!armIds.has(n.id)&&n.fixed&&armIds.has(n.parent)){arm.push(n);armIds.add(n.id)}});
     arm.forEach(n=>order.splice(order.indexOf(n),1));
     let at;
     if(z==='front')at=order.length;
@@ -634,20 +632,14 @@ function renderPuppet(g,M,st,sh,W_lim,H_lim){
   const W_=W_lim||g.canvas.width,H_=H_lim||g.canvas.height;
   const s=Math.sqrt(Math.abs(M[0]*M[3]-M[1]*M[2]));
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';let drawn=false;
-  const headBase=byRole('head'),headN=st.rest?null:headBase;
-  const headP=headBase&&ev.partOf(headBase),headBox=headP?quadBox(mul(M,ev.PM(headBase)),headP.w,headP.h,12*s,W_,H_):null;
-  const faceParts=new Set();
-  for(const m of order)if(/^(eye|brow|mouth|nose|cheek|acc)/.test(m.role||'')||(headBase&&m.parent===headBase.id)){if(m.part)faceParts.add(m.part);if(m.origPart)faceParts.add(m.origPart)}
+  const headN=st.rest?null:byRole('head');
   for(let oi=0;oi<order.length;oi++){
     const n=order[oi];
     if(!st.rest&&ARM.test(n.role||'')){const o='_'+(n.role.endsWith('_L')?'R':'L'),under=order.slice(0,oi).filter(m=>ARM.test(m.role||'')&&m.role.endsWith(o));if(under.length)armShadow(g,M,ev,n,under,W_,H_)}
     let p=ev.partOf(n);if(!p)continue;if(n.recolor&&n.recolor.length)p=recolored(p,n.recolor);
     const mk=masks.filter(m=>m.on!==false&&m.front===n.id&&byId[m.back]&&m.cv);
+    const cast=sh&&drawn&&!n.fixed;drawn=true;
     const Mn=mul(M,ev.PM(n));
-    const nc=headBox&&n!==headBase&&p.area<(headP.area*.55)?ap(Mn,p.w/2,p.h/2):null;
-    const overHead=!!(nc&&nc[0]>=headBox[0]&&nc[0]<=headBox[0]+headBox[2]&&nc[1]>=headBox[1]&&nc[1]<=headBox[1]+headBox[3]);
-    const onHead=n.fixed||overHead||faceParts.has(n.part)||/^(ppt_|lib_)/.test(n.part||'')||/^(eye|brow|mouth|nose|cheek|acc)/.test(n.role||'')||(n.parent&&byId[n.parent]&&byId[n.parent].role==='head');
-    const cast=sh&&drawn&&!onHead;drawn=true;
     if(!mk.length&&!cast){setT(g,Mn);g.drawImage(p.cv,0,0);continue}
     const pad=Math.ceil((cast?(sh.dist+sh.blur*2.5):4)*s+10);
     const box=quadBox(Mn,p.w,p.h,pad,W_,H_);
@@ -712,7 +704,7 @@ function renderFigure(g,M,st){
 }
 
 /* ---------- faces & mouth shapes (a library that grows) ---------- */
-const BUILTIN_MOUTHS=[{name:'다문입',open:0,sx:.84,sy:.28,b:1},{name:'이',open:.3,sx:1.08,sy:.52,b:1},{name:'작게',open:.35,sx:.76,sy:.58,b:1},{name:'우',open:.45,sx:.52,sy:.92,b:1},{name:'기본',open:.5,sx:.88,sy:.88,b:1},{name:'오',open:.65,sx:.66,sy:1.18,b:1},{name:'아',open:1,sx:.96,sy:1.38,dy:1.2,b:1}];
+const BUILTIN_MOUTHS=[{name:'다문입',open:0,sx:.9,sy:.3,b:1},{name:'이',open:.3,sx:1.3,sy:.55,b:1},{name:'작게',open:.35,sx:.8,sy:.62,b:1},{name:'우',open:.45,sx:.55,sy:1.05,b:1},{name:'기본',open:.5,b:1},{name:'오',open:.65,sx:.72,sy:1.45,b:1},{name:'아',open:1,sx:1.12,sy:1.9,dy:2,b:1}];
 /* expressions cut from the doll-play PPT (신)인형놀이2): the hooded grey-haired woman — same eye kit and #843C0B iris as the grandfather —,
    the curly-haired girl and the moustached man. Eyes and mouths are the PPT drawings themselves; the grandfather keeps his own grey brows,
    tilted and moved the way the PPT face moves its brows. Pieces were cut at 2x for a 51 px-wide eye. */
@@ -725,137 +717,61 @@ const BUILTIN_FACES=[{"name":"기본","feat":{},"b":1},{"name":"웃음","feat":{
 function regPart(key,c,res){const g=c.getContext('2d',{willReadFrequently:true}),d=g.getImageData(0,0,c.width,c.height).data,alpha=new Uint8Array(c.width*c.height);let area=0;
   for(let i=0;i<alpha.length;i++){alpha[i]=d[i*4+3];if(alpha[i]>5)area++}
   partBy[key]={key,x:0,y:0,w:c.width,h:c.height,area,cv:c,alpha,rgba:d,thumb:c.toDataURL(),res:res||1,gen:1}}
-/* Strip semi-transparent dark drop-shadow halos baked into PPT-exported eye/mouth PNGs while preserving dark eyelash strokes */
-function stripBakedShadow(cv,trim=false){
-  const w=cv.width,h=cv.height;if(w<2||h<2)return cv;
-  const g=cv.getContext('2d',{willReadFrequently:true}),id=g.getImageData(0,0,w,h),d=id.data;
-  const src=new Uint8ClampedArray(d),N=w*h,cand=new Uint8Array(N),rem=new Uint8Array(N),q=[];
-  for(let p=0;p<N;p++){
-    const i=p*4,a=src[i+3];if(!a||a>200)continue;
-    const r=src[i],gg=src[i+1],b=src[i+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);
-    if(mx<=108&&mx-mn<=32)cand[p]=1;
-  }
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-    const p=y*w+x;if(!cand[p])continue;
-    let nearOpq=false;
-    for(let dy=-2;dy<=2&&!nearOpq;dy++)for(let dx=-2;dx<=2&&!nearOpq;dx++){
-      const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<w&&ny<h&&src[(ny*w+nx)*4+3]>=205)nearOpq=true;
-    }
-    if(!nearOpq){rem[p]=1;q.push(p)}
-  }
-  for(let qi=0;qi<q.length;qi++){
-    const p=q[qi],x=p%w,y=(p/w)|0;
-    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
-      if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=h)continue;
-      const np=ny*w+nx;if(cand[np]&&!rem[np]){rem[np]=1;q.push(np)}
-    }
-  }
-  let changed=q.length;
-  for(let p=0;p<N;p++)if(rem[p])d[p*4+3]=0;
-  // Un-premultiply black drop-shadow composited into the 1-2px anti-aliased bottom rim of white eyeballs
-  if(changed){
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-      const p=y*w+x;if(rem[p])continue;
-      const i=p*4,a=src[i+3];if(!a||a>=248)continue;
-      const r=src[i],gg=src[i+1],b=src[i+2],mx=Math.max(r,gg,b),mn=Math.min(r,gg,b);
-      if(mx-mn>22||mx<42)continue;
-      let adjRem=false,nearWhite=false;
-      for(let dy=-1;dy<=1&&!adjRem;dy++)for(let dx=-1;dx<=1&&!adjRem;dx++){
-        const nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<w&&ny<h&&rem[ny*w+nx])adjRem=true;
-      }
-      if(!adjRem)continue;
-      for(let dy=-2;dy<=2&&!nearWhite;dy++)for(let dx=-2;dx<=2&&!nearWhite;dx++){
-        const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny<0||ny>=h)continue;
-        const ni=(ny*w+nx)*4;if(src[ni+3]>=220&&src[ni]>=235&&src[ni+1]>=235&&src[ni+2]>=235)nearWhite=true;
-      }
-      if(nearWhite){
-        const lum=(r+gg+b)/(3*255),na=Math.round(a*lum*lum);
-        d[i]=255;d[i+1]=255;d[i+2]=255;d[i+3]=na<8?0:na;changed++;
-      }
-    }
-    g.putImageData(id,0,0);
-  }
-  if(!trim||!changed)return cv;
-  let x0=w,y0=h,x1=-1,y1=-1;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>5){if(x<x0)x0=x;if(y<y0)y0=y;if(x>x1)x1=x;if(y>y1)y1=y}
-  if(x1<x0)return cv;
-  const tw=x1-x0+1,th=y1-y0+1,tc=document.createElement('canvas');tc.width=tw;tc.height=th;
-  tc.getContext('2d').drawImage(cv,x0,y0,tw,th,0,0,tw,th);return tc;
-}
 let pptImgs=null;
 async function loadFaceArt(){
   if(!pptImgs){pptImgs={};const jobs=[];for(const[nm,o]of Object.entries(PPT_FACE_ART))for(const[ro,src]of Object.entries(o)){const im=new Image();im.src=src;jobs.push(im.decode().then(()=>{pptImgs['ppt_'+nm+'_'+ro]=im}).catch(()=>{}))}await Promise.all(jobs)}
-  // scale PPT eyes cleanly to this character's true effective eye width (106px opaque eyeball in PPT_FACE_ART), and keep PPT mouths compact
-  const ew=(typeof eyeW==='function'&&eyeW())||51,resEye=108/ew;
-  for(const[key,im]of Object.entries(pptImgs)){
-    const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
-    stripBakedShadow(c,false);
-    const isMouth=key.endsWith('_mouth');
-    regPart(key,c,isMouth?resEye*1.42:resEye);
-  }
+  // scale the pieces to this character's own eye width
+  const eN=byRole('eye_L')||byRole('eye_R'),pe=eN&&partBy[eN.part],res=PPT_REF_EYE_W/(pe?pe.w:51);
+  for(const[key,im]of Object.entries(pptImgs)){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);regPart(key,c,res)}
 }
-/* Universal body-independent pose recipes modeled after [10분오페라] '사랑의 묘약':
-   dir = absolute limb screen angle in degrees (0=right, 90=down, 180=left, -90=up) so every character hits the exact silhouette regardless of how its rest sheet was drawn;
-   fk  = torso/head tilt angles; ik = exact hand target on head/mouth/torso/hip (in head-width units). */
+/* reference poses from the picture folder (레포·안나·엘비라·바르·바실리오·지그문트 …), kept as recipes so they fit any body:
+   fk = joint angles by role, ik = put a hand on a spot of the face/body (offsets in head widths) */
 const REF_POSES=[
- {name:'기본',layer:{L:'back',R:'back'}},
- {name:'차렷',dir:{uparm_L:98,forearm_L:93,hand_L:90,uparm_R:82,forearm_R:87,hand_R:90,thigh_L:93,shin_L:91,thigh_R:87,shin_R:89},layer:{L:'back',R:'back'}},
- {name:'인사',fk:{torso:16,head:11},dir:{uparm_L:114,forearm_L:108,hand_L:104,uparm_R:68,forearm_R:150,thigh_L:93,shin_L:90,thigh_R:87,shin_R:90},ik:{hand_R:{at:'torso',dx:-.05,dy:-.14}},layer:{L:'back',R:'torso'}},
- {name:'손흔들기',fk:{head:-4},dir:{uparm_L:98,forearm_L:93,hand_L:90,uparm_R:-24,forearm_R:-68,hand_R:-64,thigh_L:94,shin_L:91,thigh_R:86,shin_R:89},layer:{L:'back',R:'front'}},
- {name:'생각',fk:{head:6,torso:2},dir:{uparm_L:108,forearm_L:12,uparm_R:64,forearm_R:-110},ik:{hand_L:{at:'torso',dx:.16,dy:.18},hand_R:{at:'mouth',dx:.06,dy:.24}},layer:{L:'torso',R:'front'}},
- {name:'고민',fk:{head:7,torso:3},dir:{uparm_L:98,forearm_L:93,uparm_R:62,forearm_R:-112},ik:{hand_R:{at:'mouth',dx:.05,dy:.26}},layer:{L:'back',R:'front'}},
- {name:'설명',fk:{head:-3},dir:{uparm_L:108,forearm_L:134,hand_L:138,uparm_R:48,forearm_R:16,hand_R:10,thigh_L:94,shin_L:91,thigh_R:86,shin_R:89},layer:{L:'torso',R:'torso'}},
- {name:'두팔벌림',fk:{head:-3},dir:{uparm_L:162,forearm_L:170,hand_L:174,uparm_R:18,forearm_R:10,hand_R:6,thigh_L:104,shin_L:94,thigh_R:76,shin_R:86},layer:{L:'torso',R:'torso'}},
- {name:'허리손',fk:{head:-3},dir:{uparm_L:138,forearm_L:42,uparm_R:42,forearm_R:138,thigh_L:97,shin_L:91,thigh_R:83,shin_R:89},ik:{hand_L:{at:'hip',dx:-.38,dy:-.18},hand_R:{at:'hip',dx:.38,dy:-.18}},layer:{L:'torso',R:'torso'}},
- {name:'팔짱',fk:{head:-3},dir:{uparm_L:114,forearm_L:6,uparm_R:66,forearm_R:174,thigh_L:95,shin_L:91,thigh_R:85,shin_R:89},ik:{hand_L:{at:'torso',dx:.26,dy:-.02},hand_R:{at:'torso',dx:-.26,dy:-.08}},layer:{L:'torso',R:'torso'}},
- {name:'갸웃',fk:{head:12,torso:3},dir:{uparm_L:110,forearm_L:32,uparm_R:70,forearm_R:148},ik:{hand_L:{at:'hip',dx:-.06,dy:-.26},hand_R:{at:'hip',dx:.06,dy:-.26}},layer:{L:'torso',R:'torso'}},
- {name:'손모음',fk:{head:3},dir:{uparm_L:112,forearm_L:34,uparm_R:68,forearm_R:146,thigh_L:93,shin_L:90,thigh_R:87,shin_R:90},ik:{hand_L:{at:'hip',dx:-.06,dy:-.28},hand_R:{at:'hip',dx:.06,dy:-.28}},layer:{L:'torso',R:'torso'}},
- {name:'만세',fk:{head:-6},dir:{uparm_L:-124,forearm_L:-114,hand_L:-110,uparm_R:-56,forearm_R:-66,hand_R:-70,thigh_L:100,shin_L:92,thigh_R:80,shin_R:88},layer:{L:'torso',R:'torso'}},
- {name:'걸음',fk:{torso:3},dir:{uparm_L:74,forearm_L:58,hand_L:54,uparm_R:108,forearm_R:102,hand_R:100,thigh_L:108,shin_L:96,thigh_R:74,shin_R:88},layer:{L:'back',R:'torso'}},
- {name:'긁적',fk:{head:7},dir:{uparm_L:97,forearm_L:93,hand_L:90,uparm_R:-18,forearm_R:-132},ik:{hand_R:{at:'head',dx:.38,dy:-.12}},layer:{L:'back',R:'front'}},
- {name:'발표',fk:{head:-5},dir:{uparm_L:146,forearm_L:154,hand_L:158,uparm_R:-46,forearm_R:-60,hand_R:-62,thigh_L:98,shin_L:92,thigh_R:82,shin_R:88},layer:{L:'torso',R:'front'}},
- {name:'입틀막',fk:{head:-4},dir:{uparm_L:120,forearm_L:-62,uparm_R:60,forearm_R:-118},ik:{hand_L:{at:'mouth',dx:-.11,dy:.08},hand_R:{at:'mouth',dx:.11,dy:.08}},layer:{L:'front',R:'front'}},
- {name:'얼굴감싸기',fk:{head:9,torso:5},dir:{uparm_L:118,forearm_L:-65,uparm_R:62,forearm_R:-115},ik:{hand_L:{at:'mouth',dx:-.22,dy:-.04},hand_R:{at:'mouth',dx:.22,dy:-.04}},layer:{L:'front',R:'front'}},
- {name:'쉿',fk:{head:4,torso:4},dir:{uparm_L:98,forearm_L:93,uparm_R:64,forearm_R:-112},ik:{hand_R:{at:'mouth',dx:.02,dy:.10}},layer:{L:'back',R:'front'}},
- {name:'삿대질',fk:{head:4,torso:5},dir:{uparm_L:134,forearm_L:45,uparm_R:10,forearm_R:4,hand_R:2,thigh_L:100,shin_L:92,thigh_R:80,shin_R:88},ik:{hand_L:{at:'hip',dx:-.36,dy:-.18}},layer:{L:'torso',R:'front'}},
- {name:'멈춰',fk:{head:2},dir:{uparm_L:98,forearm_L:93,uparm_R:18,forearm_R:8,hand_R:-68},layer:{L:'back',R:'front'}},
- {name:'항복',fk:{head:-3},dir:{uparm_L:168,forearm_L:-94,hand_L:-90,uparm_R:12,forearm_R:-86,hand_R:-90},layer:{L:'torso',R:'torso'}},
- {name:'깜짝',fk:{torso:-6,head:-6},dir:{uparm_L:-140,forearm_L:-124,hand_L:-118,uparm_R:-40,forearm_R:-56,hand_R:-62,thigh_L:112,shin_L:84,thigh_R:70,shin_R:96},layer:{L:'torso',R:'torso'}},
- {name:'빡침',fk:{torso:5,head:6},dir:{uparm_L:132,forearm_L:62,uparm_R:48,forearm_R:118,thigh_L:102,shin_L:92,thigh_R:78,shin_R:88},layer:{L:'torso',R:'torso'}},
- {name:'쓰러짐',fk:{torso:-76,head:-12},dir:{uparm_L:150,forearm_L:160,uparm_R:30,forearm_R:42,thigh_L:96,thigh_R:82},layer:{L:'back',R:'torso'}},
+ {name:'허리손',fk:{head:-3,uparm_L:-35,forearm_L:-110,hand_L:-60,uparm_R:35,forearm_R:110,hand_R:60},ik:{hand_L:{at:'hip',dx:-.42,dy:-.3},hand_R:{at:'hip',dx:.42,dy:-.3}},layer:{L:'torso',R:'torso'}},
+ {name:'고민',fk:{head:6,uparm_L:-48,forearm_L:-28,hand_L:-20,uparm_R:75,forearm_R:150},ik:{hand_R:{at:'mouth',dx:.05,dy:.35}},layer:{R:'front'}},
+ {name:'팔짱',fk:{head:-4,uparm_L:-55,forearm_L:-95,uparm_R:55,forearm_R:95},ik:{hand_L:{at:'torso',dx:.32,dy:-.05},hand_R:{at:'torso',dx:-.32,dy:-.12}},layer:{L:'torso',R:'torso'}},
+ {name:'입틀막',fk:{head:-4,uparm_L:-75,forearm_L:-150,uparm_R:75,forearm_R:150},ik:{hand_L:{at:'mouth',dx:-.12,dy:.08},hand_R:{at:'mouth',dx:.12,dy:.08}},layer:{L:'front',R:'front'}},
+ {name:'얼굴감싸기',fk:{head:8,uparm_L:-75,forearm_L:-150,uparm_R:75,forearm_R:150},ik:{hand_L:{at:'mouth',dx:-.24,dy:-.08},hand_R:{at:'mouth',dx:.24,dy:-.08}},layer:{L:'front',R:'front'}},
+ {name:'쉿',fk:{uparm_L:-48,forearm_L:-28,hand_L:-20,uparm_R:75,forearm_R:150},ik:{hand_R:{at:'mouth',dx:.02,dy:.12}},layer:{R:'front'}},
+ {name:'긁적',fk:{head:-8,uparm_L:-48,forearm_L:-28,hand_L:-20,uparm_R:40,forearm_R:150},ik:{hand_R:{at:'head',dx:.45,dy:-.2}},layer:{R:'back'}},
+ {name:'손모음',fk:{head:4,uparm_L:-55,forearm_L:-95,uparm_R:55,forearm_R:95},ik:{hand_L:{at:'hip',dx:-.06,dy:-.3},hand_R:{at:'hip',dx:.06,dy:-.3}},layer:{L:'torso',R:'torso'}},
+ {name:'삿대질',fk:{head:-5,torso:-3,uparm_L:-48,forearm_L:-28,hand_L:-20,uparm_R:-18,forearm_R:-4,hand_R:-8}},
+ {name:'멈춰',fk:{head:3,uparm_L:-48,forearm_L:-28,hand_L:-20,uparm_R:-8,forearm_R:-6,hand_R:-75}},
+ {name:'항복',fk:{head:-4,uparm_L:10,forearm_L:85,hand_L:10,uparm_R:-10,forearm_R:-85,hand_R:-10}},
+ {name:'깜짝',fk:{head:-5,uparm_L:40,forearm_L:30,hand_L:20,uparm_R:-40,forearm_R:-30,hand_R:-20,thigh_L:10,shin_L:-12,thigh_R:-10,shin_R:12}},
+ {name:'발표',fk:{head:-4,uparm_L:-48,forearm_L:-28,hand_L:-20,uparm_R:-95,forearm_R:-5,hand_R:-10}},
+ {name:'빡침',fk:{head:6,uparm_L:-60,forearm_L:10,hand_L:-10,uparm_R:60,forearm_R:-10,hand_R:10,thigh_L:-4,thigh_R:14,shin_R:-16}},
+ {name:'쓰러짐',fk:{torso:-78,head:-15,uparm_L:-20,forearm_L:-30,uparm_R:30,forearm_R:40,thigh_L:6,thigh_R:-10,shin_R:10}},
 ];
-function applyDirToState(st,dirMap){
-  const next={uparm:'forearm',forearm:'hand',thigh:'shin',shin:'shoe'};let any=0;
-  for(const sd of['L','R'])for(const base of['uparm','forearm','hand','thigh','shin','shoe']){
-    const role=base+'_'+sd,t=dirMap[role],n=byRole(role);if(t==null||!n||!partBy[n.part])continue;
-    const ev=makeEval(st),a=ev.pivot(n),c=next[base]&&byRole(next[base]+'_'+sd),p=partBy[n.part];
-    const b=c?ev.pivot(c):ap(ev.PM(n),p.w/2,p.h/2);if(Math.hypot(b[0]-a[0],b[1]-a[1])<1)continue;
-    const cur=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;st.ang[n.id]=(st.ang[n.id]||0)+(((t-cur)%360+540)%360-180);any=1;
-  }
-  return any;
-}
 function resolveRefPose(r){
   const st={ang:{},root:{x:0,y:0},layer:{L:'back',R:'back'}};
-  for(const[role,v]of Object.entries(r.fk||r.roles||{})){if(r.dir&&/^(uparm|forearm|hand|thigh|shin|shoe)_/.test(role))continue;const n=byRole(role);if(n)st.ang[n.id]=v}
-  if(r.dir)applyDirToState(st,r.dir);
-  const head=byRole('head'),hw=head&&partBy[head.part]?effW(head):190;
+  for(const[role,v]of Object.entries(r.fk||{})){const n=byRole(role);if(n)st.ang[n.id]=v}
+  const head=byRole('head'),hw=head&&partBy[head.part]?partBy[head.part].w:200;
   for(const[hr,t]of Object.entries(r.ik||{})){
     const hand=byRole(hr),sd=hr.slice(-1),fa=byRole('forearm_'+sd),ua=byRole('uparm_'+sd),an=byRole(t.at)||(t.at==='hip'&&byRole('torso'));
-    if(!hand||!fa||!ua||!an||!partBy[an.part])continue;
-    if(!r.dir&&st.ang[ua.id]==null)applyDirToState(st,sd==='L'?{uparm_L:115,forearm_L:75}:{uparm_R:65,forearm_R:105});
+    if(!hand||!fa||!ua||!an||!partBy[an.part])return null;
+    // start from arms down so the elbow bends the natural way
+    if(st.ang[ua.id]==null){st.ang[ua.id]=sd==='L'?-60:60;st.ang[fa.id]=sd==='L'?-25:25}
     const ev=makeEval(st),ap0=partBy[an.part],c=ap(ev.PM(an),ap0.w/2,ap0.h/2),tgt=[c[0]+t.dx*hw,c[1]+t.dy*hw];
     solveIK(st,[fa,ua],hand,[hand.x,hand.y],tgt,40);
   }
   const ang={};for(const[k,v]of Object.entries(st.ang))ang[k]=Math.round(v);
   return{name:r.name,pose:ang,layer:r.layer?{L:'back',R:'back',...r.layer}:undefined,b:1};
 }
-function resolveDirPose(r){const p=resolveRefPose(r);if(p)delete p.b;return p}
-function mergeRefPoses(){
-  // Replace built-in poses (including legacy T-pose-only presets) with universal body-adapted poses
-  const refNames=new Set(REF_POSES.map(r=>r.name));
-  poses=poses.filter(p=>!p.b&&!(refNames.has(p.name)&&!p.lib));
-  for(const r of REF_POSES){if(poses.some(p=>p.name===r.name))continue;const p=resolveRefPose(r);if(p)poses.push(p)}
+/* poses measured in the PPT: each limb piece's absolute direction (degrees, screen: 0 = right, 90 = down), from the shoulder end out.
+   Turned into this character's joint angles by rotating each piece, shoulder first, until it points that way. */
+function resolveDirPose(r){
+  const st={ang:{},root:{x:0,y:0},layer:{L:'back',R:'back'}},next={uparm:'forearm',forearm:'hand',thigh:'shin',shin:'shoe'};let any=0;
+  for(const sd of['L','R'])for(const base of['uparm','forearm','hand','thigh','shin','shoe']){
+    const role=base+'_'+sd,t=r.dir[role],n=byRole(role);if(t==null||!n||!partBy[n.part])continue;
+    const ev=makeEval(st),a=ev.pivot(n),c=next[base]&&byRole(next[base]+'_'+sd),p=partBy[n.part];
+    const b=c?ev.pivot(c):ap(ev.PM(n),p.w/2,p.h/2);if(Math.hypot(b[0]-a[0],b[1]-a[1])<1)continue;
+    const cur=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;st.ang[n.id]=(st.ang[n.id]||0)+(((t-cur)%360+540)%360-180);any=1}
+  if(!any)return null;
+  const ang={};for(const[k,v]of Object.entries(st.ang))ang[k]=Math.round(v);
+  return{name:r.name,pose:ang,layer:r.layer?{L:'back',R:'back',...r.layer}:undefined};
 }
+function mergeRefPoses(){poses=poses.filter(p=>!p.b);for(const r of REF_POSES){if(poses.some(p=>p.name===r.name))continue;const p=resolveRefPose(r);if(p)poses.push(p)}}
 let faces=[],mouths=[],extras=[],faceAmt=1,idleAmt=.5;
 let curFeat={},curFaceName='기본',curMouth=null;
 const FEAT_KEYS=['dx','dy','rot','sx','sy'];
@@ -1983,9 +1899,9 @@ async function registerLib(rec){
   // parts cut from the PPT carry reyew (size per that character's open-eye width): a lid or mouth then fits this face's own eyes,
   // whatever the eye spacing or head piece; reye (per eye distance) and rel (per head width) are fallbacks
   try{const im=await libImage(rec),ew=eyeW(),ed=eyeDist();const res=im.naturalWidth/(rec.reyew&&ew?rec.reyew*ew:rec.reye&&ed?rec.reye*ed:rec.rel*headW());
-    const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);stripBakedShadow(c,false);regPart('lib_'+rec.id,c,res);
-    const m=document.createElement('canvas');m.width=c.width;m.height=c.height;const g=m.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(c,0,0);regPart('lib_'+rec.id+'_m',m,res);
-    const cleanPng=c.toDataURL();rec.cleanPng=cleanPng;partBy['lib_'+rec.id].thumb=cleanPng;partBy['lib_'+rec.id].lib=rec;partBy['lib_'+rec.id+'_m'].lib=rec}catch(e){}
+    const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);regPart('lib_'+rec.id,c,res);
+    const m=document.createElement('canvas');m.width=c.width;m.height=c.height;const g=m.getContext('2d');g.translate(c.width,0);g.scale(-1,1);g.drawImage(im,0,0);regPart('lib_'+rec.id+'_m',m,res);
+    partBy['lib_'+rec.id].thumb=rec.png;partBy['lib_'+rec.id].lib=rec;partBy['lib_'+rec.id+'_m'].lib=rec}catch(e){}
 }
 async function loadPartLib(){partLib=await PDB.all();partLib.sort((a,b)=>(a.t||0)-(b.t||0));for(const r of partLib)await registerLib(r)}
 // which library key a role should use (right-side roles of a pair use the mirrored drawing)
@@ -2026,7 +1942,7 @@ function refreshPartLib(){
   const g=$('#plGrid');g.replaceChildren();const list=partLib.filter(r=>!fl.value||r.slot===fl.value);
   if(!list.length){const s=document.createElement('span');s.className='muted';s.textContent='아직 올린 부품이 없어요.';g.append(s);return}
   const used=new Set(nodes.map(n=>n.part));
-  list.forEach(r=>{const b=document.createElement('button');b.title=`${r.name} · ${slotInfo(r.slot)[1]} — 눌러서 이 인형에 끼우기`;const im=document.createElement('img');im.src=r.cleanPng||r.png;im.alt=r.name;b.append(im);
+  list.forEach(r=>{const b=document.createElement('button');b.title=`${r.name} · ${slotInfo(r.slot)[1]} — 눌러서 이 인형에 끼우기`;const im=document.createElement('img');im.src=r.png;im.alt=r.name;b.append(im);
     if(used.has('lib_'+r.id)||used.has('lib_'+r.id+'_m'))b.classList.add('on');
     const tag=document.createElement('span');tag.className='n';tag.textContent=slotInfo(r.slot)[1].replace(/ \(양쪽\)|만/g,'');b.append(tag);
     b.onclick=()=>applyLibPart(r);
@@ -2042,10 +1958,9 @@ $('#plFile').onchange=async e=>{const files=[...e.target.files];e.target.value='
   for(const f of files){try{const src=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
     const s=await parseSheet(src);const comps=[s.ref,...s.parts].filter(Boolean);
     for(const c of comps){
-      const cleanCv=stripBakedShadow(c.cv,true);
       // size: same scale as this character's sheet, unless it is far off from the part it replaces — then match that part's width
-      const cw=effW(cur);let w=cleanCv.width;if(cw&&(w>cw*2.2||w<cw*.45))w=cw;else if(!cw&&(w>hw*.9||w<hw*.04))w=hw*(slot==='mouth'?.22:slot==='nose'?.12:.18);
-      const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:base+(partLib.length+1),slot,png:cleanCv.toDataURL(),rel:w/hw,t:Date.now()};
+      const cw=effW(cur);let w=c.w;if(cw&&(c.w>cw*2.2||c.w<cw*.45))w=cw;else if(!cw&&(c.w>hw*.9||c.w<hw*.04))w=hw*(slot==='mouth'?.25:slot==='nose'?.12:.2);
+      const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:base+(partLib.length+1),slot,png:c.cv.toDataURL(),rel:w/hw,t:Date.now()};
       await PDB.put(rec);partLib.push(rec);await registerLib(rec);dbPut('parts',rec);added++}
   }catch(err){msg('그림을 읽지 못했어요: '+(err&&err.message||err))}}
   $('#plName').value='';refreshPartLib();if($('#faceEd').open)refreshFeSliders();
@@ -2220,16 +2135,9 @@ function libRemove(kind,name){
 }
 /* FIXED: skip non-role accessory joints instead of aborting with null, and also record bone world directions */
 function poseToRoles(p){
-  const o={},dir={},next={uparm:'forearm',forearm:'hand',thigh:'shin',shin:'shoe'};
-  for(const[id,v]of Object.entries(p.pose||{})){const n=byId[id];if(!n||!n.role)continue;o[n.role]=v}
-  const ev=makeEval({ang:p.pose||{},root:{x:0,y:0},layer:p.layer||{L:'back',R:'back'}});
-  for(const sd of['L','R'])for(const base of['uparm','forearm','hand','thigh','shin','shoe']){
-    const role=base+'_'+sd,n=byRole(role),pt=n&&partBy[n.part];if(!n||!pt)continue;
-    const a=ev.pivot(n),c=next[base]&&byRole(next[base]+'_'+sd),b=c?ev.pivot(c):ap(ev.PM(n),pt.w/2,pt.h/2);
-    if(Math.hypot(b[0]-a[0],b[1]-a[1])>=1)dir[role]=Math.round(Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI);
-  }
-  if(!Object.keys(o).length&&!Object.keys(dir).length)return null;
-  return{name:p.name,roles:o,dir,layer:p.layer,t:p.t||Date.now()};
+  const o={};for(const[id,v]of Object.entries(p.pose||{})){const n=byId[id];if(!n||!n.role)continue;o[n.role]=v}
+  if(!Object.keys(o).length)return null;
+  return{name:p.name,roles:o,layer:p.layer,t:p.t||Date.now()};
 }
 
 /* ---------- Anatomical Joint-Prior & Style Learning (grows with every rig the user edits!) ---------- */
